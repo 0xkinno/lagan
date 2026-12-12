@@ -1,0 +1,114 @@
+"use client";
+import Link from "next/link";
+import Decimal from "decimal.js";
+import { useMemo } from "react";
+import { motion } from "framer-motion";
+import { Plate } from "./Plate";
+import { Figure, SourceTag } from "./Figure";
+import { useScan, lossSplit, type Recorded } from "@/lib/client/useScan";
+import { usd, short, qty, download } from "@/lib/client/format";
+import { toCsv } from "@/lib/tax/us/form8949";
+
+function Gauge({ done, total, label }: { done: number; total: number; label: string }) {
+  const pct = Math.min(100, Math.round((done / total) * 100));
+  return (
+    <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label} className="rounded-xl border border-[var(--rule)] bg-sheet p-4">
+      <div className="eyebrow flex justify-between"><span>{label}</span><span>{done} of {total} windows</span></div>
+      <div className="relative mt-3 h-6 overflow-hidden rounded-md border border-[var(--rule)]" style={{ background: "repeating-linear-gradient(90deg, transparent 0 11px, rgba(17,21,19,.10) 11px 12px)" }}>
+        <motion.div className="absolute inset-y-0 left-0 bg-brine/85" initial={false} animate={{ width: `${pct}%` }} transition={{ type: "spring", stiffness: 80, damping: 18 }} />
+        <div className="absolute inset-y-0 w-1 bg-buoy shadow-[0_0_14px_rgba(201,245,66,.9)]" style={{ left: `calc(${pct}% - 2px)` }} />
+      </div>
+    </div>
+  );
+}
+
+export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }: { wallet: string; recorded?: Recorded; includeAnomalous?: boolean; banner?: React.ReactNode }) {
+  const s = useScan(wallet, { recorded, includeAnomalous });
+  const L = s.ledger;
+  const at = s.retrievedAt;
+  const losers = useMemo(() => L?.positions.filter((p) => p.heldUnits > 0n && p.markedLoss?.gt(0)) ?? [], [L]);
+  const realisableTotal = useMemo(() => {
+    let sum = new Decimal(0); let n = 0;
+    for (const p of losers) { const r = lossSplit(p.heldBasis, s.quotes[p.mint]); if (r && r.loss.gt(0)) { sum = sum.add(r.loss); n++; } }
+    return { sum, n };
+  }, [losers, s.quotes]);
+
+  const scanning = s.phase === "scanning" || s.phase === "pricing" || s.phase === "idle";
+  return (
+    <main className="mx-auto max-w-6xl px-6 pb-8 pt-10">
+      {banner}
+      <p className="eyebrow">Year ledger · tax year {L?.year ?? 2026} · {L?.tz ?? "America/New_York"}</p>
+      <h1 className="display mt-2 text-4xl md:text-6xl">{short(wallet)}</h1>
+      <p className="mono mt-1 break-all text-xs text-muted">{wallet}</p>
+
+      {scanning && <div className="mt-6"><Gauge done={s.windowsDone} total={Math.max(s.minWindows, s.windowsDone)} label={s.phase === "pricing" ? "Reading token details" : "Scanning 30-day windows"} /></div>}
+      {s.error && <div role="alert" className="mt-6 rounded-xl border border-rust p-4 text-rust">{s.error}</div>}
+
+      {L && (
+        <>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <Plate className="p-5"><Figure label="Realized in 2026" value={usd(L.totals.realizedYear, true)} tone={L.totals.realizedYear.isNegative() ? "rust" : "ink"} state="OBSERVED" at={at} note={`${L.totals.disposalsYear} disposals`} /></Plate>
+            <Plate className="p-5"><Figure label="Marked loss on holdings" value={usd(L.totals.markedLoss)} tone="rust" state="OBSERVED" at={at} note="at CoinGecko's current onchain price" /></Plate>
+            <Plate className="p-5">
+              <Figure label="Realisable today" value={s.quotes && Object.keys(s.quotes).length ? usd(realisableTotal.sum) : "quoting..."} tone="buoy" state={Object.keys(s.quotes).length ? "OBSERVED" : "NOT OBSERVED"} at={at} note={Object.keys(s.quotes).length ? `${realisableTotal.n} exit quotes, after price impact` : "live exit quotes pending"} />
+            </Plate>
+          </div>
+          <p className="mt-4 max-w-3xl text-muted">Your portfolio app shows {usd(L.totals.markedLoss)} down. {Object.keys(s.quotes).length ? `${usd(realisableTotal.sum)} of that can be realised today.` : "Lagan is asking for live exit quotes to show how much of that can be realised today."}</p>
+
+          <div className="mt-6 flex flex-wrap gap-2 text-sm">
+            <span className="tag tag-none">{L.totals.tradesUsed} trades used</span>
+            <span className="tag tag-none">{s.anomalousAll.length} anomalous {includeAnomalous ? "included" : "hidden"}</span>
+            <span className="tag tag-none">{L.totals.longTailDisposals} long-tail disposals priced</span>
+            {L.reviews.length > 0 && <span className="tag tag-review">{L.reviews.length} to review</span>}
+          </div>
+
+          <section className="mt-10" aria-label="Positions">
+            <h2 className="display text-3xl">Positions</h2>
+            <div className="mt-4 overflow-x-auto rounded-xl border border-[var(--rule)] bg-sheet">
+              <table className="w-full min-w-[720px] text-left text-sm">
+                <thead className="eyebrow"><tr>{["Token", "Held", "Basis", "Marked", "Realisable loss", "State", ""].map((h) => <th key={h} className="px-4 py-3 font-normal">{h}</th>)}</tr></thead>
+                <tbody>
+                  {L.positions.filter((p) => p.heldUnits > 0n).map((p) => {
+                    const q = s.quotes[p.mint]; const r = lossSplit(p.heldBasis, q); const d = s.dead[p.mint];
+                    const dead = d && d.events.length > 0 && (q ? !q.routable : false);
+                    return (
+                      <tr key={p.mint} className="hair">
+                        <td className="px-4 py-3"><div className="font-medium">{p.symbol}</div><div className="mono text-xs text-muted">{short(p.mint)} · {p.listed ? "listed" : "unlisted"}</div></td>
+                        <td className="mono px-4 py-3">{qty(p.heldUnits, p.decimals)}</td>
+                        <td className="mono px-4 py-3">{usd(p.heldBasis)}</td>
+                        <td className="mono px-4 py-3">{p.markedValue ? usd(p.markedValue) : "n/a"}</td>
+                        <td className="mono px-4 py-3">{dead ? <span className="text-rust">No sale possible</span> : r ? usd(r.loss.neg(), true).replace("+", "") : q ? <span className="text-rust">no route</span> : "..."}</td>
+                        <td className="px-4 py-3">{dead ? <SourceTag state="REVIEW" at={d.at} /> : <SourceTag state="OBSERVED" at={at} />}</td>
+                        <td className="px-4 py-3 text-right"><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href={`/w/${wallet}/token/${p.mint}${recorded ? "?judge=1" : ""}`}>Open</Link></td>
+                      </tr>
+                    );
+                  })}
+                  {L.positions.every((p) => p.heldUnits === 0n) && <tr><td className="px-4 py-6 text-muted" colSpan={7}>No open lots found in the scanned history.</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {L.reviews.length > 0 && (
+            <section className="mt-10" aria-label="Review queue">
+              <h2 className="display text-3xl">Needs your answer</h2>
+              <p className="mt-2 max-w-2xl text-muted">Lagan never zero-fills a missing basis. Each item below stays marked REVIEW until it has a source.</p>
+              <ul className="mt-4 space-y-2">
+                {L.reviews.slice(0, 12).map((r, i) => <li key={i} className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--rule)] bg-sheet px-4 py-3 text-sm"><SourceTag state="REVIEW" at={at} /><span>{r.note}</span><span className="mono text-xs text-muted">{r.mint ? short(r.mint) : ""} {short(r.ref)}</span></li>)}
+              </ul>
+            </section>
+          )}
+
+          <section className="mt-10 flex flex-wrap gap-3" aria-label="Actions">
+            <Link className="btn btn-buoy" href={`/w/${wallet}/harvest${recorded ? "?judge=1" : ""}`}>Plan a harvest</Link>
+            <button className="btn btn-ghost" onClick={() => download(`lagan-form8949-${wallet.slice(0, 6)}.csv`, toCsv(L.rows, { wallet, generatedAt: new Date().toISOString().slice(0, 19) }))}>Download Form 8949 CSV</button>
+            <Link className="btn btn-ghost" href="/proof">How the numbers were checked</Link>
+          </section>
+        </>
+      )}
+      <p className="mt-10 text-xs text-muted">
+        <a className="underline" href="https://www.coingecko.com/en/api?utm_source=lagan&utm_medium=referral" target="_blank" rel="noreferrer">Data by CoinGecko API</a>. Retrieved {at ? new Date(at).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "..."}. Not tax advice.
+      </p>
+    </main>
+  );
+}

@@ -1,0 +1,193 @@
+{
+ "planRegistered": "2026-12-12",
+ "generatedAt": "2026-12-12T10:27:27.795Z",
+ "poolsUsed": [
+  "4P1nKjnW8enijMRD7r9ueJT4ZuKrfRddC7K5boqTdyUy",
+  "BJ998BdwvxqyEj5NdF6xhPV3P9TChCjn3YsSpHxmSnDy",
+  "9VDySCDNnQiHtxTMT6dSGtDajYm33VsZmoQ3V9gdAVGB",
+  "2vjqUgaxvXBjw6oHcUQo1DivUrHiWQDunVqz9JndVtsf",
+  "8yLBE279H3gQ3vSANwvV4NXeYxGfwas3DpMLs9o6qmgB",
+  "81u1NfjNzoH3y1J3XaL1Jg7sQtWr7W4g81NKoPZUTmna",
+  "HWVLPRVk5WNrTtyDgEYamXLxrzu3pKrcKdneBWXc7iK4",
+  "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+  "8RjK2Mz3vxG36eUK4nmWg5TC4Hs4eGxLNywRkvppkUWP",
+  "9vA8ASg8jrE7RfjYg3D5cvmmVGdb6f7tUYwCNMGtxP5H",
+  "8aSET1SmoM2GB712wej4DbDCZ1A3YCXRnEXYND1ws5o4",
+  "7nYaa65eX5DmpMCEKYnooqLF44mGfurUZeQ3G8odp4Hq",
+  "FzbwqPLGCn6Pa49hzaQPzsUoKMHVMjvhxdnhAbbaikQy",
+  "E2h3FXSVTp2mFaHoNcsuNJzV8YxK2gkAdLGGnAQUsh5z",
+  "FqJKwcqUwvNNs3ZPE5V1ad1ENm1bNesqiRugAUveLcgy",
+  "dKgiYRPGxUXkKFWQTKAwDnQF8J5WdjuT5tZy9y8dkRo",
+  "21VBsmYePowqAwkcgqNZaoCPvCkR45kJXcwCHWSY48tL",
+  "7Ud72kb1bobDY6CtQLY2sr52jk7MvusxHyUB1TPUvQFW",
+  "EfmXuaRJB4o4cj5CbsrKzMew14DgpPaqcoMThAovHxhp",
+  "5ybdNPttaJ6WGHY24bMDv4U33FHpQNa1hrZgKaMNm5Wi"
+ ],
+ "candidates": 529,
+ "systemOwned": 377,
+ "keptBeforeCap": 161,
+ "wallets": [
+  {
+   "wallet": "26EMuZJiRekgQyM1g9risi4XiPSD9VxXLQ3TGKzaaiDA",
+   "trades2026": 448
+  },
+  {
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "trades2026": 140
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "trades2026": 320
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "trades2026": 275
+  },
+  {
+   "wallet": "2bwdKNuyyFaFeLtUk9hKn47EXrJbWLXiScrDC2YtGreo",
+   "trades2026": 37
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "trades2026": 65
+  },
+  {
+   "wallet": "2DoY4bYT1Nc4CTWmzMhczE8z8o4uwLgkMDJPVnR3jjCr",
+   "trades2026": 449
+  },
+  {
+   "wallet": "2Euuk8q3ZJSyC2FhxodsGtddQBABRhFueruQ5T7imwWA",
+   "trades2026": 439
+  },
+  {
+   "wallet": "2JB4HhJ2Hd2uYWKPi3Bj4oLPz6W2T2g2c5g4xoN3NbUe",
+   "trades2026": 435
+  },
+  {
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "trades2026": 85
+  },
+  {
+   "wallet": "2urUGWniyNW4RthkTSoMc5eWaEsigLg6gRmm4h5yn5CZ",
+   "trades2026": 435
+  },
+  {
+   "wallet": "2Xqcqt7kr7WmqjSDbPY7x48wfDywXB4nojjHgqsPaVgw",
+   "trades2026": 442
+  },
+  {
+   "wallet": "2xzuMNpsz8kvYE2CH2Pwnm6DxFMVqCtrizCAGTCwqosC",
+   "trades2026": 446
+  },
+  {
+   "wallet": "2YsAfULTLcVPLm6sXVVbhF51fjCF1bfXeBfb6dm3Q4yh",
+   "trades2026": 431
+  },
+  {
+   "wallet": "2ZnMQB2XDR6sc7HDboF9zJ8YqB8nqgbkWsW7uvsWx4iF",
+   "trades2026": 455
+  },
+  {
+   "wallet": "3bw7RvKs9a52bCgukiJFkuhrHvx3vB4ibnzvcph5kY42",
+   "trades2026": 443
+  },
+  {
+   "wallet": "3CBicXfM2sUGdJ7XycmZZPqi5Bw6GTYHoTBUmGrhiqAW",
+   "trades2026": 424
+  },
+  {
+   "wallet": "3gX1gpEA7TkSB1LqjX1HGEZfmP8MvT7pH7pbCh9yC1dY",
+   "trades2026": 441
+  },
+  {
+   "wallet": "3KE2wQFmctnhQLexSq2biCt3cWjaX7CUtZM235RjTmN5",
+   "trades2026": 445
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "trades2026": 371
+  },
+  {
+   "wallet": "3tFVY1oSG1CVRsNFWPkHs781SR3cv9nXw3nKVLgq6GrA",
+   "trades2026": 452
+  },
+  {
+   "wallet": "41ujMqxZYZyiLejkbeBQ7JD6U6hxV8uj3T4vFJLmMYE1",
+   "trades2026": 450
+  },
+  {
+   "wallet": "4CFG94TvhAhKksaA7Xt6Ywm7omw8sFiVWGHzQ4N9YSKc",
+   "trades2026": 441
+  },
+  {
+   "wallet": "4GrWBaxjqr9o7xPERe3eb8wFaBehVS7aUBAoCyqeqo2h",
+   "trades2026": 454
+  },
+  {
+   "wallet": "4kk1SFhtd5VG5Wx75Z8gsDShnmNxWDXxGEX6TJVg1GQa",
+   "trades2026": 428
+  },
+  {
+   "wallet": "4kNWkLWW6r347H9w5rVPT7z5a9o9Sp6XrcEckUXiphmH",
+   "trades2026": 415
+  },
+  {
+   "wallet": "4WVBAcbUJ5jKvv3SXJ1Nirwe7E18nb8iuvsbFGuoKzrz",
+   "trades2026": 450
+  },
+  {
+   "wallet": "5Gdn86aFff6DxVyPNDG4xT12vjC1Ecgfa9NrhDTPUe2s",
+   "trades2026": 441
+  },
+  {
+   "wallet": "5mNKiapiuMEWGeSWscTY3P4m7j9MFVaPindDnkTxQXQN",
+   "trades2026": 449
+  },
+  {
+   "wallet": "5MTSBRAr7zxuprJiQAZL1yfkR7ZekRkziZkxFMij8Xvr",
+   "trades2026": 441
+  },
+  {
+   "wallet": "5n7rrJFd5oAReYyM1qKUQD24phdZ3g9EPjD2L5XpCTDS",
+   "trades2026": 416
+  },
+  {
+   "wallet": "5NEnZPMMeWD9ZHQ6Bc2RXGNT3MHM1b6jagFTm7N1SnK7",
+   "trades2026": 442
+  },
+  {
+   "wallet": "5psbCa3Y9LTMhH3uykQuong8cVG6Pak4FJgQzfNmXZbg",
+   "trades2026": 450
+  },
+  {
+   "wallet": "5rMLhajivUTSTtMBXebQg6Rw2WFBmSqxxyxhqJPnS2Jq",
+   "trades2026": 449
+  },
+  {
+   "wallet": "5rwkrDTWDDRV8jQozXdsxtrXKEp5e1ZSkgjU1aFHsjoa",
+   "trades2026": 414
+  },
+  {
+   "wallet": "5TsyQxGKbUwrSXQSrUjvxGio6SDKRL9brwqPPjQBpis8",
+   "trades2026": 425
+  },
+  {
+   "wallet": "5U5zgyLj3qWHBTdsTJQsnLyHU3jc8QWvGLQDRQgFfVJs",
+   "trades2026": 427
+  },
+  {
+   "wallet": "5Upb8RfrkrspWsb55ALA6DuZq8T2nbSM5mqyaEQBGnKi",
+   "trades2026": 414
+  },
+  {
+   "wallet": "5ZMbvuYd9ho4hQLiSiyVgM64T1cCGQCWuBK927pY65Kk",
+   "trades2026": 429
+  },
+  {
+   "wallet": "66gxDms4zZHyaWRegpEeCiNkrRBKHU1hKHsC3gc8GodR",
+   "trades2026": 440
+  }
+ ],
+ "sha256": "06f662108fd66e84bac96d57e064bc84ce2edac719eb1a402502c7b6811b5aac",
+ "cgCalls": 2852
+}

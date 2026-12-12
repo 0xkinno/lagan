@@ -12,3 +12,5 @@ e2e/screens/
 *.log
 next-env.d.ts
 coverage
+AGENTS.md
+CLAUDE.md
