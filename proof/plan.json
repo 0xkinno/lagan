@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "registeredAt": "2026-12-12",
+  "questions": [
+    "Q1 Token amounts: for every 2026 disposal, does the CoinGecko trade token amount equal the wallet's own pre/post token balance change from Solana RPC getTransaction?",
+    "Q2 Price: does the trade USD price sit inside the pool's one-minute candle range (low to high, widened by 3%) at that minute?",
+    "Q3 PnL: does our per-token average-cost realized PnL agree with CoinGecko Wallet PnL realized_pnl_usd within 1% and within 5%?",
+    "Q4 Counterfactual: what share of disposals and dollars of loss would a listed-coins-only pricer (no coingecko_coin_id means no price) leave unpriced?",
+    "Q5 Anomalous switch: how many trades and how many basis dollars disappear with include_anomalous=false?",
+    "Q6 Both error directions: wrongly priced (fails Q1 or Q2) and wrongly refused (marked REVIEW though a good candle existed)."
+  ],
+  "walletRule": {
+    "source": "Top 20 Solana pools by 24h volume from CoinGecko, excluding pools where both tokens are SOL, wSOL, USDC or USDT",
+    "candidates": "tx_from_address values seen in the most recent 100 trades of each pool",
+    "keep": "2026-01-01 to 2026-12-12 Wallet Trades count between 20 and 600 (include_anomalous=true) and account owner is the System Program (no program-owned address)",
+    "target": 40,
+    "orderBy": "ascending address string after filtering, first N kept",
+    "committedBeforeAudit": true
+  },
+  "thresholds": {
+    "q1AmountToleranceRelative": 1e-9,
+    "q2CandleWidenPct": 3,
+    "q3AgreementPct": [1, 5],
+    "minWallets": 40,
+    "minDisposals": 1000
+  },
+  "rules": [
+    "Thresholds and the wallet rule are not changed after the first audit run.",
+    "Every miss is published by trade id with its reason.",
+    "If agreement is poor it is published as measured, not tuned."
+  ]
+}
