@@ -132,7 +132,7 @@ The questions, wallet rule and thresholds were committed to [proof/plan.json](pr
 | Anomalous trades in the set | {{audit.anomalousTrades}} |
 | Misses published | {{audit.misses}} ({{audit.q1Intermediate}} intermediates, {{audit.q1Mismatch}} Q1 differences, {{audit.q3Misses}} Q3) |
 
-Guard refusals (live on [/break](https://lagan-ten.vercel.app/break)): `output_below_minimum`, `unknown_program`, `sol_overspend`. Confirmed mainnet harvests: {{harvests.confirmed}}, with signatures, bytes and compute units on [/proof](https://lagan-ten.vercel.app/proof). The session also caught two defects before signing (a wrong Token-2022 program id and a closed account read as open), both fixed.
+Guard refusals (live on [/break](https://lagan-ten.vercel.app/break)): `output_below_minimum`, `unknown_program`, `system_instruction`. Confirmed mainnet harvests: {{harvests.confirmed}}, with signatures, bytes and compute units on [/proof](https://lagan-ten.vercel.app/proof). The session also caught two defects before signing (a wrong Token-2022 program id and a closed account read as open), both fixed.
 
 ## What is live, substituted, designed
 

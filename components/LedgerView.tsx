@@ -67,7 +67,7 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
             <h2 className="h3">Positions</h2>
             <div className="tbl-wrap mt-4">
               <table className="tbl min-w-[760px]">
-                <thead><tr>{["Token", "Held", "Basis", "Marked", "Realisable loss", "State", ""].map((h, i) => <th key={h + i} className={i >= 1 && i <= 4 ? "num" : ""} style={i >= 1 && i <= 4 ? { textAlign: "right" } : undefined}>{h}</th>)}</tr></thead>
+                <thead><tr>{["Token", "Held", "Basis", "Marked", "Realisable loss", "State", "Details"].map((h, i) => <th key={h + i} className={i >= 1 && i <= 4 ? "num" : ""} style={i >= 1 && i <= 4 ? { textAlign: "right" } : undefined}>{h}</th>)}</tr></thead>
                 <tbody>
                   {L.positions.filter((p) => p.heldUnits > 0n).map((p) => {
                     const q = s.quotes[p.mint]; const r = lossSplit(p.heldBasis, q); const d = s.dead[p.mint];
@@ -78,7 +78,7 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
                         <td className="num">{qty(p.heldUnits, p.decimals)}</td>
                         <td className="num">{usd(p.heldBasis)}</td>
                         <td className="num">{p.markedValue ? usd(p.markedValue) : "n/a"}</td>
-                        <td className="num">{dead ? <span className="text-rust">No sale possible</span> : r ? usd(r.loss.neg(), true).replace("+", "") : q ? <span className="text-rust">no route</span> : "..."}</td>
+                        <td className="num">{dead ? <span className="text-rust">No sale possible</span> : r ? usd(r.loss.neg(), true).replace("+", "") : q ? <span className="text-rust">No route</span> : <span className="text-muted">Not quoted</span>}</td>
                         <td>{dead ? <SourceTag state="REVIEW" at={d.at} /> : <SourceTag state="OBSERVED" at={at} />}</td>
                         <td className="text-right"><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href={`/w/${wallet}/token/${p.mint}${recorded ? "?judge=1" : ""}`}>Open</Link></td>
                       </tr>

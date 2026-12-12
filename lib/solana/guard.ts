@@ -12,7 +12,7 @@ export class GuardRefused extends Error {
 }
 export type GuardCode =
   | "unknown_program" | "memo_missing" | "sold_not_emptied" | "sold_not_closed" | "output_below_minimum" | "other_token_fell"
-  | "authority_changed" | "sol_overspend" | "wallet_not_system" | "simulation_failed" | "extra_account_touched";
+  | "authority_changed" | "sol_overspend" | "wallet_not_system" | "simulation_failed" | "extra_account_touched" | "system_instruction" | "output_below_market";
 
 /** Top-level programs a harvest transaction may call. Jupiter reaches DEX programs by CPI, not at the top level. */
 export const ALLOWED_PROGRAMS = new Set([
@@ -35,14 +35,16 @@ export type GuardInput = {
   feeLamportsMax: bigint;              // base fee + priority fee ceiling
   newAccountRentMax: bigint;           // allowance for at most one new token account
   simError: unknown;
+  marketFloor?: bigint;               // independent floor in USDC units from CoinGecko, when a price was available
 };
 
 export function evaluateGuard(g: GuardInput): { ok: true; usdcOut: bigint; notes: string[] } {
   const notes: string[] = [];
+  if (g.programIds.includes("11111111111111111111111111111111")) throw new GuardRefused("system_instruction", "A top-level System Program instruction is not part of a harvest. Lagan refuses it, so no SOL transfer can ride along.");
   for (const p of g.programIds) if (!ALLOWED_PROGRAMS.has(p)) throw new GuardRefused("unknown_program", `Instruction calls ${p}, which is not on the allowed list.`);
   if (!g.memoTexts.some((m) => m.endsWith(`:${g.memoHash}`))) throw new GuardRefused("memo_missing", "The identification memo is missing or does not carry the expected hash.");
   if (g.simError) throw new GuardRefused("simulation_failed", `Simulation returned an error: ${JSON.stringify(g.simError)}`);
-  if (g.walletOwner !== null && g.walletOwner !== "11111111111111111111111111111111") throw new GuardRefused("wallet_not_system", "The wallet account would no longer be owned by the System Program.");
+  if (g.walletOwner !== "11111111111111111111111111111111") throw new GuardRefused("wallet_not_system", "The wallet account would no longer be owned by the System Program.");
 
   const sold = g.accounts[g.soldAta];
   if (!sold?.pre || sold.pre.kind !== "token") throw new GuardRefused("sold_not_emptied", "The sold token account was not found before the simulation.");
@@ -58,6 +60,8 @@ export function evaluateGuard(g: GuardInput): { ok: true; usdcOut: bigint; notes
   const usdcPost = usdc?.post && usdc.post.kind === "token" ? usdc.post.amount : 0n;
   const usdcOut = usdcPost - usdcPre;
   if (usdcOut < g.minOut) throw new GuardRefused("output_below_minimum", `USDC received would be ${usdcOut}, below the quoted minimum ${g.minOut}.`);
+
+  if (g.marketFloor !== undefined && usdcOut < g.marketFloor) throw new GuardRefused("output_below_market", `USDC received would be ${usdcOut}, below the independent market floor ${g.marketFloor} from CoinGecko.`);
 
   for (const [addr, pr] of Object.entries(g.accounts)) {
     if (addr === g.soldAta || addr === g.usdcAta) { /* checked above; authority checks below */ }

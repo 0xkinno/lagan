@@ -15,7 +15,9 @@ export async function POST(req: Request) {
     const tx = VersionedTransaction.deserialize(raw);
     const keys = tx.message.staticAccountKeys.map((k) => k.toBase58());
     const programs = tx.message.compiledInstructions.map((i) => keys[i.programIdIndex]).filter(Boolean);
-    if (!programs.includes("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr")) return bad("not a Lagan harvest: memo instruction missing");
+    const memoCi = tx.message.compiledInstructions.find((i) => keys[i.programIdIndex] === "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
+    if (!memoCi || !Buffer.from(memoCi.data).toString("utf8").startsWith("lagan:1:")) return bad("not a Lagan harvest: memo instruction missing");
+    if (programs.includes("11111111111111111111111111111111")) return bad("system program instructions are not part of a harvest");
     for (const p of programs) if (!ALLOWED_PROGRAMS.has(p)) return bad(`program ${p} is not allowed`);
     const signature = await rpcConn().sendRawTransaction(raw, { skipPreflight: false, maxRetries: 3 });
     return NextResponse.json({ signature });

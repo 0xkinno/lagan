@@ -1,7 +1,8 @@
+import { cg } from "@/lib/coingecko/client";
 import "server-only";
 import { AddressLookupTableAccount, ComputeBudgetProgram, Connection, PublicKey, TransactionInstruction, TransactionMessage, VersionedTransaction, SystemProgram } from "@solana/web3.js";
 import { createCloseAccountInstruction, getAssociatedTokenAddressSync } from "@solana/spl-token";
-import { memoIx, memoText } from "./memo";
+import { MEMO_PROGRAM, memoIx, memoText } from "./memo";
 import { jupBuild, toIx } from "../jupiter/client";
 import { evaluateGuard, GuardRefused, type Pair } from "./guard";
 import { decode } from "./snapshot";
@@ -88,12 +89,21 @@ export async function buildHarvest(a: HarvestArgs): Promise<HarvestResult> {
     const minOutRaw = BigInt(b.otherAmountThreshold);
     const minOut = a.tamper === "min_out" ? minOutRaw * 3n : minOutRaw;
     const memo = memoText(a.method, a.idHash);
+    const keysAll = tx.message.getAccountKeys({ addressLookupTableAccounts: alts });
+    const memoTexts = tx.message.compiledInstructions.filter((ci) => keysAll.get(ci.programIdIndex)!.toBase58() === MEMO_PROGRAM.toBase58()).map((ci) => Buffer.from(ci.data).toString("utf8"));
+    // Independent floor: half of CoinGecko's price-implied value. Jupiter's own threshold is not trusted alone.
+    let marketFloor: bigint | undefined;
+    try {
+      const px = await cg<{ data: { attributes: { token_prices: Record<string, string | null> } } }>(`/onchain/simple/networks/solana/token_price/${a.mint}`);
+      const price = Number(px.data.data.attributes.token_prices[a.mint] ?? NaN);
+      if (Number.isFinite(price) && price > 0) marketFloor = BigInt(Math.floor(price * (Number(rawBalance) / 10 ** (bal.value.decimals)) * 1e6 * 0.5));
+    } catch { /* no independent price: the guard says so in its notes */ }
     const feeMax = 5000n + (priceMicro * BigInt(computeLimit)) / 1_000_000n + 100n;
     const programIds = tx.message.compiledInstructions.map((ci) => tx.message.getAccountKeys({ addressLookupTableAccounts: alts }).get(ci.programIdIndex)!.toBase58());
     const walletPair = first.accounts[a.owner];
     const verdict = evaluateGuard({
       owner: a.owner, soldAta: ata.toBase58(), usdcAta: usdcAta.toBase58(), soldMint: a.mint, usdcMint: USDC, preBalance: rawBalance, soldRemainder: remainder, minOut, expectClose: canClose,
-      memoHash: a.idHash, programIds, memoTexts: [memo], accounts: first.accounts,
+      memoHash: a.idHash, programIds, memoTexts, marketFloor, accounts: first.accounts,
       walletLamports: { pre: walletPair?.pre && "lamports" in walletPair.pre ? walletPair.pre.lamports : 0n, post: walletPair?.post && "lamports" in walletPair.post ? walletPair.post.lamports : 0n },
       walletOwner: walletPair?.post && "owner" in walletPair.post ? (walletPair.post as { owner: string }).owner : null,
       feeLamportsMax: feeMax, newAccountRentMax: 2_100_000n, simError: first.sim.value.err,
