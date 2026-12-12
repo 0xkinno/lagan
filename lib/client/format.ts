@@ -10,6 +10,6 @@ export const qty = (u: bigint, dec: number) => {
   const whole = Number(w).toLocaleString("en-US");
   return f ? `${whole}.${f}` : whole;
 };
-export function download(name: string, text: string, type = "text/csv") {
+export function download(name: string, text: BlobPart, type = "text/csv") {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); URL.revokeObjectURL(a.href);
 }

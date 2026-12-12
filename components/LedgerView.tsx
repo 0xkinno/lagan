@@ -7,6 +7,7 @@ import { Plate } from "./Plate";
 import { Figure, SourceTag } from "./Figure";
 import { useScan, lossSplit, type Recorded } from "@/lib/client/useScan";
 import { usd, short, qty, download } from "@/lib/client/format";
+import { toKoinlyCsv, toPdf, sha256Hex } from "@/lib/tax/us/exports";
 import { toCsv } from "@/lib/tax/us/form8949";
 
 function Gauge({ done, total, label }: { done: number; total: number; label: string }) {
@@ -102,6 +103,8 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
           <section className="mt-10 flex flex-wrap gap-3" aria-label="Actions">
             <Link className="btn btn-buoy" href={`/w/${wallet}/harvest${recorded ? "?judge=1" : ""}`}>Plan a harvest</Link>
             <button className="btn btn-ghost" onClick={() => download(`lagan-form8949-${wallet.slice(0, 6)}.csv`, toCsv(L.rows, { wallet, generatedAt: new Date().toISOString().slice(0, 19) }))}>Download Form 8949 CSV</button>
+            <button className="btn btn-ghost" onClick={() => download(`lagan-koinly-${wallet.slice(0, 6)}.csv`, toKoinlyCsv(L.result.matched.filter((m) => new Date(m.soldAt * 1000).getUTCFullYear() === L.year), (m) => ({ symbol: s.tokens[m]?.symbol ?? "?", decimals: s.tokens[m]?.decimals ?? 0 })))}>Tax-app CSV</button>
+            <button className="btn btn-ghost" onClick={async () => { const csv = toCsv(L.rows, { wallet, generatedAt: new Date().toISOString().slice(0, 19) }); const bytes = await toPdf(L.rows, { wallet, generatedAt: new Date().toISOString().slice(0, 19), csvHash: await sha256Hex(csv) }); download(`lagan-form8949-${wallet.slice(0, 6)}.pdf`, bytes as BlobPart, "application/pdf"); }}>PDF</button>
             <Link className="btn btn-ghost" href="/proof">How the numbers were checked</Link>
           </section>
         </>
