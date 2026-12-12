@@ -15,3 +15,4 @@ for (const p of paths) {
 }
 console.log(`${paths.length - bad} of ${paths.length} reachable at ${APP}`);
 process.exit(bad ? 1 : 0);
+export {};
