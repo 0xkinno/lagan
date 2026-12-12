@@ -17,6 +17,7 @@
     "lossUnrecordedUsd": "557.16",
     "lossTotalUsd": "667.73",
     "anomalousTrades": 14,
+    "wronglyRefused": 0,
     "misses": 284,
     "q1Intermediate": 177,
     "q1Mismatch": 15,

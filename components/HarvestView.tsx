@@ -38,8 +38,10 @@ export function HarvestView({ wallet, recorded, mint: initialMint }: { wallet: s
   const plan = plans?.find((p) => p.method === method);
   const isOwner = !!publicKey && publicKey.toBase58() === wallet && !recorded;
 
+  const [rh, setRh] = useState<{ sym: string; signature: string; bytes: number; instructions: number; computeUnits: number; memo: string; closesAccount: boolean; usdcQuote: string; minOut: string; at: string } | null>(null);
   async function compose(tamper = "none") {
     if (!pos || !plan) return;
+    if (recorded) { setBusy(true); setRh(await fetch("/recorded/harvest.json").then((x) => x.json())); setBusy(false); return; }
     setBusy(true); setBuilt(null); setStage("idle");
     const rec = identificationRecord(plan, wallet, pos.mint, pos.lots, new Date());
     const idHash = await identificationHash(rec);
@@ -86,7 +88,7 @@ export function HarvestView({ wallet, recorded, mint: initialMint }: { wallet: s
             <select id="tok" className="mt-2 min-h-12 w-full rounded-lg border border-[var(--rule)] bg-paper px-3" value={pos.mint} onChange={(e) => { setMint(e.target.value); setBuilt(null); }}>
               {losers.map((p) => <option key={p.mint} value={p.mint}>{p.symbol} · basis {usd(p.heldBasis)} · marked loss {usd(p.markedLoss)}</option>)}
             </select>
-            <div className="mono mt-3 text-sm text-muted">{qty(pos.heldUnits, pos.decimals)} {pos.symbol} · {pos.lots.length} lots</div>
+            <div className="mono mt-3 text-sm text-muted">{qty(pos.heldUnits, pos.decimals)} {pos.symbol} · {pos.lots.length} {pos.lots.length === 1 ? "lot" : "lots"}</div>
             <fieldset className="mt-5">
               <legend className="eyebrow">Lot method</legend>
               <div className="mt-2 flex gap-2">
@@ -113,7 +115,18 @@ export function HarvestView({ wallet, recorded, mint: initialMint }: { wallet: s
 
           <Plate className="p-6" as="section">
             <h2 className="h3 ">The composed transaction</h2>
-            {!built && <p className="mt-3 text-muted">Nothing composed yet. Pick a token and a method, then compose.</p>}
+            {rh && (
+              <div className="mt-3">
+                <div className="flex flex-wrap gap-2"><span className="tag tag-observed">Recorded mainnet harvest</span><span className="tag tag-none">Guard passed</span></div>
+                <p className="mt-3 text-sm text-muted">The sample wallet holds none of this token today, so this card replays our own confirmed harvest of {rh.sym}, built by the same code.</p>
+                <table className="mono mt-4 w-full text-sm"><tbody>
+                  {[["Instructions", String(rh.instructions)], ["Size", `${rh.bytes} of 1,232 bytes`], ["Compute units", rh.computeUnits.toLocaleString()], ["Account close", rh.closesAccount ? "yes" : "no"], ["Minimum accepted", usd(new Decimal(rh.minOut).div(1e6))]].map(([k, v]) => <tr key={k} className="hair"><td className="py-2 text-muted">{k}</td><td className="text-right">{v}</td></tr>)}
+                </tbody></table>
+                <div className="mt-3 break-all rounded-lg bg-paper p-3 text-xs"><div className="eyebrow">Memo (identification hash)</div><span className="mono">{rh.memo}</span></div>
+                <a className="btn btn-ghost mt-4" href={`https://solscan.io/tx/${rh.signature}`} target="_blank" rel="noreferrer">Open the transaction on Solscan</a>
+              </div>
+            )}
+            {!built && !rh && <p className="mt-3 text-muted">Nothing composed yet. Pick a token and a method, then compose.</p>}
             {built && !built.ok && (
               <div role="alert" className="mt-4 rounded-lg border border-rust p-4">
                 <div className="tag tag-review">{built.refused ? "Refused by the guard" : "Could not build"}</div>
