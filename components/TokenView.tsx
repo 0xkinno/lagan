@@ -40,7 +40,7 @@ export function TokenView({ wallet, mint, recorded }: { wallet: string; mint: st
   return (
     <main className="mx-auto max-w-6xl px-6 pb-8 pt-10">
       <p className="eyebrow"><Link className="underline" href={recorded ? "/judge" : `/w/${wallet}`}>Ledger</Link> · token</p>
-      <h1 className="h1 mt-2">{pos?.symbol ?? meta?.symbol ?? short(mint)} <span className="text-muted">{pos?.name}</span></h1>
+      <h1 className="h1 mt-2">{pos?.symbol ?? meta?.symbol ?? short(mint)} {pos?.name && pos.name !== pos.symbol && <span className="text-muted">{pos.name}</span>}</h1>
       <p className="mono mt-1 break-all text-xs text-muted">{mint}</p>
       <Plate className="mt-6 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-3">

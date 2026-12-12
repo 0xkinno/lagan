@@ -25,7 +25,7 @@ export default function Proof() {
     ["Q3", "Our realized PnL per token vs CoinGecko Wallet PnL", `${n("q3Within1")} of ${n("q3Tokens")} within 1%, ${n("q3Within5")} within 5%`],
     ["Q4", "A pricer that knows only listed coins", `leaves $${s.lossUnrecordedUsd} of $${s.lossTotalUsd} in losses unrecorded`],
     ["Q5", "Dropping anomalous trades", `${n("anomalousTrades")} anomalous trades, $${s.realizedDeltaUsd} change in realized PnL`],
-    ["Q6", "Error directions", `${n("wronglyPriced")} wrongly priced, ${n("wronglyRefused")} wrongly refused`],
+    ["Q6", "Error directions", `${n("q1Checked") - n("q1Match") - q1Hop + (n("q2Checked") - n("q2Inside"))} wrongly priced (Q1 differences plus Q2 outside the candle), ${n("wronglyRefused")} wrongly refused`],
   ] : [];
   return (
     <main className="mx-auto max-w-4xl px-6 pb-12 pt-12">
