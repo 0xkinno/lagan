@@ -12,13 +12,14 @@ const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}\u{FE0F}]
 const DASHES = /[–—]/;
 
 const SELF = "scripts/check-copy.ts";
+const EXEMPT = new Set(["TASK.md"]); // quotes the banned words as rules
 const files = execSync("git ls-files -z", { encoding: "utf8" })
   .split("\0")
   .filter(Boolean)
   .filter((f) => /\.(md|ts|tsx|js|mjs|css|json|yml|yaml|txt|html|csv|svg)$/i.test(f))
   .filter((f) => !/(lock\.json|lock\.yaml)$/.test(f))
   .filter((f) => !f.startsWith("tests/fixtures/") && !f.startsWith("proof/runs/") && !f.startsWith("reference/"))
-  .filter((f) => f !== SELF);
+  .filter((f) => f !== SELF && !EXEMPT.has(f));
 
 const problems: string[] = [];
 for (const f of files) {
