@@ -127,12 +127,12 @@ The questions, wallet rule and thresholds were committed to [proof/plan.json](pr
 |---|---|
 | Q2: price inside the pool's one-minute candle, widened by 3% | {{audit.q2Inside}} of {{audit.q2Checked}} |
 | Q3: realized PnL per token within 1% of CoinGecko Wallet PnL | {{audit.q3Within1}} of {{audit.q3Tokens}} |
-| Q1: token amount equals the onchain balance change | {{audit.q1Match}} of {{audit.q1Checked}} |
+| Q1: token amount equals the onchain balance change | {{audit.q1Match}} of {{audit.q1Checked}} exact; {{audit.q1Intermediate}} are route intermediates (net change 0); {{audit.q1Mismatch}} real amount differences |
 | Q4: losses a listed-coins-only pricer leaves unrecorded | ${{audit.lossUnrecordedUsd}} of ${{audit.lossTotalUsd}} |
 | Anomalous trades in the set | {{audit.anomalousTrades}} |
-| Misses published | {{audit.misses}} |
+| Misses published | {{audit.misses}} ({{audit.q1Intermediate}} intermediates, {{audit.q1Mismatch}} Q1 differences, {{audit.q3Misses}} Q3) |
 
-Guard refusals on mainnet simulation (live on [/break](https://lagan-ten.vercel.app/break)): `output_below_minimum`, `unknown_program`, `sol_overspend`. Confirmed mainnet harvests: {{harvests.confirmed}}.
+Guard refusals (live on [/break](https://lagan-ten.vercel.app/break)): `output_below_minimum`, `unknown_program`, `sol_overspend`. Confirmed mainnet harvests: {{harvests.confirmed}}, with signatures, bytes and compute units on [/proof](https://lagan-ten.vercel.app/proof). The session also caught two defects before signing (a wrong Token-2022 program id and a closed account read as open), both fixed.
 
 ## What is live, substituted, designed
 

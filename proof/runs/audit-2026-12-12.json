@@ -1,42 +1,42 @@
 {
- "generatedAt": "2026-12-12T10:30:31.098Z",
+ "generatedAt": "2026-12-12T13:10:07.953Z",
  "planRegistered": "2026-12-12",
  "walletSetSha256": "06f662108fd66e84bac96d57e064bc84ce2edac719eb1a402502c7b6811b5aac",
  "summary": {
-  "wallets": 2,
-  "disposals2026": 60,
-  "q1Checked": 0,
-  "q1Match": 0,
-  "q1Unavailable": 53,
-  "q2Checked": 60,
-  "q2Inside": 60,
-  "q2NoCandle": 0,
-  "q3Tokens": 142,
-  "q3Within1": 131,
-  "q3Within5": 133,
-  "longTailDisposals": 32,
-  "listedDisposals": 28,
-  "lossUnrecordedUsd": "196.90",
-  "lossTotalUsd": "198.38",
-  "anomalousTrades": 0,
-  "tradesTotal": 588,
-  "anomalousBasisUsd": "0.00",
-  "realizedDeltaUsd": "0.00",
-  "wronglyPriced": 0,
+  "wallets": 40,
+  "disposals2026": 584,
+  "q1Checked": 567,
+  "q1Match": 375,
+  "q1Unavailable": 0,
+  "q2Checked": 570,
+  "q2Inside": 570,
+  "q2NoCandle": 14,
+  "q3Tokens": 3383,
+  "q3Within1": 3285,
+  "q3Within5": 3291,
+  "longTailDisposals": 305,
+  "listedDisposals": 279,
+  "lossUnrecordedUsd": "557.16",
+  "lossTotalUsd": "667.73",
+  "anomalousTrades": 14,
+  "tradesTotal": 15988,
+  "anomalousBasisUsd": "29.10",
+  "realizedDeltaUsd": "9.99",
+  "wronglyPriced": 192,
   "wronglyRefused": 0,
   "reviewTrades": 0,
-  "cgCalls": 141,
-  "walletsAttempted": 2
+  "cgCalls": 2119,
+  "walletsAttempted": 40
  },
  "wallets": [
   {
    "wallet": "26EMuZJiRekgQyM1g9risi4XiPSD9VxXLQ3TGKzaaiDA",
-   "trades": 448,
-   "trades2026": 448,
+   "trades": 453,
+   "trades2026": 453,
    "disposals2026": 0,
    "anomalous2026": 0,
    "cgCalls": 42,
-   "pnlTokensCompared": 92
+   "pnlTokensCompared": 93
   },
   {
    "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
@@ -46,9 +46,465 @@
    "anomalous2026": 0,
    "cgCalls": 99,
    "pnlTokensCompared": 50
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "trades": 322,
+   "trades2026": 322,
+   "disposals2026": 133,
+   "anomalous2026": 0,
+   "cgCalls": 173,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "trades": 291,
+   "trades2026": 291,
+   "disposals2026": 124,
+   "anomalous2026": 5,
+   "cgCalls": 164,
+   "pnlTokensCompared": 84
+  },
+  {
+   "wallet": "2bwdKNuyyFaFeLtUk9hKn47EXrJbWLXiScrDC2YtGreo",
+   "trades": 38,
+   "trades2026": 38,
+   "disposals2026": 18,
+   "anomalous2026": 0,
+   "cgCalls": 56,
+   "pnlTokensCompared": 14
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "trades": 67,
+   "trades2026": 67,
+   "disposals2026": 26,
+   "anomalous2026": 0,
+   "cgCalls": 64,
+   "pnlTokensCompared": 11
+  },
+  {
+   "wallet": "2DoY4bYT1Nc4CTWmzMhczE8z8o4uwLgkMDJPVnR3jjCr",
+   "trades": 455,
+   "trades2026": 455,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 39,
+   "pnlTokensCompared": 90
+  },
+  {
+   "wallet": "2Euuk8q3ZJSyC2FhxodsGtddQBABRhFueruQ5T7imwWA",
+   "trades": 444,
+   "trades2026": 444,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 39,
+   "pnlTokensCompared": 95
+  },
+  {
+   "wallet": "2JB4HhJ2Hd2uYWKPi3Bj4oLPz6W2T2g2c5g4xoN3NbUe",
+   "trades": 439,
+   "trades2026": 439,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 39,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "trades": 117,
+   "trades2026": 117,
+   "disposals2026": 60,
+   "anomalous2026": 4,
+   "cgCalls": 98,
+   "pnlTokensCompared": 32
+  },
+  {
+   "wallet": "2urUGWniyNW4RthkTSoMc5eWaEsigLg6gRmm4h5yn5CZ",
+   "trades": 440,
+   "trades2026": 440,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 94
+  },
+  {
+   "wallet": "2Xqcqt7kr7WmqjSDbPY7x48wfDywXB4nojjHgqsPaVgw",
+   "trades": 447,
+   "trades2026": 447,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 92
+  },
+  {
+   "wallet": "2xzuMNpsz8kvYE2CH2Pwnm6DxFMVqCtrizCAGTCwqosC",
+   "trades": 451,
+   "trades2026": 451,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 92
+  },
+  {
+   "wallet": "2YsAfULTLcVPLm6sXVVbhF51fjCF1bfXeBfb6dm3Q4yh",
+   "trades": 437,
+   "trades2026": 437,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 92
+  },
+  {
+   "wallet": "2ZnMQB2XDR6sc7HDboF9zJ8YqB8nqgbkWsW7uvsWx4iF",
+   "trades": 461,
+   "trades2026": 461,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 94
+  },
+  {
+   "wallet": "3bw7RvKs9a52bCgukiJFkuhrHvx3vB4ibnzvcph5kY42",
+   "trades": 447,
+   "trades2026": 447,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "3CBicXfM2sUGdJ7XycmZZPqi5Bw6GTYHoTBUmGrhiqAW",
+   "trades": 430,
+   "trades2026": 430,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 91
+  },
+  {
+   "wallet": "3gX1gpEA7TkSB1LqjX1HGEZfmP8MvT7pH7pbCh9yC1dY",
+   "trades": 446,
+   "trades2026": 446,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "3KE2wQFmctnhQLexSq2biCt3cWjaX7CUtZM235RjTmN5",
+   "trades": 451,
+   "trades2026": 451,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 89
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "trades": 376,
+   "trades2026": 376,
+   "disposals2026": 163,
+   "anomalous2026": 5,
+   "cgCalls": 203,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "3tFVY1oSG1CVRsNFWPkHs781SR3cv9nXw3nKVLgq6GrA",
+   "trades": 458,
+   "trades2026": 458,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 91
+  },
+  {
+   "wallet": "41ujMqxZYZyiLejkbeBQ7JD6U6hxV8uj3T4vFJLmMYE1",
+   "trades": 455,
+   "trades2026": 455,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 91
+  },
+  {
+   "wallet": "4CFG94TvhAhKksaA7Xt6Ywm7omw8sFiVWGHzQ4N9YSKc",
+   "trades": 446,
+   "trades2026": 446,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "4GrWBaxjqr9o7xPERe3eb8wFaBehVS7aUBAoCyqeqo2h",
+   "trades": 459,
+   "trades2026": 459,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 92
+  },
+  {
+   "wallet": "4kk1SFhtd5VG5Wx75Z8gsDShnmNxWDXxGEX6TJVg1GQa",
+   "trades": 432,
+   "trades2026": 432,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 87
+  },
+  {
+   "wallet": "4kNWkLWW6r347H9w5rVPT7z5a9o9Sp6XrcEckUXiphmH",
+   "trades": 420,
+   "trades2026": 420,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 90
+  },
+  {
+   "wallet": "4WVBAcbUJ5jKvv3SXJ1Nirwe7E18nb8iuvsbFGuoKzrz",
+   "trades": 457,
+   "trades2026": 457,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "5Gdn86aFff6DxVyPNDG4xT12vjC1Ecgfa9NrhDTPUe2s",
+   "trades": 446,
+   "trades2026": 446,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 89
+  },
+  {
+   "wallet": "5mNKiapiuMEWGeSWscTY3P4m7j9MFVaPindDnkTxQXQN",
+   "trades": 455,
+   "trades2026": 455,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "5MTSBRAr7zxuprJiQAZL1yfkR7ZekRkziZkxFMij8Xvr",
+   "trades": 447,
+   "trades2026": 447,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 91
+  },
+  {
+   "wallet": "5n7rrJFd5oAReYyM1qKUQD24phdZ3g9EPjD2L5XpCTDS",
+   "trades": 421,
+   "trades2026": 421,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 89
+  },
+  {
+   "wallet": "5NEnZPMMeWD9ZHQ6Bc2RXGNT3MHM1b6jagFTm7N1SnK7",
+   "trades": 447,
+   "trades2026": 447,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 93
+  },
+  {
+   "wallet": "5psbCa3Y9LTMhH3uykQuong8cVG6Pak4FJgQzfNmXZbg",
+   "trades": 456,
+   "trades2026": 456,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 91
+  },
+  {
+   "wallet": "5rMLhajivUTSTtMBXebQg6Rw2WFBmSqxxyxhqJPnS2Jq",
+   "trades": 455,
+   "trades2026": 455,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 91
+  },
+  {
+   "wallet": "5rwkrDTWDDRV8jQozXdsxtrXKEp5e1ZSkgjU1aFHsjoa",
+   "trades": 421,
+   "trades2026": 421,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 88
+  },
+  {
+   "wallet": "5TsyQxGKbUwrSXQSrUjvxGio6SDKRL9brwqPPjQBpis8",
+   "trades": 430,
+   "trades2026": 430,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 85
+  },
+  {
+   "wallet": "5U5zgyLj3qWHBTdsTJQsnLyHU3jc8QWvGLQDRQgFfVJs",
+   "trades": 433,
+   "trades2026": 433,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 90
+  },
+  {
+   "wallet": "5Upb8RfrkrspWsb55ALA6DuZq8T2nbSM5mqyaEQBGnKi",
+   "trades": 419,
+   "trades2026": 419,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 88
+  },
+  {
+   "wallet": "5ZMbvuYd9ho4hQLiSiyVgM64T1cCGQCWuBK927pY65Kk",
+   "trades": 434,
+   "trades2026": 434,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 38,
+   "pnlTokensCompared": 88
+  },
+  {
+   "wallet": "66gxDms4zZHyaWRegpEeCiNkrRBKHU1hKHsC3gc8GodR",
+   "trades": 445,
+   "trades2026": 445,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 39,
+   "pnlTokensCompared": 92
   }
  ],
  "misses": [
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_480545484_38yJow5K8TW5KSuyeM46ppemVmndJGjpumXWCXCzzWpw1pwTdVaigSGSkopfNjMTWPh2ZFamHmMLVvRbWYDSWZxs_23_1797065676",
+   "reason": "onchain delta 0 vs CoinGecko 3179122"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_480394401_5s2jqvrcyBNNbbyZ1Tqk32ijNvmynXh4jSvHqsnr5cqmd6u28KUqZFiuhpiKGQoDLZHjvC3riKmYbxcsipxWJyY3_48_1797033357",
+   "reason": "onchain delta 0 vs CoinGecko 111396917"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_480349257_58R5wdqMZoarmEYmF95XUz4iU1MQwwuLXMPnCaU1uHbZikbGmwVyXogeb67utobEY2DBWyqh34H7wH4mrdJDZX9R_48_1797023659",
+   "reason": "onchain delta 0 vs CoinGecko 23978122"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_479566477_oCAuU1D5ffKX6Trmf7nnphH1sX7sm4NwfMgmjSpAwBsyWqWud53iKsDGSzkocrqFKNUpapADQRfFGpJHVbQxryd_33_1796855707",
+   "reason": "onchain delta 0 vs CoinGecko 723466"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_479043745_FWUVJka5xoQBJdZsN1oigVggfHGP6XDvGH9y6qQWNndeb6Hj2kzeCmxoTS2TAmNC1Vwip29JU3xGDhvBduqfFRx_18_1796744000",
+   "reason": "onchain delta 0 vs CoinGecko 2243844"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_479043745_FWUVJka5xoQBJdZsN1oigVggfHGP6XDvGH9y6qQWNndeb6Hj2kzeCmxoTS2TAmNC1Vwip29JU3xGDhvBduqfFRx_10_1796743999",
+   "reason": "onchain delta 956280636276 vs CoinGecko 946717829913"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_479043246_4vp1fdAbt8mL34tBfGtKJvQRuFVZtrtjg2xyFAmAm1fJj3rZZpQ8YKTWCDfJ9Ti9RtmgahJy3G8ragwtYxf1M1z2_49_1796743957",
+   "reason": "onchain delta 0 vs CoinGecko 6287814"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478963169_4jxJRPer5AVCjqt6kwGrYUxZJAMgS7o5hSCxGeCoJycZhhNXbXmf3t2VHwWULbRnzkSVwFBqrJs4XmCxsNrUXQVt_16_1796726798",
+   "reason": "onchain delta 0 vs CoinGecko 22833351"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478729876_nQVZobRupkFkhVoThJmuJnsmCV2YUJQoWfofcxJQLYm3KtFta4BkhgWKNPz84c2eQrTff4ckcEx7yuSiZFZ4Cpe_110_1796676992",
+   "reason": "onchain delta 0 vs CoinGecko 22908"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478719945_5fZTTGHB8pDCf5mCp3ZE7LvTioo4xhL25Yz2mNsAmYT8poCtzn1Cp6esywBWdL4JSLrT5G9R9eSecGTmuXgLW1wp_26_1796674876",
+   "reason": "onchain delta 0 vs CoinGecko 40629"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478717892_5kJRTH2i99hw2PcE9Y44wg8LTULGMv9HtkTjEyuYEstYpFurMHqADHi3KJmnkMKGHpVFM1CjhN6DELkpJaraFwX5_514_1796674438",
+   "reason": "onchain delta 0 vs CoinGecko 54874"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478639367_4gsjwPq96UUy26FbJFkDDhVPgxJmrhrbymH1HQbvZKmCkuJqCrNjezVgAeNiXTwKgi5mPDgS2cAnznq9ao8Hg6gA_19_1796657769",
+   "reason": "onchain delta 0 vs CoinGecko 3020891"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478612369_5fjjikp9fqeUwN15r6jvggvS7478QNe5ggLkCpz8aDS1piUEf2t7AcQjMgJ6N4nf2HyFFiqBNz54rqDy6Xp4zwXh_417_1796651945",
+   "reason": "onchain delta 0 vs CoinGecko 63302"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478612369_5fjjikp9fqeUwN15r6jvggvS7478QNe5ggLkCpz8aDS1piUEf2t7AcQjMgJ6N4nf2HyFFiqBNz54rqDy6Xp4zwXh_410_1796651945",
+   "reason": "onchain delta 0 vs CoinGecko 64070"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478367997_btoAirHFEeMhQyWretyqkPTeCEPYmJGp4KYdsZuYabp7w9Wcu2wCBqvzUu7UthD2DKvsYc9kZmf82VajeMo6BrZ_115_1796599889",
+   "reason": "onchain delta 0 vs CoinGecko 4652395132"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_478367642_uJmNuQQcn6dobq32KJtX4fPzs19qrJsUgfVwscUoNMzNiWWHvCQBBDTR9g9quBtEbkiry1fU2czXmieaLTZS97X_522_1796599817",
+   "reason": "onchain delta 0 vs CoinGecko 4162198653"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_476634619_42tdRsArh59RjNMmgSwrN32jF7An9S5pbN6L2QcQXJYNMcC9CBXqQMALQe7GCMTCPj8CNXDdYuZxXBY6dPfoqW2a_114_1796228675",
+   "reason": "onchain delta 0 vs CoinGecko 2236817"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_476629377_2iWzL1G16bD36yQjA6KUn3nLjMgCBvCUTArNHRBLC4LsX89LACHEzMoVVDNXA9zK4WDGDgP4wkNfPWb1UiZm9i7d_33_1796227654",
+   "reason": "onchain delta 0 vs CoinGecko 1732566"
+  },
+  {
+   "q": "Q1",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "solana_476619966_53yoX9NFJ6qWzG3zWitXU3XL2mq5Zkb6sxQHFjhNgVfGiuGdKcvSgARW2NT5Qt7KCrJ3YLQcBjftRdY5nkr6zFqH_410_1796225544",
+   "reason": "onchain delta 0 vs CoinGecko 44042"
+  },
   {
    "q": "Q3",
    "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
@@ -102,6 +558,1542 @@
    "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
    "id": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
    "reason": "CoinGecko -1.07 vs Lagan 5.16 (581.65%)"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_480568626_4S3SVpqtgpmFPcAKku1NnKYA9qCqXZedJ3JBR2PVmRFS4z9kCAX4pHWxkiVWFqH4v99oTsRdBjdCTAj6i9jSLcDS_214_1797070633",
+   "reason": "onchain delta 0 vs CoinGecko 12717"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_480535888_3ymfbN5nzS9Vd59GGQ7W34fajwT91uGDVtFoKwFjEeThbdhwHx6rLmkqn8v1LdYd7sN44naRYwM1XEN4G13ZRDgA_9_1797063622",
+   "reason": "onchain delta 0 vs CoinGecko 396375"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_480530524_4P8myGn7eE4U7DYXBjD9Jca48ND5zaHs3zefJ4xKmUScThMnAwXNXQZbqybFeQXMtmJN6ESEjWRxBKaeCtuUCrgm_18_1797062474",
+   "reason": "onchain delta -1 vs CoinGecko 12996"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_480423297_3TfXmjDXj5xmj2ojoTNT6zeZm4SgKCtJ7mnJGFc9hE7HReRWXB9yeJUtAhzb2zosTLmtZHqYkvFQqqLJSvKjzdG9_9_1797039532",
+   "reason": "onchain delta 0 vs CoinGecko 146055"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_480364728_2TZVjMdVMUPPEMgxsYHKetkxbCzLUoAdwAPUfXpppe39c5QQrkMKsERQ4ASCNr52FnPNwDnDp2uE388qaqnCi7eJ_311_1797027000",
+   "reason": "onchain delta 0 vs CoinGecko 236227"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_480342635_3vfEepPpe1QNHekywq4d1SRgaaDXk68qTAAPaiXf3cnEVxE8ZqxRUEAZhGYjr99QdePrKidmz4pgMBRRz56PkKHg_12_1797022238",
+   "reason": "onchain delta 0 vs CoinGecko 268211"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_480341941_4cEax5sFsPaAGjqyDiXRM3cd9qPQ5X3EKNp3zHmeibpmoBkovdME8oJDfZBCNgjpUKVaQ1ZL152LgPsEzosJT8Ct_34_1797022097",
+   "reason": "onchain delta 0 vs CoinGecko 2424737"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_479503922_32SJszhJX3yYtjoCbbYMcMaPC9vVS8FKrzgBhUsBzvnaGZdtVh7YeCzFPJwunWUKbSwbh9JoXwJVe8LCSwdJCXxM_15_1796842316",
+   "reason": "onchain delta 0 vs CoinGecko 228147"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_479124637_5nzd3pTFyZEYZKYRFryKF5jkKrrALMBvqvhSRaL859h5tK4gnpUSYwHTpvX95ZU21AYCxiXhi3WpknL92UrSu5gH_18_1796761279",
+   "reason": "onchain delta 0 vs CoinGecko 52403"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_476728923_65kAm382cnGmmuyKjfdzCAKa4NQE6pN8v8P6jQbdDLPMTS3kPSCdpwTWb1og4MHFAY8Vk1b4kPrGdsH5GGKvoscQ_17_1796248938",
+   "reason": "onchain delta 0 vs CoinGecko 718393813"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_476727096_5UV7z4SrUHqPGT7LnJrJ7Z7qkzv2bVKrLvjXsHzLESHJ623wZW6VBECZUMNncesk3G9SbRZeBBi1vS1NcZ5U8t5g_22_1796248678",
+   "reason": "onchain delta 0 vs CoinGecko 997276252"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_476726821_5SN1NZu8oMitX8xhjAFh7LNy3LjLFNYQsDv6JoasUeGiC9fnXUEhR1ayZG7AoQJkAH2HQbfzWN9vSCMw9iv83AMY_29_1796248485",
+   "reason": "onchain delta 0 vs CoinGecko 914654002"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_435410335_hiecL8yzf3jGYLZdq8gudAbgiWxb5G9AorNJEs35NrBov15BAqLrgjUDxsuhT5Xg1SFd6YD2uDufKQqNwEgttwY_214_1785101589",
+   "reason": "onchain delta 0 vs CoinGecko 3391923"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_435166996_4DM9Pqe4Z8D39MGWW9ZVT9gRZnN3a1dd1LP6SXmNk39fkuMxprqfA2ZvDkwXjopSjBEyCudBqZqgvusrpMBUe1Hv_227_1784999402",
+   "reason": "onchain delta 0 vs CoinGecko 896779"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_433985498_3iniYPH2sQCAiXoLKzihyQ9nA2E1htL4nQzQdHEA9owEiTBUjR7VCDctjV1L2PNGCfYj3BvYUpAZmayqr8Zr7zSM_511_1784501969",
+   "reason": "onchain delta 0 vs CoinGecko 29724057"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_433549944_4sp9yTWQBAm5Yaq5meRxSkQ4K6LFvW8pZR6Mf7pKj5XFBThgqcdfgaWpzFjoLeony7Csnbkegog9zU9cSHuja9mg_219_1784319877",
+   "reason": "onchain delta 0 vs CoinGecko 397317"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_432918888_2K9Do4gb7vAXFxPZyo3wxg5qwimjwsoJf3YHDviErfWxtzPECEjrQCw33qfQ2BD8kUkHe1sj2WjeikkqSu2WRBgP_224_1784059080",
+   "reason": "onchain delta 0 vs CoinGecko 131620557"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_432918185_4gBFVdzWFx94bCQmpm9treuhvqazrFSUh34GYeMggaBDArwDNxST5hEbydps5PoPXjJqJrpRMPKSj8Eii9tVYKLy_216_1784058782",
+   "reason": "onchain delta 0 vs CoinGecko 994621"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_432503699_2P7V5JTxoMGXzDUDwoCiSySZN7bguQPovCGow4E85ErkZob3WqXwwzfXHW5ZQQySaELoFHKhKSRmKSh5hkjRavJB_223_1783888397",
+   "reason": "onchain delta 0 vs CoinGecko 13388400"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_431775688_2DbYiRp4rhgdBhAqE2LuuWUVcRa4W7Nd5D9nF8psKeux2ZLj1UswuNTH6fjrZ5kL61hs7PZU3EAko5CswL1zJMKp_214_1783589994",
+   "reason": "onchain delta 0 vs CoinGecko 2091934"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_431686612_2Vc6LC5Bo9MqqtR26bq84V7FbT46jLfGLjXSFaBecKtQKJYaHFRkXzrWaWv8Fr2PY4HLXzpsxRBNSSztvXanedfW_214_1783553585",
+   "reason": "onchain delta 0 vs CoinGecko 3561500"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "solana_430808182_3evoMRD8e39aZLFL9xo2QDzJpn64PngkJdyVwpQiSVz4Zb9dcJRekGnHiT9HpvBCfCnVCgacwFigRe2oKZuSXfJF_219_1783197678",
+   "reason": "onchain delta 0 vs CoinGecko 341602"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump",
+   "reason": "CoinGecko 15.54 vs Lagan 21.38 (37.61%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+   "reason": "CoinGecko 13.52 vs Lagan -0.66 (104.90%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "reason": "CoinGecko 7.03 vs Lagan 8.95 (27.39%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "reason": "CoinGecko 0.50 vs Lagan 0.27 (45.18%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "reason": "CoinGecko 0.02 vs Lagan 2.63 (15546.88%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+   "reason": "CoinGecko 0.01 vs Lagan 2.62 (38669.35%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+   "reason": "CoinGecko -0.00 vs Lagan 0.30 (28007279.48%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "reason": "CoinGecko -0.47 vs Lagan 4.25 (1006.92%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta",
+   "reason": "CoinGecko -3.95 vs Lagan -4.24 (7.50%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "BuK3BYo79xiJz8A11LCf2qtbNzQXEoHTsbiHNFgJpump",
+   "reason": "CoinGecko -11.62 vs Lagan -6.88 (40.73%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "id": "6baGyq4HLbUn93MQUGFqBktpXP8BRjpoxSsAap4ppump",
+   "reason": "CoinGecko -18.60 vs Lagan -25.61 (37.68%)"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480611771_4sWoZgTyhCZJdKe66u5mVGPeqkWGPxXMK7MCdz6hJ38Si6TwC1NxZs1ZNNAH1RyKC3JkL2LnGWn9PzukzSEnFmJS_7989011_1797079893",
+   "reason": "onchain delta 0 vs CoinGecko 83600"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480600686_4RVJcMSg2qHgRVgk8Y9bJy4aqd9QLELheziNUd3ABf95Anfy3cfWujptQ2RVszY5jkJyxhpPvp4YWiZ68Uh7VP5B_7751511_1797077517",
+   "reason": "onchain delta 0 vs CoinGecko 2100"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480597706_2sd2PNpJQ52HVZ55GrtEZsccV3yNE1boTiaFukw2AnXSpyaWMZZnmCvg1Dc5cd2UZiEHrhk8vEyaZPcZHFLajA8i_17_1797076879",
+   "reason": "onchain delta 0 vs CoinGecko 4113"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480597299_4ufQuFEyPtF6AZ4vPEJe5D5JCd7KcdrwfED9Y35eQndzGpU38UFTkunwVcFRja69AENjeBoi9TUPTtrdEbXdoLYc_17_1797076791",
+   "reason": "onchain delta 0 vs CoinGecko 4915"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480596530_4taBKXkJCy4AFDUprqnTYeF6mMCwiBr3FJcD6ahBvm2u9nMCa9o1FKj3pcUzJmVQSUB78ENJDWCWD1kPwcwtw9Hm_29_1797076629",
+   "reason": "onchain delta 0 vs CoinGecko 4109"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480569179_2bueMLkJrEpTY2wLTgZuv4DWBxwKC3ZLFttcwXvAQgzKDyeV1sQjqc2KAJBR4y5rebWHVdsUyujpxAJFCdrfUcLQ_13_1797070752",
+   "reason": "onchain delta 0 vs CoinGecko 2107497211"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480568154_2S8FsdWfUwH95GgJEoFmFh5t2coWuyFiqFkgctTieJhAWEvYC9pm7dvHUaxua3GrVhewofNfjkrr3qmHPYkz6gCM_17_1797070534",
+   "reason": "onchain delta 0 vs CoinGecko 38950"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480566536_2tAAhRci2NqndMSPs6kkEoYqmH9am1P3YxHc7ZgVD8m38ZhkTzaigMkbrMeEuFDERBLe6heBCiQw3MKsmLRQKe4X_20_1797070187",
+   "reason": "onchain delta 0 vs CoinGecko 40263"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_480526191_67MivLLPLSPGrCKwnmorBLXc7TEzw8NoB7Une6kppTZQ7VmCT8cdoQunQS3MCsabKPDB4nafvf6nUPJnR5P9wPhr_34_1797061557",
+   "reason": "onchain delta 0 vs CoinGecko 615885"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_466180295_3aWsF29KMuB25wdkDQYpbrDhewc2qAqZANrzHv5D6y8YgQ3xygpepf4tMr6ivfZAwTkzjXJkLqF8q4PzMCq4aAxy_310_1793983289",
+   "reason": "onchain delta 0 vs CoinGecko 1381276"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465926836_2ouGbzaxu9WMMTPDk8Ewn1DdCrYStMe7xfdBnkfoYY1qxmn4PGaxzvcFPfktFSvmeevH7CX7fFHdDhwxRSjwGavc_33_1793929059",
+   "reason": "onchain delta 0 vs CoinGecko 485233799"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465920580_aGbyEkApDYYgA3FbKZYFTaYfisP181WGZMGgKta1yLe3Gvtqtut3FaG5egfSnNdv2rfTkuTKkAC92N3LmGAtY2A_36_1793927723",
+   "reason": "onchain delta 0 vs CoinGecko 28279347"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465907698_3ZvtEtPvK2GANxkqiPRQKobHtHDme7CpqespoYNDqmSWfm17tqV7gfc7eUFwu5bYBAkjcpaginzDKDpqMif71x4x_33_1793924967",
+   "reason": "onchain delta 0 vs CoinGecko 325050"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465862555_58L3YH4A1WRXJaM24tN8y41civcSc5adA9xHCLggcoVobPDrht3aQjhvrzYernFeJq5fpKADgtUmRnCrsbL7bDZE_38_1793915309",
+   "reason": "onchain delta 0 vs CoinGecko 999934"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465826501_DLWgZnQ3wEA2zwa4nGGmJKaNaABZ2bJcCaNqAhSobvGGExnP93keVPT8WRdfe3Jgycpbj2xH5qVUi4e8VKejgDw_17_1793907597",
+   "reason": "onchain delta 0 vs CoinGecko 6710"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465797322_HUknYMuqSpdbSFEXwLfJSqPRujRgo6MrSpv1dgxHGe7A6XnMqQHDXAzWctg9AASRbVF53nbN8o2uzQg6YviFnRk_14_1793901336",
+   "reason": "onchain delta 0 vs CoinGecko 8932"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465766330_5Q6eHZm49XJZWUWzyjBoSoUcLfZJS6J9oVaovkrqAoJNpDNmHSMuQif962jkKKXs439VrMDaayvVwEJVDRb1FLua_17_1793894707",
+   "reason": "onchain delta 0 vs CoinGecko 8064"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465764454_4xE6KFKb49QJmfndNrx6yN3ko7R3wUXA6uL6c4AU25UbVd9X967EBeWmWeLKyQdyZnJsK9L5MXHAXQZ5kFYZ6JxB_20_1793894301",
+   "reason": "onchain delta 0 vs CoinGecko 8974"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465747845_5cma2qag7WtKDQaq6gYtBvct1iiJnDukmtaBoh1kavZprPL1BhEMBMv4CbvbenBXEogdVj3LVfySw8WNTGnNiswg_36_1793890751",
+   "reason": "onchain delta 0 vs CoinGecko 107054"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465623447_5sFxfuS6spovKt3ZmwyMJCHTzE3WfEE55uN9XhZMamRNHgMUL5xDj193X9wk9cyLwNZDVThJJ4Qy2FTmbVJ5Pw1d_18_1793864377",
+   "reason": "onchain delta 0 vs CoinGecko 5838905"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465479223_4k8k5vHwikuBXzxFeNiM59L6jSKhwdpNmsj95f95UuH9gW9dHLcbKrzuGVt29d4yC1PRe9h5FXkEHrpMArrRT8Ee_22_1793833431",
+   "reason": "onchain delta 0 vs CoinGecko 433656"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465478632_2PVc9fxjb1iEQDVJ9vs6J3vht94X5odYYNLkUSzGEFFcgpWNd927SNzCJczp6qugo4q4gZirfBfTbqmLWLuGFp3L_12_1793833349",
+   "reason": "onchain delta 0 vs CoinGecko 108472"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_465398162_4cYj8PyATPFZnPw9AUgVx52JutBU8UJZB6PpqmwzSmoxZaRbFY9HNPZy2pczoDBF97kMzEmRepMbv6cd5yVLCSAB_311_1793815985",
+   "reason": "onchain delta 0 vs CoinGecko 257963"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_464302485_356jVkXggmQdnympd6QcvHyDrKbZJpJG2YgDG9weQMC8rZQBXjiwkoCyidy9ECZTzAS9nTp8YUEb9sju5A1BMnD3_36_1793581196",
+   "reason": "onchain delta 0 vs CoinGecko 115267"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_464222310_3hDxqhxBHwUZ1mTvPcW7hRp59Q4hVR9WP7PTXDpeRTikX6fkSD8rhmsUrvjsbqagsTgYHtF17FAXZEZsCTKRdmGK_56400814_1793564012",
+   "reason": "onchain delta 0 vs CoinGecko 985020236"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_464167236_3xxZA9Efmt5YnLGJPf5MdjHictGBYcaXmKcEnFavsPv7MfDnTHNYU6VCxd6sNmFK3D9uAtiLRxMhKYzEnuW4RkZf_12_1793552264",
+   "reason": "onchain delta 0 vs CoinGecko 257378"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_464156776_34gi9sUWQ9QYy1WWcXiowWvyj8haqHeeJxRZN6iUu34T2ibBm1CABvGUbDDGzUA4VPLs8bTrzbvLGEDEhMwpnbsx_12_1793549976",
+   "reason": "onchain delta 0 vs CoinGecko 353219"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_464149570_26oV5xKFxUZrtpw252VqBGK1Bt6ND5QaLw8itYpoapF6R231g5vyZRp9QT9pQxhw15PeVz8vSMebPBrqRsBwwko2_15_1793548427",
+   "reason": "onchain delta 0 vs CoinGecko 563348"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_464146126_3KQdtdC3xUwnsheLYJr5odyP3a2vv2eGeecw8doVUDyGzM4aKv5r8xNf9uU129U1z9bdgFtF2W68xZ1pnfXXbAbR_317_1793547692",
+   "reason": "onchain delta 0 vs CoinGecko 54441"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_464145251_5cjCXgWBTGn2oJBG4HYk1LnUp7AhjrS2qxCRBL9xZbAghQuuLPQz9zPeJKbvMiDEtWL4LpR12uS4j5pPA9Jbzkg3_33_1793547523",
+   "reason": "onchain delta 0 vs CoinGecko 415374373"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463794235_C3Xoy8prvq8v6PEqMXA9mh5FjpH9CQga8VnmyYH565t18xDkUjsYRZ8Dc5W3Bt6nwTrUGgVhBWszAW5aWmsSjpr_72341111_1793472345",
+   "reason": "onchain delta 0 vs CoinGecko 288703457"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463794177_5Zs64noJHZZqMd9cZsFNoGktzZDYQ1jRWyNZUacWmQxypJPwadrnUEgcfAkvt7gdS37MHKgX5Cv2FHpB7YtDV3cC_20_1793472341",
+   "reason": "onchain delta 0 vs CoinGecko 806108"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463790588_5GC9o2NjMpstV5Rwn7tKzNZK8zFZbKmsHHeSKK2h9ywowmK5aY54kqGMr11q1kmNk69KdYYnGnBo3xAwYohdciVt_316_1793471572",
+   "reason": "onchain delta 0 vs CoinGecko 30659856"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463788191_4nccRYQiKW4d13u5Q7XvmpPmy1j5bP9YdV1EUq9sWw6GHmo4WQUYTN7M8KC4eLSV3W73U26ahMzBReaEn2TWQ8H1_318_1793471056",
+   "reason": "onchain delta 0 vs CoinGecko 10861744"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463755249_58YuywUrp6Fbaib88hr6PrmTHXrdRFEmarhiYUVAh7KeueiB4ATGNegipvcynX3wDNpCSSCA7qc6mfEMrDg5w59J_17_1793464003",
+   "reason": "onchain delta 0 vs CoinGecko 149282"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463747450_59B2ohDzjG6SCHZ6Q7c8512hg5gcnVHpMVZSiPSgNXigtyNq1D6F2gFN11hRU58gHeJaFnozsrNU8pfE3R3ipL1m_12_1793462323",
+   "reason": "onchain delta 0 vs CoinGecko 1071325"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463741342_3HCfMMnQgS9ABffBz8TCSgng115NvXXiv81YEyax2qJw2b1QnvS186A46qYevCHy3c7BwzNLX2FNZnTvFgcn4Tsj_24_1793461014",
+   "reason": "onchain delta 0 vs CoinGecko 463407689"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463740046_36LcfHEBXvVZsoNsFB3CBerfAxJwZDKdNCi4o3v9TeyGyQ5T5Ku7T2bhKGzxTgHjL4LBUyb6YjKSS4NrQ1BuuSnq_18_1793460770",
+   "reason": "onchain delta 0 vs CoinGecko 523013507"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463739303_2BXkA98p5pDccyeLrKAdjQ7txVsWHD8dsnUBRN8V5szNGxkQ7YoXnY9f1ixVUB3US4MxHNCm6MDv68f2YogJzoAs_12_1793460583",
+   "reason": "onchain delta 0 vs CoinGecko 103246"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463734876_HBYFh8GdGYmi4YoSp3zLUGtTav8ZxukxTPPcRjV6jPw8GtuEJ2eccg1hRXVMuob7BUNp8K4Z4jgxFpM3D2iCNAY_12_1793459633",
+   "reason": "onchain delta 0 vs CoinGecko 208854"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463734686_2ZQpWr2GtdNAJjpmz2zToqrPKhVn88KReXxchwNn7vgpkgDDWFtpZnmwRNYjghiKgqbKUPPbNcuXg6hcU64xKHgH_9_1793459593",
+   "reason": "onchain delta 0 vs CoinGecko 314443"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463729247_5prnfwX48A6TLdy5B6vkdA5vgAvSFVXUTD3vPZKXvsN4yE9jxkRRRqgTBPb9SwVtEdudhUXVnSCAuBqG7F88pQU4_7_1793458428",
+   "reason": "onchain delta 0 vs CoinGecko 460474"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463729154_5x2294Ct63qDU2j33sgg16YqmmFU3UYFNkb7C2c8yidCktXSQ9LvmTWDsUmkw2asabNqwQ1TnN8JAzSWM5R66aQN_9_1793458414",
+   "reason": "onchain delta 0 vs CoinGecko 258323"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463728884_21ZhnuvioYti9PfepqA2UGEi4R9CgeN8FtRCAGnYzjv33PnNYMwWbRb6dgLZTPAaYBppA4WuFveY83y6jKVTALQX_17_1793458390",
+   "reason": "onchain delta 0 vs CoinGecko 593311"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463680121_5DDwhDLM5W8KhejDmxi3TDdG4mWCHDccWGmGR55UoUkcVqGbcN8EsuTCJHVDQPPJLqHo8o9rx8Nsgom9bB3z6tWz_12_1793447911",
+   "reason": "onchain delta 0 vs CoinGecko 538940"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463637442_3uP3gJBXT4efrUjF9Vx4gqxcsu1AhDdcYinm91JLYE28Efq6NDQhz7cxS4nwpEJ6Twei54GQZRvBh4G4hT2JNj8H_18_1793438772",
+   "reason": "onchain delta 0 vs CoinGecko 1398998"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_463620062_3vo4Tyu3PT54rQZwwhc6cqXXpRzdLuDyS9grZXS6HAULU5aB1F8c9whdXeirPKNAYiJUC99hB1GjSnQn6Nn9w7Fr_29_1793435086",
+   "reason": "onchain delta 0 vs CoinGecko 3407580"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_462510475_2JUzpsdbdETYXdfZiSyXCjqUH3Frz1EXj8tymSyBfxPDgPMoZntTdK78ag3FizqnxuLhsKRPbEepp8F52EpWsU6_12_1793197789",
+   "reason": "onchain delta 0 vs CoinGecko 307378"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_462465195_4GJ6CrjQYuEgH64tCoLkAQyaXmLUZWmQ5xPwxzGTsRkw23sn69gakEoMF4NQRt4dJ62Bw6SFJXXwHsvDyYMRdW86_27_1793188130",
+   "reason": "onchain delta 0 vs CoinGecko 1067474712"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_461076215_58uL5BgzbuFPeCNvePoN1G2QdwgoMJbqfobBZDsbRn9k5F223i9CZEuDrUJwjcW3dtMUFGEbyJoMif15gSCtqHwv_27_1792892899",
+   "reason": "onchain delta 0 vs CoinGecko 46322754"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_461076215_58uL5BgzbuFPeCNvePoN1G2QdwgoMJbqfobBZDsbRn9k5F223i9CZEuDrUJwjcW3dtMUFGEbyJoMif15gSCtqHwv_22_1792892900",
+   "reason": "onchain delta 0 vs CoinGecko 13916965"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_450356949_62bBCVYLSVF8p5wjVsKVHMmVxDbLz4CqEaV8dhjJrzon3bqXFtyZ97WM5JGqNc9mioseSS67LJk3GgwHjUwm4Hcc_226_1790340502",
+   "reason": "onchain delta 0 vs CoinGecko 205075951"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "solana_450347739_JF1yqoPbDKstNczgeutamQ6mJK9DtJ3fkX8jtJj85GBMyXS3NgCc58qitgRPg2ZGCwSo4fCnje5mE2jvq1P9Umc_218_1790337996",
+   "reason": "onchain delta 0 vs CoinGecko 7025935856"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "reason": "CoinGecko 3.19 vs Lagan 5.37 (68.30%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "7zfaqkUtUKUYywDoj1R9zQZgwRj8EVZgKdp7TpqKuEQD",
+   "reason": "CoinGecko 2.19 vs Lagan 2.93 (33.57%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "HzodFRVSENfzs6JENCfWjKkoYEjJX48w53LeU21spump",
+   "reason": "CoinGecko 2.09 vs Lagan 2.23 (6.84%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "4xWRsdRkre5ibf3ZyS2eje6sUY8wGnmtSHx7gkGtpump",
+   "reason": "CoinGecko 1.75 vs Lagan -1.43 (181.82%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "uFp2mFRw6mhGtYf6UK3eP222CxqqzuGiquhJrWapump",
+   "reason": "CoinGecko 1.55 vs Lagan 3.01 (94.94%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+   "reason": "CoinGecko 0.85 vs Lagan 4.31 (407.21%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "HNxyGpz8AkLqmfBBKMzmugkPE5Bahj2bGPPTNgWGpump",
+   "reason": "CoinGecko 0.80 vs Lagan 1.51 (90.32%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+   "reason": "CoinGecko 0.25 vs Lagan 0.23 (6.72%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "reason": "CoinGecko 0.08 vs Lagan 0.04 (41.10%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
+   "reason": "CoinGecko 0.02 vs Lagan 19.27 (97938.58%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+   "reason": "CoinGecko 0.00 vs Lagan 1.00 (29859.83%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "reason": "CoinGecko 0.00 vs Lagan 1.84 (100.00%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+   "reason": "CoinGecko 0.00 vs Lagan 9.66 (100.00%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "J141JCiXKGcrhDCgWUTCL9qz7h943iCibNiLNfqZpump",
+   "reason": "CoinGecko 0.00 vs Lagan -0.65 (100.00%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "reason": "CoinGecko -0.00 vs Lagan 4.90 (15763194.98%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+   "reason": "CoinGecko -0.00 vs Lagan 1.71 (100143.73%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+   "reason": "CoinGecko -0.00 vs Lagan 1.61 (54115.33%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+   "reason": "CoinGecko -0.00 vs Lagan 1.90 (57549.00%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+   "reason": "CoinGecko -0.01 vs Lagan 2.82 (24932.82%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+   "reason": "CoinGecko -0.02 vs Lagan 4.83 (28282.14%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "AhBidGAgv6QbKSWfrSCegGrzFLcBx4E5FNYTKHNQQj6C",
+   "reason": "CoinGecko -0.03 vs Lagan 1.87 (6741.34%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "HZbiEpF2oM658EpjNRRqxharz5L9Ddm8akpSH2R5pump",
+   "reason": "CoinGecko -0.29 vs Lagan -0.47 (60.10%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "reason": "CoinGecko -0.60 vs Lagan -0.68 (11.87%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "9UsqNrLYDraDbCveJX4v9dLhzdmiyP7xHdQmVBM2pump",
+   "reason": "CoinGecko -3.35 vs Lagan 2.04 (161.05%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "HvitmAeh6TkToQonoiNwqWcrZsYdYiaSZHP7yMmspump",
+   "reason": "CoinGecko -6.22 vs Lagan -6.55 (5.26%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "id": "GBZrPZmP7LvYMJBMZcX41W43QmGoVQBVwWxazkg1pump",
+   "reason": "CoinGecko -8.74 vs Lagan -11.01 (25.96%)"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2bwdKNuyyFaFeLtUk9hKn47EXrJbWLXiScrDC2YtGreo",
+   "id": "solana_480501843_XwPUhpRmCqtoZrz47w3sqZEATwErKCRyzkk8sJHtRtxgGxoQyQ83DpzKXFbxpEzwCNBtKyNCX7je6GMXRmcwBsd_30_1797056349",
+   "reason": "onchain delta 1895481984 vs CoinGecko 1894537077"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bwdKNuyyFaFeLtUk9hKn47EXrJbWLXiScrDC2YtGreo",
+   "id": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+   "reason": "CoinGecko 0.24 vs Lagan 0.19 (18.19%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bwdKNuyyFaFeLtUk9hKn47EXrJbWLXiScrDC2YtGreo",
+   "id": "7x7gRqz2khJiixmJHwo5VhrKZ3CRHRfLhY9DXrWg17RS",
+   "reason": "CoinGecko -0.33 vs Lagan 0.41 (224.03%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2bwdKNuyyFaFeLtUk9hKn47EXrJbWLXiScrDC2YtGreo",
+   "id": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+   "reason": "CoinGecko -0.41 vs Lagan -0.45 (8.22%)"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_480567660_wRCp1QrYzA8e1LJfdHjyqX12EpKMX9pCQtJuoaAkerH5EYUthU4bgAGdbQ3htQKMaKT1eYNi28sLqqFqeQw4b8j_228_1797070429",
+   "reason": "onchain delta 0 vs CoinGecko 3373"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_480551873_2TumAjF3hVoQdeBfL1emVXB2jrBkX7gfp6eTorSPx1uG5JZgpKLNLKHdDQTvzA2moYKhLTFcPA1gJNfrXC3d8hh6_60_1797067049",
+   "reason": "onchain delta 1758642 vs CoinGecko 1743694"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_480574721_64YCc6BZDq1cPVchQC7CiwX8cQKksX1PLfM1ZCc5zPCpDnHmuPrXCs1dZeEnLJNhJDn63uNgSHeND3sBYuZXfyDW_50_1797071947",
+   "reason": "onchain delta 3000449 vs CoinGecko 2974946"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_480551258_2RhvK32hobfxjKB5UNS14ikjjEEYBSexS6fdHTuoNWR25ixL38z32dvywa7P43oYtA9wbe2JT8CKjokfcgqFfyzs_228_1797066914",
+   "reason": "onchain delta 0 vs CoinGecko 14937"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_480194841_55nUEy2rsVSDpDRZauNPoERxkWue9azJj91ckRzyDzZHqKRoBDuEiR57tLhqfWRzfNmnQC3o9UUaSrH3qD3YheBf_62_1796990488",
+   "reason": "onchain delta 1937425 vs CoinGecko 1920957"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_480194538_5nuUKsUyh5mA1QE3fRew1oVcsnForf5TMB2iMRfn1Tiac9hPaFLkxbn5duqmXS4bFCVNZT2KSSzyHpjkY6i5xTKR_52_1796990419",
+   "reason": "onchain delta 1937424 vs CoinGecko 1920956"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479867669_4DEnqWq7NRujPBckdBGzhEAtNh18otpq7vqTr2RXvDdQkEr5zM6p9xRu3s5zrMCcrXZ5coTgPzPPmsgfiR2ETrEv_217_1796920294",
+   "reason": "onchain delta 0 vs CoinGecko 500530"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479838934_5XE7spm7zRqs2Y9MMtykrewcwJbEyFN69ofvFXx5wXRdt2WKdwYGfVCrh6whwEj6U8tvEBNyirVpyHgEkDwdLkRU_32_1796914141",
+   "reason": "onchain delta 1569981 vs CoinGecko 1556637"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479824811_3cYrxyuzVT84uCGATh2y3cfnbvSkbvJTbgChMdhYMXzgs6nERi2qTBPvZAvV5uNJKkMmfGFGPCdbaXYmkJZG2Wmj_26_1796911121",
+   "reason": "onchain delta 0 vs CoinGecko 10166"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479824811_3cYrxyuzVT84uCGATh2y3cfnbvSkbvJTbgChMdhYMXzgs6nERi2qTBPvZAvV5uNJKkMmfGFGPCdbaXYmkJZG2Wmj_7_1796911121",
+   "reason": "onchain delta 4999665 vs CoinGecko 4957168"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479824732_24Y6u26TjtQYNAEgBiy43ujxaSkHTppPNvpEMdhFHJRxmkejA8FqSKx6hAZi7jU7SSUofP8NJcJqEwYGJie8JQuH_26_1796911103",
+   "reason": "onchain delta 0 vs CoinGecko 4095"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479824732_24Y6u26TjtQYNAEgBiy43ujxaSkHTppPNvpEMdhFHJRxmkejA8FqSKx6hAZi7jU7SSUofP8NJcJqEwYGJie8JQuH_7_1796911103",
+   "reason": "onchain delta 1999900 vs CoinGecko 1982901"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479816582_2AqLj9qWPe73hkEpV2ooQQ1i7KN6YYkc3Br2AWnUeRHQ7yziHmsu6ah8MJ3i6WoNYaNzU4PDxoCwrNED8q3LkHPh_7_1796909375",
+   "reason": "onchain delta 1238909 vs CoinGecko 1228379"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479784336_5Q6WySuvuPJpapLS9NQsP2QVvZSL316giTbdpH4j8bcVjrXqo4XQ8q4Xh3j9Tcvko37U54MHmoZQW4htViNVzuav_40_1796902464",
+   "reason": "onchain delta 1999887 vs CoinGecko 1982888"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "solana_479785271_5cxyEjms6fes7vpouyekrKNJ5i9nqnEXNRXhsWDhYq27b3Sxw15386xw28LtxJEsBDJMAAAzkycJHMkFLUH1wDMe_7_1796902642",
+   "reason": "onchain delta 1749901 vs CoinGecko 1735027"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+   "reason": "CoinGecko 33.35 vs Lagan 15.04 (54.91%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+   "reason": "CoinGecko 0.03 vs Lagan 2.00 (7647.41%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "id": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "reason": "CoinGecko -0.00 vs Lagan 1.81 (580954277.06%)"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_480595363_4jfmoiwHWyhHgpfeAvnySbv8dKtnrsex6DxtALY6xURXhtt38QNx96gVNmDx7heBePTVB5tqUxfMVyzxrWqgTR7H_210_1797076378",
+   "reason": "onchain delta 0 vs CoinGecko 17092"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_480590349_5ehMeLsKz9NmyRZEJA4tY9hsMg6He6zYZoLfpvZfwLQGk7fDmUEzqGqQQz3fFYtt7tyCHUjhnat1r1wJ4RL8hfRi_313_1797075299",
+   "reason": "onchain delta 0 vs CoinGecko 16377"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_480585221_4ix3BAXVS9A7K8KKrUdzUDMc8yXH6TiQKUCERXcpko74PJbQTmZNicAFeNByExDLa8b9UqkNAerZGsdpAuEbAbA7_16_1797074197",
+   "reason": "onchain delta 0 vs CoinGecko 1077900401"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_480574977_2wEYLQ2YRcJTPdJAbuQHmj6nHxZFQGUgL1R3baKy2td6sjkmQibfUZYgn3h4gXTFodELuxMKFr1r14rX8dZ2eQR9_28_1797072002",
+   "reason": "onchain delta 0 vs CoinGecko 427242542"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_480573894_66SZ4C2PxhJUiGPMUPbpvm318y3sS4AfjVj3J1TSUq45bwPmsh9KZhgrLXmFhWxxcHQn4Dr8AZswnGamb7N8QFLU_38_1797071770",
+   "reason": "onchain delta 0 vs CoinGecko 854978727"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_480573466_3Z7igDmaqgYGEeabFwfpZrLLgukMvZkkD5V2m19FhwoRRcLeDnWSxxM3REvtkrupYbtb6o8zyWmTa5M8QBXc2xPq_16_1797071675",
+   "reason": "onchain delta 0 vs CoinGecko 22561"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_480568313_5Z423rUJgQavTy5nyLEcAooVVotEWw8hUdnG9MLX99V6g2HCeeAn3JnpBd7hKmaCHgdnNU5yAvJR2Kriiu48di4a_621_1797070567",
+   "reason": "onchain delta 0 vs CoinGecko 24521"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478954212_XzeGF92K7uq3bwDiMwhsgrRvAL3UfkCPiyozJgQAUUSq1KFvB2hkVd8EKt2UauK1S45UkM9K4YqbyNe9ua7QnTv_17_1796724883",
+   "reason": "onchain delta 0 vs CoinGecko 265354572"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478940402_2XUHfv3hXk5mdp9PvXWsiBBeyrfjLoDrDv6QcCc1CsZUoA2j9rb1VgP2bV23ReVFdbJRc6hqMVaVTPAdyDKFNgEs_38_1796721950",
+   "reason": "onchain delta 0 vs CoinGecko 416072125"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478940270_4DsFux1NdivGE8tFDyW4Lc4URxCiExGGj7GX7nFcJPHAU4t5PfEHGwHTUXq9wEmENHg9eRzbhSnyarw5Ktvqw6P8_16_1796721931",
+   "reason": "onchain delta 0 vs CoinGecko 257625368"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478938836_fN5AzPnbbhLaKzfxt5aAh7F2GPM7v6zraTvEpHB5GD2yw8LQz5bbN5yEYVNTYQYSuHvYNaipsKC5qhjLmQTzx9E_48_1796721797",
+   "reason": "onchain delta 0 vs CoinGecko 407578117"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478594273_3fraisGKa19EhkqHT9ytTtBW7bzbM3SJYeEPg3Q3NwkSaYBnS3WVFxoqqkKKcG1oKtKfkGV6HEXd8LhQ2HuuJmup_213_1796648101",
+   "reason": "onchain delta 0 vs CoinGecko 199"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478589771_612Jsumtj7VsNmYzwzYVG44SnMAWDW7KwprGzT2qPoRC62zHoFkSTK22jGMvAdHBWaHmPQRNA5RehZDybQ9pQa5s_28_1796647142",
+   "reason": "onchain delta 0 vs CoinGecko 298"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478587129_3EG8iLQafoStTxbPtHnqVhEJb7wtuZUNmNg9S2pCQsig9rsmeLGmUKREStEUkBe83DhDMrerLmtKR6igLd7GKbdR_15_1796646574",
+   "reason": "onchain delta 0 vs CoinGecko 940"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478577369_j6V9TxAVoGhtCxC7ksTtujnQMdi6DwRzorP3KfAC1AZhHUCsUoYjwAJbTzRKGd64qu5MNo3bTDCkVPJb74fuvp9_28_1796644492",
+   "reason": "onchain delta 0 vs CoinGecko 36"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478576688_5fvGba5FC7AK9MWfrS54yx2RTztsjwABCnKKi8x6b4yfLAHpwe1Sn72Agrm3YZWZ1gJFogyKNwg39k4N75MwYFne_213_1796644397",
+   "reason": "onchain delta 0 vs CoinGecko 1445"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478572158_64F1udB4bVPxEGNVnPeGAuJgGtUjXCfb4VQZVTwtQ4SfV8mTGzjH5CgdLMAmF7Ci2X3xQrLfpdhAKmievpkaXiwf_38_1796643521",
+   "reason": "onchain delta 0 vs CoinGecko 1481"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478571562_625gkwmk9NxcJ7uPQBnFFSvE14969nzBwpK3Bt8fbXs2ozTC1svHSnkBXoKHHaSUwED356U5hhJUpvv5qe8uYbxG_210_1796643256",
+   "reason": "onchain delta 0 vs CoinGecko 1962"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478571423_CaCLm5N7aDosfzMBWTFdzPt1Rk2rkkFVZkEVnBN2iRE14A7gAoBpEbPVR18SLmzFgk5F3HeHnWxHuHZPDVpeimP_213_1796643230",
+   "reason": "onchain delta 0 vs CoinGecko 2614"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478569050_4WsqaqzMZsDzMmKG6bHKfJsf3wHTf1YPkH6LqqQRaqpDzjWuFFRVuK42WF4C7jCuVefJuXMk3KKvGNZW3KRE4mqk_16_1796642748",
+   "reason": "onchain delta 0 vs CoinGecko 60626"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478555453_5LfmzX714YSxNzVgmBFMkGpSWGSqq9Hro9fVtG4VLQUgVyjLtHPqFrTVHwPb7UWKmqfUmu79HzzUqRdbbQTBTcZi_213_1796639969",
+   "reason": "onchain delta 0 vs CoinGecko 1316"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478553122_5xN3MaRT8sgsCCt7Rjmp8CRr4F9gbMMa1wYDnzZKThXEqgztAfbwNuZiLHfvwghXst9mC51qYBDx5mX6ZvPket2k_418_1796639330",
+   "reason": "onchain delta 0 vs CoinGecko 811"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478552824_2Mg64RWVWMPj93ceh8P1CSz3hdDh2XgNfXP1NSdgWEWf1ueDKW5wwGKp9NMpbpB1rPVsS5ENnUqn5gKAu88BUUKk_217_1796639271",
+   "reason": "onchain delta 0 vs CoinGecko 31457"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478552824_2Mg64RWVWMPj93ceh8P1CSz3hdDh2XgNfXP1NSdgWEWf1ueDKW5wwGKp9NMpbpB1rPVsS5ENnUqn5gKAu88BUUKk_27_1796639271",
+   "reason": "onchain delta 0 vs CoinGecko 213781"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478552613_5LA7ibrQyCW5RtmhWuAPJeqXWiD2VAFHdLtNRc354ACZcvQNTWZiayZYMrodEZ7ZPJvC83RQ3QFP5g6ux425YdTV_413_1796639223",
+   "reason": "onchain delta 0 vs CoinGecko 158370"
+  },
+  {
+   "q": "Q1",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "solana_478552613_5LA7ibrQyCW5RtmhWuAPJeqXWiD2VAFHdLtNRc354ACZcvQNTWZiayZYMrodEZ7ZPJvC83RQ3QFP5g6ux425YdTV_47_1796639223",
+   "reason": "onchain delta 0 vs CoinGecko 2757"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "reason": "CoinGecko 0.01 vs Lagan 0.95 (13332.05%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+   "reason": "CoinGecko 0.00 vs Lagan 0.37 (20830.65%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+   "reason": "CoinGecko 0.00 vs Lagan 1.33 (423198.07%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "reason": "CoinGecko -0.00 vs Lagan 0.26 (179125.73%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "reason": "CoinGecko -0.00 vs Lagan 2.97 (199719.02%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "reason": "CoinGecko -0.01 vs Lagan 1.30 (10692.75%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "id": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+   "reason": "CoinGecko -0.31 vs Lagan -0.04 (85.96%)"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480570607_3Q6R81ffDe1gpfZ195KLkCKDyp8qk7PzxCrJeHwiWLxxw9uEd1LsuUgLYVwQ3jjdh2GpdKmQG6GSpoYNDifoxf1w_7105612_1797071060",
+   "reason": "onchain delta 0 vs CoinGecko 7575923042"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480569865_sNaVidPDs7QGTt26ntM1mp8iXX7SQm4Hn9SoCEJov7aNK6Bz5ypKaXfDpeCUg6YyShfrL5ffRi3BQLMZneBC3P9_24_1797070900",
+   "reason": "onchain delta 0 vs CoinGecko 7117675200"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480568983_2pqKDGHiiY4o5uRJBQZ8TAw6aMQMWRmFmsrzJiePYZ73u5z9muZdN9zqiL9ofmHUxydCptuxHyXdmvagcHHFXDKw_17_1797070711",
+   "reason": "onchain delta 0 vs CoinGecko 142240"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480554133_325bPkjynYNxsmbxV2AXtpjYttTx3HgVk2warkFFh6ZYZwwjKDfnxsdCxErUUjEJb5JC4zbukNh6th2TsNYyNw5S_20_1797067534",
+   "reason": "onchain delta 0 vs CoinGecko 144005"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480552313_4hDqknuXKHVSDjBhj29NAMC96hJqeaQ6KENVRm7b23UtPb2A1cGLEKkrkGPDLAoiRmgYFVmNQDEeDE9bzA78eXcn_214_1797067143",
+   "reason": "onchain delta 0 vs CoinGecko 33006"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480551849_2pJ3W5AqGSEW2hND3mzSaTZQX567qezRDHAPFuYfXqoxY9sv77DibzePPG6XKWFvkXbfzE9udoH9FqzxAHTVo6tN_24_1797067044",
+   "reason": "onchain delta 0 vs CoinGecko 44992"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480538911_3Xo91R9r5zfoKGxoxdcK5Nfzn4rmzVHt2Aqb6pjqaxxvbM6MPZfUckD1zG9zUnz4GLkPj1La7GG1Qq5KxBMJ6JwG_17_1797064270",
+   "reason": "onchain delta 0 vs CoinGecko 2681363"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480538632_SdvjWk8jXVYsN3C85Pw9uMgYMUbRjtCubeeDjtA19ViBK6ZmF9zjRLd173fXBxG37waiMbvNR7EN5EkU7EvGxj4_12_1797064213",
+   "reason": "onchain delta 0 vs CoinGecko 2857889"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480537455_3pwD9CtX7e4dodtTsXWwQnphM2dzf6NvgVoBkVyjCTd3CBjoWL8UMUCuak6Zdjoayh9MqSeTosPkqG1e1NH7PeSX_315_1797063959",
+   "reason": "onchain delta 0 vs CoinGecko 2342028"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480528865_tRFuAUHp4bmDpZtJbiXb9mWSyKGuUqcppDDdxwzW61sSKVFxbAQq7zaRGvbW2ippmeBpFx1VSyHVVCWCNFDbM8J_18_1797062124",
+   "reason": "onchain delta 0 vs CoinGecko 1427251"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480518127_FF7cbCSQJbNWjXCVVGY9HvGvW7YoVVJKt6YUGLFMocnnjet12guyghmoNR7oiAG8LN2VGVLjEeQK5LY7rpq6ShA_37_1797059831",
+   "reason": "onchain delta 0 vs CoinGecko 1944920"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480516447_4rapFMxghd3uWxJHN9F4QwVaCdEHQRHKSbbrYbXgxcQwc1jdGuaUUFPRdFMZEtiEvNphh2eoQLq61VTRSoESxrHw_20_1797059475",
+   "reason": "onchain delta 0 vs CoinGecko 335521"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480514593_3VVXMVwtc4dJpZjmweBXucJ8F9TL55ZeZLHJ5J7PLDJPW2vDKSHbLZQgk91y4w6LpcvoVEsqymvzhixoXUGZ7q6_23_1797059081",
+   "reason": "onchain delta 0 vs CoinGecko 10192"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_480507993_5qNy5XBSk94WUzFi5NE7VjDsf5zyHgRUuWa49Z2psVzVgFz7VzKxX1jAabhqpbYuNuJUYfQKWPAuy5bLME59gy8y_20_1797057663",
+   "reason": "onchain delta 0 vs CoinGecko 7774741463"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478261167_5svfwAgRt84LkMjb8A7Jt4ZDGtWDUhCSXhUwTvoZsZSDmsoAEZSDTJqmZuTakiYbghZZqPnHV6KnwjzQQ22BaFbu_29_1796577092",
+   "reason": "onchain delta 0 vs CoinGecko 13142"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478260962_5DRWNtW2r9FtM4fUEyjN8f22eqSB1rLex4DTgYNeyJ6pRAv7i35VMMrXBjrWfNmEwZPdADERqwEY7uhWETJ2gajU_211_1796577057",
+   "reason": "onchain delta 0 vs CoinGecko 48300"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478259822_63YUZX4zvk9k6DAm2jq9T4xtqGkqyMF4Nx1U8fKTd3wvyCziQJQxyk5kjtuVMdFDDkhdE3zcNR7s5PukBuAWj6wN_314_1796576811",
+   "reason": "onchain delta 0 vs CoinGecko 485011"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478258714_2U55M3nivPKNwJKjntCGa8vMWpdQPbBMcGdSw7ixzmi7DyNZu9bsAhcLQBSRm8m1rWKW4NNCt3p9ExDcNam3mQCA_27_1796576660",
+   "reason": "onchain delta 0 vs CoinGecko 769118"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478256284_3DbR2z3qxMxvkTgLdnEAhrR2V4vJxT1rj1pYDUb6a8MyH1qdZ1NwjfQFvTi8P6UU7ssQ7b8KZYK96RumHX4Ckmzn_17_1796576052",
+   "reason": "onchain delta 0 vs CoinGecko 76481"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478256301_3ym3rKQ62efsgfuxorochn84EtF75FB4hgCiDMqXn3tE95yebd8V5k69f2wRjrrfjtro1g85u4UVkkc4E2s7dq6X_27_1796576056",
+   "reason": "onchain delta 0 vs CoinGecko 339183"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478254741_5LzjGZHzcU1UFAvrHgZrYBZKdYB9QWJ4k352zdopxn8Z2kus8VCtm7qg57sjXzk1ctc8rcrsQnaLJZqMZQM239B8_17_1796575760",
+   "reason": "onchain delta 0 vs CoinGecko 535157"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478250495_3b26xuxmjRaaGbFiFSMcytrFqKAwHMvJ62kmG7vk6Y8iggWs6mpToNswQBttUQ8tQdU4jAtNshasAq6FBs7QTo8v_22_1796574819",
+   "reason": "onchain delta 0 vs CoinGecko 589270"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_478250370_3ZWpB1fVu65rddxoHTBErNg3jVfzU8tYXJbLMsMEfyUxLUgZAaEKCWhqT1sNqafnpmEPTq1VHWSkVXP9CWiNegcY_18_1796574809",
+   "reason": "onchain delta 0 vs CoinGecko 724853"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470540230_3eCXMFVLLHP4tpRHSAKToxpwQWeVvhc1Z46BzUSonxjUGnb7rvR7bh8DbsDBiUpTcGjHRJax22P1DBjpp1AhMcs8_19882123_1794919887",
+   "reason": "onchain delta 0 vs CoinGecko 39779"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470539647_BarM8hefhXUVrtwwUyHP88PLy3sq3CfT1KB2eoGnXzgnHxVEk4SuUaCJTVtjWmKNS134bSJZJDsmW5ahgMpcP2F_31_1794919762",
+   "reason": "onchain delta 0 vs CoinGecko 36786"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470538634_29fhAxHuCoUZBAXQRay1coMdNJYqtXHbCdwTKeD2EoEnNRYyZsGJvG33hCuPT1sN1DNLYkq1yVLtWtEoc91EK7Th_36_1794919540",
+   "reason": "onchain delta 0 vs CoinGecko 1850541539"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470538562_5gDprAnY49Lx8fpiUoEKaAz16284ceihKHPVzuEYUvYea1xkXZKg1psnyemh5c8dg2wXMnbfHiQE6vEWX4JBzoov_22_1794919525",
+   "reason": "onchain delta 0 vs CoinGecko 38939"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470538357_3vLm69FMFSrp476Hf5MHVbJWnUgMzSjJMeRVAPfsQAFqiAS67DpHTexfpXEo5CM5ep2pcsgkiBYSXyvNx9sfsJjs_29_1794919508",
+   "reason": "onchain delta 0 vs CoinGecko 47377"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470537420_5NVTbKREb1vsz8VehLP99zEUfJccmKbdq8Wisog5QLkFhon5Jw6iBriH9GoKRXh4fWNxF9wymajMxxVqReMFYQUv_35_1794919410",
+   "reason": "onchain delta 0 vs CoinGecko 2959706"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470393817_nvZqGT6iGuVDBWWRieZ7VSFJScW5Hpt5HESsGtRnyZ4FrWwSrfynBzY71maBQQDL6GeJXJ4MFeLZwC4poY1qmkz_17_1794888558",
+   "reason": "onchain delta 0 vs CoinGecko 26978"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470393035_5iYhdoANQeqoQf3MFXpBDqQB6Gjx7kyTuBzBUZe5QGFbLbV1ikH6kKHXNXni8HDFH9di2GFpnD93vJMbxukxiShv_20_1794888287",
+   "reason": "onchain delta 0 vs CoinGecko 47633"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470151097_3i2AhBDVYu7aEgPPXKRLuebSsgFbTAcjngvQhD5M3v5EghjLKsM8HejTydBuKsis9xRFjZ3kc3XN3jVrXVt4bqkk_12_1794836346",
+   "reason": "onchain delta 0 vs CoinGecko 3764"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470136378_44npfjqBYHzLDCs36NpxzVNkEypzwsSzbWG6bCvypAsnyVTTV6DesfLduvkeBf9GYxxa7GCHCfH7MM91GKMQf8Yb_7_1794833253",
+   "reason": "onchain delta 0 vs CoinGecko 1695"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470136183_5rzmHx3mpcLg6SqMkL5G4Ww4u1cESu6myS9WPWM1C8uy7sXmAWLL6X3nLSBKZNCQsp3cx5HD9nqJ6pzUYSVFsbiD_9_1794833102",
+   "reason": "onchain delta 0 vs CoinGecko 1697"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470136115_53jHBhZbqLoyM6rx7GUucfVihctuWgTzxTh7NjkSWKUiN3ftnNDMCSuFLWoMemfPu4Sk1JAHP4cyemNCKc176X4y_7_1794833091",
+   "reason": "onchain delta 0 vs CoinGecko 1694"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470136069_5v859YJoqc4sofw6e1MsRt8cxWZa2jScxiRXes3C1o6iDn2LRqSCaf34DtTtDi5uFsAUmsRzeuBeLsg1DjjtaFun_216_1794833079",
+   "reason": "onchain delta 0 vs CoinGecko 8718"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470134448_4H3xqrVAha6pidbz8QTP37X272Go5r9T8gd8SxCVvDmcTSMaMRLCRRoYFXp67Axvjpr1jNMbGi5nXzBKb8H9spnf_7_1794832750",
+   "reason": "onchain delta 0 vs CoinGecko 1693"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470134279_4i71K5hk9TYYUpEtGAh7ccXin1j1MNvSwxLzGhC5bygHL6cwj46CqiJ14KHrpdZUZDhCH658FMwyTHHofkm5dYjD_7_1794832737",
+   "reason": "onchain delta 0 vs CoinGecko 1693"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470134079_h1hi3NYnTH7MJhLSSbPQ3emVHH763xfAasMn71X5NbrpozBjTpiXRAZR4GNo8vwraJha4nCD6AZJVaYsCbwU5g3_24_1794832719",
+   "reason": "onchain delta 0 vs CoinGecko 1693"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470134047_2bTnkmNo224Cu5qFciZ1AS4ja2kCnckqjUUJHf2AsXoqGCUS66MFsuWp7pB4Zazsduem6SQq4WG9BWhre3JZxyDy_12_1794832714",
+   "reason": "onchain delta 0 vs CoinGecko 1693"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470129662_2nPkTNqWVRTZnr6fVnegy1Hq9sbzVD37ABGxNSYigaxLAdcfAWPTiUmMZ3zMEUo6UCCZyciR25mqTq7RXe88nYxQ_18_1794831702",
+   "reason": "onchain delta 0 vs CoinGecko 5838"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470127727_4vxE3DzR1KGyMGCZ3esAEyFaosBKXMVsvLwMEmwpnHvHtnb7x16m9PXRbWmGrxSD6XfVj4ZBfpjpLaV2A8cv8eUk_14_1794831332",
+   "reason": "onchain delta 0 vs CoinGecko 151295"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470125188_Jt2DvZBh7xuq4PzpmYTXAkcJoCJwFnWB1EBcbVMg9PHVaSjZm4TJiAzZkvvX6VuEBqNcSL5HeYJa9zVzE95bgFE_314_1794830871",
+   "reason": "onchain delta 0 vs CoinGecko 271329"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_470123480_RSN5RteANCzzzf33Gb9w75qaQVgQoYjaA1CbLCwcJr9HBxFQ2CvfKMXuqh4JGRwx7tmMerGRUXWKVgKM9UHB1tB_317_1794830367",
+   "reason": "onchain delta 0 vs CoinGecko 1362991"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_469966173_WAxPhyZHMAvWC2QMsFM81WerCgheKDSk3nnyftBv4qooaEJ6RYg1ZYAY7uu79MRot1d43Z33KxoCa78n2i2o9hs_22_1794796589",
+   "reason": "onchain delta 0 vs CoinGecko 7705"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_469954404_AFGnQz2smnHmYEXyv8gYJLJPfqfX8RdyN1eiM4RRAJtuZSFFrW5zHTeeFEakPV5EwFj2bxuJp4zMP4aVDckVRWa_36_1794794065",
+   "reason": "onchain delta 0 vs CoinGecko 5887"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_469959106_286Vqg7uhVDJg9ahL3PySdqGiirGxet27ZNET1farKCEV2BidfekmiEQ3Ft5yz7917yqR54JwZQJ1CU5ufBHqnLX_31_1794795182",
+   "reason": "onchain delta -1 vs CoinGecko 4735122987"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_463384554_3T8LPZ6eodmUr4TQpATZ8dxNTVnCDSwHsCTtf7vtFSoxQbq5Wtzcp27cYhQpVkeYV7CyrmHjoPNvkGUTgE1F6CPW_38_1793384566",
+   "reason": "onchain delta 0 vs CoinGecko 1682410"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_463350670_5DbNTpXgQ72nxu8SjS8V7wom4JP36hgfoDVczroxJtR92QHVUp9AZEpsHryiwqQWqSbmrsuWPeqrunQw9KDdRb27_314_1793377327",
+   "reason": "onchain delta 0 vs CoinGecko 2439635"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_463346478_3xmb32J8vh9mR97ZqmxLnyccAWJevTV5cNX3jkqVqKK33eNpbEifAm6V6jBPCxex7t18HmpdxHgNnk6tURvqajwZ_20_1793376502",
+   "reason": "onchain delta 0 vs CoinGecko 30849"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_451367215_5U1vTNyxp2oYA4SQtiy1b6JR4qe48hNrFg24uFgmVVpNaoJKSxdZC6oe7V3HBCMJDKWgNN6n58rsriYhJ2iLiyrK_216_1790611433",
+   "reason": "onchain delta 0 vs CoinGecko 54763174592"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_451364464_3kfJ6qQbprGEEuYUvM1eiaU8b6CvHrAmaeNmhZAHxZiqJjuof2VH7eDtxXYMzZmdHxVtZzJsKgBf4nPxWyxe8rbk_61068411_1790610689",
+   "reason": "onchain delta 0 vs CoinGecko 434800"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_451364118_2ZbwnScNvTEzJEARiQh2jK7SvEBPdpQCspngAnwhYNkHFmRtD1dsih5vkRBBFRPvnCjLBqhWmaMsPY7qrPsdKrNF_216_1790610596",
+   "reason": "onchain delta -2884 vs CoinGecko 412973"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_451341796_5s3fTxMvd68EYxHLwi3piHLZpSrYkVydY3xU7mJWeJFyS6bwbaJuAiqi9xmEruvibzP4Ugb1mNQLkTmygbCJzAks_226_1790604609",
+   "reason": "onchain delta 0 vs CoinGecko 18573514"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_451340916_3oMYZUFNZuNjA6E54N5qYtGQn3d3cFGtmtiKKyi2ndUrViwMb8JV4bYYrTqAKCgBxFRKkzKSRbY8m7FnTKJjsnU9_223_1790604438",
+   "reason": "onchain delta 0 vs CoinGecko 12923590"
+  },
+  {
+   "q": "Q1",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "solana_451320603_615ijoyL5Zsg2bLzxPb3RfPkrwyD4RJdHMtsqkcbMJPGFhU2N4LHQhHMBbvRyWwqeWnvugHN6BhkVXWVW6mbross_214_1790599051",
+   "reason": "onchain delta 0 vs CoinGecko 8676"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+   "reason": "CoinGecko 26.29 vs Lagan 18.67 (29.00%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+   "reason": "CoinGecko 21.63 vs Lagan 27.68 (27.96%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "Euj4Mx9GemNfFb36fAXYMKBaA2S9qgnt5qptmo8CKbX6",
+   "reason": "CoinGecko 6.97 vs Lagan 0.45 (93.52%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "HgoScXAo4zFv5kDb6axGrwuz95FaVEcLskyDVZfo297z",
+   "reason": "CoinGecko 6.84 vs Lagan 5.67 (17.12%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "9jhs5qoJnUFU7AZXbsiD1Q6De6FVsino9Ysw8QU6pump",
+   "reason": "CoinGecko 5.73 vs Lagan 6.02 (5.04%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "C4PzJjgHzw16shEnUyw5PzbsAMWAyvbcNzn8N1Dszg3n",
+   "reason": "CoinGecko 5.10 vs Lagan 4.01 (21.47%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "DdpwR8QXfnS11HUrSdNmnNvXj3XDMcePoHsWGJrdpump",
+   "reason": "CoinGecko 3.85 vs Lagan 5.01 (30.20%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "ttwocSxKgj4NpQEUzBaFzLxEFzVdLytUbLsnnjGew9v",
+   "reason": "CoinGecko 2.94 vs Lagan 6.22 (111.75%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+   "reason": "CoinGecko 2.42 vs Lagan 0.54 (77.79%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "2RsvtRCFLLmfzSMHGgjKcg8stqxnPoUWYWptG4U5pump",
+   "reason": "CoinGecko 1.83 vs Lagan -2.18 (219.43%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "reason": "CoinGecko 0.74 vs Lagan 7.33 (892.74%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+   "reason": "CoinGecko 0.67 vs Lagan 16.92 (2407.19%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "reason": "CoinGecko 0.14 vs Lagan 0.04 (70.82%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "HeR5M71LsaG12eZVejotWVizzkmsoopkxg7H61Zhpump",
+   "reason": "CoinGecko 0.11 vs Lagan 0.51 (364.27%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "reason": "CoinGecko 0.06 vs Lagan 16.60 (27281.45%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "9rxxMKAjfwXG4KZc793Vb4yHEbvSUqtTn7i4HH3bHUGE",
+   "reason": "CoinGecko 0.02 vs Lagan -2.84 (13286.82%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
+   "reason": "CoinGecko 0.01 vs Lagan 3.23 (31835.79%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "reason": "CoinGecko 0.01 vs Lagan 1.90 (26541.47%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+   "reason": "CoinGecko 0.00 vs Lagan 4.84 (149953.15%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+   "reason": "CoinGecko 0.00 vs Lagan 4.82 (286784.11%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+   "reason": "CoinGecko 0.00 vs Lagan 2.08 (449328.50%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "reason": "CoinGecko 0.00 vs Lagan 0.60 (278995.48%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "reason": "CoinGecko -0.00 vs Lagan 17.50 (682483982.16%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+   "reason": "CoinGecko -0.00 vs Lagan 1.68 (155715.53%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+   "reason": "CoinGecko -0.02 vs Lagan 3.24 (16608.27%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+   "reason": "CoinGecko -0.02 vs Lagan 8.00 (36164.84%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+   "reason": "CoinGecko -0.03 vs Lagan 10.21 (29656.73%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg",
+   "reason": "CoinGecko -0.07 vs Lagan 8.95 (12674.92%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "FVzqGqRmr4UH1Fif6dewmwbJ1p4YUZCu8dcw4Efopump",
+   "reason": "CoinGecko -0.33 vs Lagan 5.13 (1635.05%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "DAemPFNc3RtibBDKkUA4eL2Ns11q9VRdbpptmqm8DGqN",
+   "reason": "CoinGecko -0.59 vs Lagan -23.95 (3944.59%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "AnXu9xA4ShbGrPAUoKx4ic91J7hTUxiRcB717chUpump",
+   "reason": "CoinGecko -1.14 vs Lagan -0.44 (61.62%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "reason": "CoinGecko -1.72 vs Lagan -1.96 (14.20%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "id": "4kjruqGHDsSqkMdFfCjV7Vb62HPFhtXyWc2t6JpQzDnz",
+   "reason": "CoinGecko -5.78 vs Lagan -6.43 (11.15%)"
   }
  ]
 }

@@ -21,7 +21,7 @@ export const ALLOWED_PROGRAMS = new Set([
   "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
   "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
   "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-  "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPSXLg",
+  "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "11111111111111111111111111111111",
 ]);
 
@@ -48,7 +48,7 @@ export function evaluateGuard(g: GuardInput): { ok: true; usdcOut: bigint; notes
   if (!sold?.pre || sold.pre.kind !== "token") throw new GuardRefused("sold_not_emptied", "The sold token account was not found before the simulation.");
   if (sold.pre.amount !== g.preBalance) notes.push("balance changed since quote");
   if (g.expectClose) {
-    if (sold.post !== null) throw new GuardRefused("sold_not_closed", "The sold token account should be closed in this transaction but still exists.");
+    if (sold.post !== null && !(sold.post.kind === "system" && sold.post.lamports === 0n)) throw new GuardRefused("sold_not_closed", "The sold token account should be closed in this transaction but still exists.");
   } else if (sold.post && sold.post.kind === "token" && sold.post.amount !== g.soldRemainder) {
     throw new GuardRefused("sold_not_emptied", `The sold token account would hold ${sold.post.amount} units after the sale, but the quote leaves ${g.soldRemainder}.`);
   }

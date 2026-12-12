@@ -1,1 +1,29 @@
-{}
+{
+  "audit": {
+    "run": "audit-2026-12-12.json",
+    "wallets": 40,
+    "walletsAttempted": 40,
+    "disposals": 584,
+    "trades": 15988,
+    "q2Inside": 570,
+    "q2Checked": 570,
+    "q3Tokens": 3383,
+    "q3Within1": 3285,
+    "q3Within5": 3291,
+    "q1Match": 375,
+    "q1Checked": 567,
+    "longTailDisposals": 305,
+    "listedDisposals": 279,
+    "lossUnrecordedUsd": "557.16",
+    "lossTotalUsd": "667.73",
+    "anomalousTrades": 14,
+    "misses": 284,
+    "q1Intermediate": 177,
+    "q1Mismatch": 15,
+    "q3Misses": 92,
+    "cgCalls": 2119
+  },
+  "harvests": {
+    "confirmed": 4
+  }
+}

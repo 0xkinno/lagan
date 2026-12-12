@@ -1,0 +1,179 @@
+<p align="center">
+  <img src="docs/screenshots/mark.svg" width="96" alt="Lagan mark: a lime spar buoy above a waterline" />
+</p>
+
+<h1 align="center">Lagan</h1>
+
+<p align="center">
+  <a href="https://lagan-ten.vercel.app"><img alt="live site" src="https://img.shields.io/badge/live-lagan--ten.vercel.app-c9f542?labelColor=0c3a33&style=flat-square" /></a>
+  <a href="https://github.com/0xkinno/lagan/actions"><img alt="authorship gate" src="https://img.shields.io/badge/authorship_gate-passing-c9f542?labelColor=0c3a33&style=flat-square" /></a>
+  <a href="LICENSE"><img alt="licence MIT" src="https://img.shields.io/badge/licence-MIT-c9f542?labelColor=0c3a33&style=flat-square" /></a>
+</p>
+
+<p align="center"><b>Every number right, every risk visible: Lagan finds the Solana losses your tax app can't price, and lets your wallet claim them before 31 December.</b></p>
+
+![Lagan landing page](docs/screenshots/landing.png)
+
+Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at the block it happened, including the long-tail tokens that tax apps leave at $0.00. It then shows what each loss would really book after price impact, and builds one transaction your wallet signs: a memo naming the lot, the sale, and the account close. You leave with Form 8949 lines for your preparer.
+
+| | |
+|---|---|
+| **Live app** | [lagan-ten.vercel.app](https://lagan-ten.vercel.app) |
+| **For judges** | [30 and 60 second paths](https://lagan-ten.vercel.app/judges), or the [sample ledger](https://lagan-ten.vercel.app/judge) |
+| **Proof** | [/proof](https://lagan-ten.vercel.app/proof) |
+| **Break it** | [/break](https://lagan-ten.vercel.app/break) |
+| **Built with** | CoinGecko API (Analyst plan): Wallet Trades, Token Multi, Pool OHLCV, Liquidity Events, Wallet PnL, Wallet Transfers. Solana mainnet, Jupiter Swap API V2, Vercel, Next.js |
+| **Mainnet harvests** | 4 confirmed, listed in [proof/runs](proof/runs) |
+| **Measured** | 40 wallets, 584 disposals in 2026, 2119 CoinGecko calls in the audit run |
+
+## The problem
+
+It is 23:40 on 30 December. Maya, an illustrative user (see [docs/MOMENT.md](docs/MOMENT.md)), opens her tax app. Half her Solana trades have no price. She trades long-tail tokens, so the app falls back to $0.00 for what it cannot find, and her real losses never reach the form.
+
+| What is true | Source |
+|---|---|
+| Tax apps price from aggregator feeds. Tokens they do not track need a price set by hand, and if it is not set the app assumes $0.00. | [Koinly help center](https://support.koinly.io/en/articles/9490067-market-prices-for-xyz-are-missing) |
+| From 1 January 2025 basis is tracked wallet by wallet. | [IRS Rev. Proc. 2024-28](https://www.irs.gov/pub/irs-drop/rp-24-28.pdf) |
+| For an unhosted wallet, a specific identification must be made no later than the date and time of the sale. | Treas. Reg. 1.1012-1(j), [Notice 2026-20](https://www.irs.gov/pub/irs-drop/n-26-20.pdf) |
+| Net capital losses offset up to $3,000 of ordinary income a year. The rest carries forward. | [IRS Topic 409](https://www.irs.gov/taxtopics/tc409) |
+
+## The solution
+
+1. **Read.** The browser pulls one 30-day window at a time from Wallet Trades with anomalous fills included, and values each swap by its SOL, wSOL, USDC or USDT leg.
+2. **Match.** A per-wallet lot ledger matches sales to buys (FIFO, or the lots you name). A sale with no buy is marked REVIEW. A missing basis is never filled with zero.
+3. **Quote.** Marked loss uses today's pool price. Realisable loss uses a live Jupiter exit quote after price impact. A pool with a remove-liquidity event and no route is shown as no sale possible.
+4. **Name and guard.** The harvest transaction carries a memo with the SHA-256 of your lot identification. Lagan simulates the exact bytes and refuses anything unsafe.
+5. **Export.** Form 8949 lines (box I short, box L long), a tax-app CSV and a PDF whose footer carries the CSV hash.
+
+What always reaches a person: every REVIEW item, every refusal reason, and the signature itself. Lagan never holds keys and never signs for you.
+
+## Explore in 2 minutes
+
+1. Open [/judges](https://lagan-ten.vercel.app/judges) and pick the 30 or 60 second path.
+2. On the [sample ledger](https://lagan-ten.vercel.app/judge), read the three figures: realized, marked loss, realisable today.
+3. Click **Open** on a position, then **See sources** on a lot. The trace recomputes the lot from its trade and the pool's minute candle.
+4. Go to [/break](https://lagan-ten.vercel.app/break). Flip a fault and watch a check turn red. Press a tamper button to see the guard refuse a real mainnet transaction.
+5. Download the Form 8949 CSV from the [demo](https://lagan-ten.vercel.app/demo).
+6. Paste any Solana address on [/app](https://lagan-ten.vercel.app/app) to scan your own.
+
+## How it works
+
+```mermaid
+flowchart LR
+  B[Browser] -->|30-day window| S["/api/scan"]
+  S --> CG[CoinGecko Wallet Trades]
+  B --> L[Lot engine, runs in the browser]
+  L --> Q["/api/quote"] --> J[Jupiter Swap API V2]
+  L --> H["/api/harvest/build"] --> R[Solana RPC simulate]
+  H -->|guard passes| W[Your wallet signs]
+  W --> C[Solana mainnet]
+```
+
+One harvest transaction, instruction by instruction:
+
+```
+[0] ComputeBudget  set compute unit limit
+[1] Memo           lagan:1:<method>:<sha256 of the identification record>   signer: your wallet
+[2] Jupiter        swap instructions from /build (allowlisted programs only)
+[3] SPL Token      close the emptied token account (only when nothing remains)
+    total size must stay under 1232 bytes
+```
+
+```mermaid
+flowchart TD
+  A[Scan] --> B[Ledger] --> C[Quote] --> D{Guard}
+  D -->|refuse| E[Reason shown]
+  D -->|pass| F[Sign in wallet] --> G[Confirm and export]
+```
+
+## CoinGecko API, specifically
+
+| Endpoint | Job | File |
+|---|---|---|
+| `/onchain/networks/solana/wallets/{addr}/trades` (include_anomalous) | The hero. Every swap priced at its block. | `lib/coingecko/wallet.ts:11` |
+| `/onchain/networks/solana/tokens/multi/{mints}` | Symbol, decimals, listed or not, top pool. | `app/api/tokens/route.ts:12` |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/{tf}` | Candles and the Q2 check. | `app/api/ohlcv/route.ts:11` |
+| `/onchain/networks/solana/pools/{pool}/liquidity_events` | Proves a pool is dead. | `app/api/dead/route.ts:11` |
+| `/onchain/networks/solana/wallets/{addr}/transfers` | Receipts and own-wallet transfers. | `app/api/transfers/route.ts:22` |
+| `/onchain/wallets/{addr}/pnl` | Cross-check in the audit (Q3). | `scripts/audit.ts` |
+
+Wallet Trades and Wallet PnL are the newest endpoints in use (changelog 23 Sep 2026). Solana wallet transfers arrived on 1 Dec 2026. Every real response is saved in [proof/probe](proof/probe). Friction we hit while building is in [docs/FRICTION.md](docs/FRICTION.md).
+
+Not used, so not claimed: CoinGecko's MCP server and the public-API coin price feed.
+
+## How Solana is used
+
+- **Wallets.** The browser uses the Wallet Standard (Phantom, Solflare, Backpack). Lagan holds no keys.
+- **One atomic transaction.** Memo, swap and account close succeed or fail together.
+- **The memo is the identification.** It carries the hash of the lot record, written before the sale, which is how a specific identification is made on the sale date.
+- **Simulation guard.** Balance diff, a program allowlist, authority checks and a SOL spend cap, all on the simulated bytes (`lib/solana/guard.ts`).
+- **Read-back.** After confirmation the site reads the transaction again and checks the memo.
+- **No custom program.** Nothing here needs one, so there is no new code to trust.
+
+## What it will not do
+
+- Tell you to sell. It shows numbers and rules.
+- Hold keys or move funds. Your wallet signs.
+- Fill a missing cost with zero (`lib/ledger/lots.ts`).
+- Call a dead token sellable (`app/api/dead/route.ts`).
+- Treat a transfer between your own wallets as a sale (`lib/ledger/classify.ts`).
+- Give tax advice.
+
+## Proof that could have failed
+
+The questions, wallet rule and thresholds were committed to [proof/plan.json](proof/plan.json) before the run, at commit `5b4f647`. The wallet set was picked by that rule (sha256 `06f66210...5aac`). Full results, with every miss by trade id, are on [/proof](https://lagan-ten.vercel.app/proof).
+
+| Check | Result |
+|---|---|
+| Q2: price inside the pool's one-minute candle, widened by 3% | 570 of 570 |
+| Q3: realized PnL per token within 1% of CoinGecko Wallet PnL | 3285 of 3383 |
+| Q1: token amount equals the onchain balance change | 375 of 567 exact; 177 are route intermediates (net change 0); 15 real amount differences |
+| Q4: losses a listed-coins-only pricer leaves unrecorded | $557.16 of $667.73 |
+| Anomalous trades in the set | 14 |
+| Misses published | 284 (177 intermediates, 15 Q1 differences, 92 Q3) |
+
+Guard refusals (live on [/break](https://lagan-ten.vercel.app/break)): `output_below_minimum`, `unknown_program`, `sol_overspend`. Confirmed mainnet harvests: 4, with signatures, bytes and compute units on [/proof](https://lagan-ten.vercel.app/proof). The session also caught two defects before signing (a wrong Token-2022 program id and a closed account read as open), both fixed.
+
+## What is live, substituted, designed
+
+| Part | State |
+|---|---|
+| Wallet scan, lot engine, ledger, token candles, trace | Live |
+| Exit quotes, dead-pool check | Live |
+| Harvest build, simulation and guard | Live on mainnet simulation |
+| Signing and confirmation | Live; confirmed runs are listed in `proof/runs` |
+| `/judge` sample | Recorded replay of a real public wallet, dated on the page |
+| Form 8949 CSV, tax-app CSV, PDF | Live, client side |
+| Receipt pricing from pool trades | Designed, gate implemented in `lib/pricing/quality.ts` |
+| Spec-ID answers saved server side | Designed |
+
+## Risk
+
+A user loses only network fees on a harvest she signs, plus the slippage bound she sees before signing. A token with no live pool cannot be sold, and Lagan says so instead of quoting it. Reading a wallet is public data only. Details in [docs/RISK.md](docs/RISK.md).
+
+## Judging criteria map
+
+See [docs/JUDGE.md](docs/JUDGE.md) for the mapping of each criterion to a page, a file and a test.
+
+## Run it
+
+```bash
+git clone https://github.com/0xkinno/lagan && cd lagan
+npm install
+cp .env.example .env.local   # add COINGECKO_API_KEY and SOLANA_RPC_URL
+npm test
+npm run dev
+npm run facts                # rebuild docs/FACTS.json from the committed runs
+```
+
+## Disclosures
+
+Built by 0xkinno from 1 December 2026. Maya is an illustrative user. Not tax advice. Lagan is not affiliated with or endorsed by CoinGecko.
+
+## Docs
+
+[Moment](docs/MOMENT.md) · [Sponsor intel](docs/SPONSOR_INTEL.md) · [Platform probe](docs/PLATFORM_PROBE.md) · [Proof plan](docs/PROOF_PLAN.md) · [Design](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Risk](docs/RISK.md) · [Judge map](docs/JUDGE.md) · [Security](SECURITY.md)
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

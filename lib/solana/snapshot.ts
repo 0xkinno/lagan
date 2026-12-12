@@ -2,7 +2,7 @@ import { PublicKey } from "@solana/web3.js";
 import type { Snap } from "./guard";
 
 const TOKEN = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
-const TOKEN22 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPSXLg";
+const TOKEN22 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
 const SYSTEM = "11111111111111111111111111111111";
 
 export type RpcAccount = { lamports: number | bigint; owner: string; data: [string, string] | string };

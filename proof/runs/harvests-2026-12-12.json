@@ -1,0 +1,144 @@
+{
+ "wallet": "Er9BAsjGKvAEiBjdUHd9oUfkDTNwL47PW39RRNsR5K26",
+ "generatedAt": "2026-12-12T13:09:42.029Z",
+ "solBefore": 0.018604897,
+ "solAfter": 0.016094092,
+ "harvests": [
+  {
+   "kind": "harvest",
+   "sym": "FLOAT",
+   "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+   "buySig": "JCStMDLdiH1TjqekteMqYXyRJ5GUcmVkzynGtiNqNwCBc33SCqre4Ks1aYDdZvyEgn9LG7bfAj2kMKLJhHNQUDS",
+   "status": "refused",
+   "code": "sold_not_closed",
+   "reason": "The sold token account should be closed in this transaction but still exists."
+  },
+  {
+   "kind": "harvest",
+   "sym": "ASI",
+   "mint": "BZQNgbagwYnEUQULeeD2oZJvUP6zivXqz5eC9skWYfTE",
+   "buySig": "2rGJmxJJuW8gsCwVc1dmRYogK22iTk3gVg67ndQvRkTjMyK1nc7u3zHa2uszMrsRqQ67Df4jGzR7VbCKwESRzKn5",
+   "status": "refused",
+   "code": "sold_not_emptied",
+   "reason": "The sold token account was not found before the simulation."
+  },
+  {
+   "kind": "harvest",
+   "sym": "MEMECOINER",
+   "mint": "6oWk8rNbizta49y9nVTwnjnBRTQGHtYtvGyVh9gWpump",
+   "buySig": "tDTfB4LAjtH4rxgxpeY4dz7bNp92NijrRsZBDzFu16ge4h5n7wZtnCXuWTHa8q2HwExNsu1Dcui1A7tGjmbaEo3",
+   "status": "refused",
+   "code": "sold_not_emptied",
+   "reason": "The sold token account was not found before the simulation."
+  },
+  {
+   "kind": "harvest",
+   "sym": "FLOAT",
+   "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+   "buySig": "JCStMDLdiH1TjqekteMqYXyRJ5GUcmVkzynGtiNqNwCBc33SCqre4Ks1aYDdZvyEgn9LG7bfAj2kMKLJhHNQUDS",
+   "status": "refused",
+   "code": "sold_not_closed",
+   "reason": "The sold token account should be closed in this transaction but still exists."
+  },
+  {
+   "kind": "harvest",
+   "sym": "ASI",
+   "mint": "BZQNgbagwYnEUQULeeD2oZJvUP6zivXqz5eC9skWYfTE",
+   "buySig": "2rGJmxJJuW8gsCwVc1dmRYogK22iTk3gVg67ndQvRkTjMyK1nc7u3zHa2uszMrsRqQ67Df4jGzR7VbCKwESRzKn5",
+   "status": "refused",
+   "code": "sold_not_emptied",
+   "reason": "The sold token account was not found before the simulation."
+  },
+  {
+   "kind": "harvest",
+   "sym": "MEMECOINER",
+   "mint": "6oWk8rNbizta49y9nVTwnjnBRTQGHtYtvGyVh9gWpump",
+   "buySig": "tDTfB4LAjtH4rxgxpeY4dz7bNp92NijrRsZBDzFu16ge4h5n7wZtnCXuWTHa8q2HwExNsu1Dcui1A7tGjmbaEo3",
+   "status": "refused",
+   "code": "sold_not_emptied",
+   "reason": "The sold token account was not found before the simulation."
+  },
+  {
+   "kind": "harvest",
+   "sym": "FLOAT",
+   "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+   "buySig": "JCStMDLdiH1TjqekteMqYXyRJ5GUcmVkzynGtiNqNwCBc33SCqre4Ks1aYDdZvyEgn9LG7bfAj2kMKLJhHNQUDS",
+   "signature": "5x1yFncoLXiB75BcKWp6xKb3DzchDTuUZ9CfEkHKxtdM8Dw1xXB4mXTQNzq8w3up55hhoQnYiZNTkcP18x3aDomm",
+   "method": "FIFO",
+   "status": "confirmed",
+   "bytes": 1016,
+   "limit": 1232,
+   "instructions": 6,
+   "computeUnits": 197179,
+   "memo": "lagan:1:FIFO:ca1f6bddc7fb7de3451bdb69077cbcb74595584213c884e8ddb91ed1310a55cd",
+   "closesAccount": true,
+   "usdcQuote": "406434",
+   "minOut": "400338",
+   "at": "2026-12-12T13:09:17.486Z"
+  },
+  {
+   "kind": "harvest",
+   "sym": "ASI",
+   "mint": "BZQNgbagwYnEUQULeeD2oZJvUP6zivXqz5eC9skWYfTE",
+   "buySig": "2rGJmxJJuW8gsCwVc1dmRYogK22iTk3gVg67ndQvRkTjMyK1nc7u3zHa2uszMrsRqQ67Df4jGzR7VbCKwESRzKn5",
+   "signature": "66jgTK8MuUQCQGcg5UPjXD5pWd4jVVjN6tYKa1koXboTFMxS9sH35w5tkVKFW3QyZb9g2RRu3ciiogmBugg4CrYL",
+   "method": "FIFO",
+   "status": "confirmed",
+   "bytes": 972,
+   "limit": 1232,
+   "instructions": 5,
+   "computeUnits": 239303,
+   "memo": "lagan:1:FIFO:dc5c4afdcce999d208a7bbb6aaa19c83a176db8374d608ec61f4704f7120d0dd",
+   "closesAccount": false,
+   "usdcQuote": "373564",
+   "minOut": "367961",
+   "at": "2026-12-12T13:09:20.987Z"
+  },
+  {
+   "kind": "harvest",
+   "sym": "MEMECOINER",
+   "mint": "6oWk8rNbizta49y9nVTwnjnBRTQGHtYtvGyVh9gWpump",
+   "buySig": "tDTfB4LAjtH4rxgxpeY4dz7bNp92NijrRsZBDzFu16ge4h5n7wZtnCXuWTHa8q2HwExNsu1Dcui1A7tGjmbaEo3",
+   "signature": "44uPkSJ7QkKZZYwog8LX7EHvtXQ3eYXH1nAP7nv8fLhz7HXLNxjTMT7GG1SFPQWn2YLcwk4NpgSHJKAaWG7YXr7f",
+   "method": "FIFO",
+   "status": "confirmed",
+   "bytes": 861,
+   "limit": 1232,
+   "instructions": 7,
+   "computeUnits": 183077,
+   "memo": "lagan:1:FIFO:9740730c5baae0057fe5b20faf5b631a57bebd8871a15a62a6c5ee11ac7ffbf9",
+   "closesAccount": false,
+   "usdcQuote": "395291",
+   "minOut": "389362",
+   "at": "2026-12-12T13:09:24.606Z"
+  },
+  {
+   "kind": "harvest",
+   "sym": "FLOAT",
+   "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+   "buySig": "4hmbCQEk1kRP9ayMut4pMGjuJQPgVLNQZbD78ALKuTJBzGZxcmK8pYYXGabd3gKnMfLaVoe2UgxHYZXSwsmEAVpt",
+   "signature": "5YSC6X8Gsaynm55kVYe1qEedzYNirkYwxzR3sDshDsKP9JG1sdg5hoj38H2G6zwnjmWXKrGewZiUS8Ua9pj1jggd",
+   "method": "FIFO",
+   "status": "confirmed",
+   "bytes": 918,
+   "limit": 1232,
+   "instructions": 6,
+   "computeUnits": 150180,
+   "memo": "lagan:1:FIFO:3fdd124486552cfe0b9525aaf9d722c004fc5dbd09bc21ec8b17663d79beab63",
+   "closesAccount": true,
+   "usdcQuote": "144016",
+   "minOut": "141856",
+   "at": "2026-12-12T13:09:41.972Z"
+  }
+ ],
+ "refusals": [
+  {
+   "kind": "refusal",
+   "sym": "FLOAT",
+   "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+   "code": "output_below_minimum",
+   "reason": "USDC received would be 144014, below the quoted minimum 425559.",
+   "at": "2026-12-12T13:09:40.290Z"
+  }
+ ]
+}
