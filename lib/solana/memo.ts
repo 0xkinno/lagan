@@ -1,5 +1,4 @@
 import { PublicKey, TransactionInstruction } from "@solana/web3.js";
-import { createHash } from "node:crypto";
 
 export const MEMO_PROGRAM = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
 
@@ -22,7 +21,11 @@ export function canonical(o: unknown): string {
   return JSON.stringify(norm(o));
 }
 
-export const identificationHash = (rec: IdentificationRecord) => createHash("sha256").update(canonical(rec)).digest("hex");
+/** SHA-256 over canonical JSON via WebCrypto, so the browser, the server and a verifier script agree. */
+export async function identificationHash(rec: IdentificationRecord): Promise<string> {
+  const buf = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical(rec)));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 export const memoText = (method: string, hash: string) => `lagan:1:${method}:${hash}`;
 
