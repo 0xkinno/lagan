@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Reject AI attribution in commit messages.
+if grep -Eiq '(co-authored-by:.*(claude|anthropic))|(generated with.*claude)|(claude-session:)' "$1"; then
+  echo "Commit message contains AI attribution. Remove it." >&2
+  exit 1
+fi

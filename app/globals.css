@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #edece6;
+  --sheet: #f8f7f2;
+  --ink: #111513;
+  --buoy: #c9f542;
+  --brine: #0c3a33;
+  --signal: #6b57f5;
+  --rust: #b9461a;
+  --rule: rgba(17, 21, 19, 0.12);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
