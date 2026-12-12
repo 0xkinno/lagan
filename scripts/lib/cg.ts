@@ -4,11 +4,16 @@ export const BASE = process.env.COINGECKO_BASE_URL ?? "https://pro-api.coingecko
 export const RPC = process.env.SOLANA_RPC_URL ?? "https://api.mainnet-beta.solana.com";
 export const counter = { calls: 0 };
 
+let gate = Promise.resolve();
+/** Keeps the script under ~6 requests per second so shared rate limits stay healthy. */
+const throttle = () => { const p = gate.then(() => new Promise<void>((r) => setTimeout(r, 170))); gate = p; return p; };
+
 export async function cgGet<T = any>(path: string, params: Record<string, string | number | boolean | undefined> = {}): Promise<T> {
   const u = new URL(BASE + path);
   for (const [k, v] of Object.entries(params)) if (v !== undefined) u.searchParams.set(k, String(v));
   for (let a = 0; a < 5; a++) {
     counter.calls++;
+    await throttle();
     const r = await fetch(u, { headers: { "x-cg-pro-api-key": KEY, accept: "application/json" } });
     if (r.ok) return (await r.json()) as T;
     if (r.status === 429 || r.status >= 500) { await new Promise((s) => setTimeout(s, 600 * 2 ** a)); continue; }

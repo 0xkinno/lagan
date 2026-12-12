@@ -64,11 +64,18 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
       }
       setPhase("pricing"); await ensureTokens();
       setAnomalousAll(all.filter((t) => t.attributes.is_anomalous));
+      try { sessionStorage.setItem(`lagan:scan:${wallet}:${includeAnomalous}`, JSON.stringify({ t: Date.now(), trades: all, tokens: toks, at: new Date().toISOString(), windows: all.length ? MIN_WINDOWS : 0 })); } catch { /* too large */ }
       setPhase("done");
     } catch (e) { setError((e as Error).message); setPhase("error"); }
   }, [wallet, includeAnomalous, tz]);
 
   useEffect(() => {
+    if (!recorded) {
+      try {
+        const c = JSON.parse(sessionStorage.getItem(`lagan:scan:${wallet}:${includeAnomalous}`) ?? "null");
+        if (c && Date.now() - c.t < 600_000) { setTrades(c.trades); setTokens(c.tokens); setRetrievedAt(c.at); setWindowsDone(c.windows); setAnomalousAll(c.trades.filter((t: WalletTrade) => t.attributes.is_anomalous)); setPhase("done"); started.current = true; return; }
+      } catch { /* no cache */ }
+    }
     if (recorded) { setTrades(recorded.trades); setTokens(recorded.tokens); setQuotes(recorded.quotes); setDead(recorded.dead); setRetrievedAt(recorded.recordedAt); setWindowsDone(recorded.windows); setAnomalousAll(recorded.trades.filter((t) => t.attributes.is_anomalous)); setPhase("done"); return; }
     if (started.current) return; started.current = true; void run();
   }, [recorded, run]);

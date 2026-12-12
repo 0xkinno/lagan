@@ -1,0 +1,107 @@
+{
+ "generatedAt": "2026-12-12T10:30:31.098Z",
+ "planRegistered": "2026-12-12",
+ "walletSetSha256": "06f662108fd66e84bac96d57e064bc84ce2edac719eb1a402502c7b6811b5aac",
+ "summary": {
+  "wallets": 2,
+  "disposals2026": 60,
+  "q1Checked": 0,
+  "q1Match": 0,
+  "q1Unavailable": 53,
+  "q2Checked": 60,
+  "q2Inside": 60,
+  "q2NoCandle": 0,
+  "q3Tokens": 142,
+  "q3Within1": 131,
+  "q3Within5": 133,
+  "longTailDisposals": 32,
+  "listedDisposals": 28,
+  "lossUnrecordedUsd": "196.90",
+  "lossTotalUsd": "198.38",
+  "anomalousTrades": 0,
+  "tradesTotal": 588,
+  "anomalousBasisUsd": "0.00",
+  "realizedDeltaUsd": "0.00",
+  "wronglyPriced": 0,
+  "wronglyRefused": 0,
+  "reviewTrades": 0,
+  "cgCalls": 141,
+  "walletsAttempted": 2
+ },
+ "wallets": [
+  {
+   "wallet": "26EMuZJiRekgQyM1g9risi4XiPSD9VxXLQ3TGKzaaiDA",
+   "trades": 448,
+   "trades2026": 448,
+   "disposals2026": 0,
+   "anomalous2026": 0,
+   "cgCalls": 42,
+   "pnlTokensCompared": 92
+  },
+  {
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "trades": 140,
+   "trades2026": 140,
+   "disposals2026": 60,
+   "anomalous2026": 0,
+   "cgCalls": 99,
+   "pnlTokensCompared": 50
+  }
+ ],
+ "misses": [
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "reason": "CoinGecko 2.05 vs Lagan 5.29 (157.45%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+   "reason": "CoinGecko 0.01 vs Lagan 2.07 (26438.81%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+   "reason": "CoinGecko 0.00 vs Lagan 0.09 (329221.63%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+   "reason": "CoinGecko 0.00 vs Lagan 166.71 (100.00%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
+   "reason": "CoinGecko -0.01 vs Lagan 9.91 (72538.10%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+   "reason": "CoinGecko -0.02 vs Lagan 29.81 (196446.91%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "reason": "CoinGecko -0.03 vs Lagan 7.09 (22285.22%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "reason": "CoinGecko -0.04 vs Lagan 9.81 (23888.37%)"
+  },
+  {
+   "q": "Q3",
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "id": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+   "reason": "CoinGecko -1.07 vs Lagan 5.16 (581.65%)"
+  }
+ ]
+}
