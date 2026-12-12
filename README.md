@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/mark.svg" width="96" alt="Lagan mark: a lime spar buoy above a waterline" />
+  <img src="docs/screenshots/mark.svg" width="88" alt="Lagan mark: a lime spar buoy above a waterline" />
 </p>
 
 <h1 align="center">Lagan</h1>
@@ -16,15 +16,35 @@
 
 Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at the block it happened, including the long-tail tokens that tax apps leave at $0.00. It then shows what each loss would really book after price impact, and builds one transaction your wallet signs: a memo naming the lot, the sale, and the account close. You leave with Form 8949 lines for your preparer.
 
+<table align="center">
+  <tr>
+    <td align="center"><b>570 / 570</b><br/>trade prices inside the pool candle</td>
+    <td align="center"><b>3285 / 3383</b><br/>tokens within 1% of CoinGecko Wallet PnL</td>
+    <td align="center"><b>4</b><br/>confirmed mainnet harvests</td>
+    <td align="center"><b>284</b><br/>misses, all published by trade id</td>
+  </tr>
+</table>
+
 | | |
 |---|---|
 | **Live app** | [lagan-ten.vercel.app](https://lagan-ten.vercel.app) |
-| **For judges** | [30 and 60 second paths](https://lagan-ten.vercel.app/judges), or the [sample ledger](https://lagan-ten.vercel.app/judge) |
-| **Proof** | [/proof](https://lagan-ten.vercel.app/proof) |
-| **Break it** | [/break](https://lagan-ten.vercel.app/break) |
-| **Built with** | CoinGecko API (Analyst plan): Wallet Trades, Token Multi, Pool OHLCV, Liquidity Events, Wallet PnL, Wallet Transfers. Solana mainnet, Jupiter Swap API V2, Vercel, Next.js |
-| **Mainnet harvests** | 4 confirmed, listed in [proof/runs](proof/runs) |
-| **Measured** | 40 wallets, 584 disposals in 2026, 2119 CoinGecko calls in the audit run |
+| **Judges, 30 and 60 seconds** | [/judges](https://lagan-ten.vercel.app/judges), or open the [sample ledger](https://lagan-ten.vercel.app/judge) |
+| **Proof and attack** | [/proof](https://lagan-ten.vercel.app/proof) and [/break](https://lagan-ten.vercel.app/break) |
+| **Built with** | CoinGecko API (Analyst plan): Wallet Trades, Token Multi, Pool OHLCV, Liquidity Events, Wallet PnL, Wallet Transfers. Solana mainnet, Jupiter Swap API V2, Next.js, Vercel |
+| **Audited on** | 40 wallets, 15988 trades, 584 disposals in 2026, 2119 CoinGecko calls |
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/readme-ledger.png" alt="Year ledger with realized, marked and realisable figures" /><br/><sub><b>Ledger.</b> Realized, marked and realisable, each with its source and time.</sub></td>
+    <td width="50%"><img src="docs/screenshots/readme-token.png" alt="Pool candles with the wallet's trades marked and the lot table" /><br/><sub><b>Token.</b> Pool candles with your buys and sells, and every lot.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/readme-harvest.png" alt="Harvest planner with the composed transaction" /><br/><sub><b>Harvest.</b> The composed transaction, simulated before you sign.</sub></td>
+    <td width="50%"><img src="docs/screenshots/readme-proof.png" alt="Proof page with the audit table" /><br/><sub><b>Proof.</b> Questions fixed before the run, misses listed by id.</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub><a href="#the-problem">Problem</a> · <a href="#explore-in-2-minutes">Explore</a> · <a href="#how-it-works">How it works</a> · <a href="#coingecko-api-specifically">CoinGecko</a> · <a href="#how-solana-is-used">Solana</a> · <a href="#proof-that-could-have-failed">Proof</a> · <a href="#known-limits">Limits</a> · <a href="#run-it">Run it</a></sub></p>
 
 ## The problem
 
@@ -76,14 +96,22 @@ One harvest transaction, instruction by instruction:
 [1] Memo           lagan:1:<method>:<sha256 of the identification record>   signer: your wallet
 [2] Jupiter        swap instructions from /build (allowlisted programs only)
 [3] SPL Token      close the emptied token account (only when nothing remains)
-    total size must stay under 1232 bytes
+    the whole message stays under 1232 bytes
 ```
 
 ```mermaid
-flowchart TD
-  A[Scan] --> B[Ledger] --> C[Quote] --> D{Guard}
-  D -->|refuse| E[Reason shown]
-  D -->|pass| F[Sign in wallet] --> G[Confirm and export]
+sequenceDiagram
+  participant U as You
+  participant L as Lagan
+  participant J as Jupiter
+  participant R as Solana RPC
+  U->>L: pick a loss and a lot method
+  L->>J: build the sale
+  L->>R: simulate the exact bytes
+  R-->>L: balances before and after
+  L-->>U: guard result, or the reason for a refusal
+  U->>R: sign in your wallet and send
+  R-->>L: confirmed, memo read back
 ```
 
 ## CoinGecko API, specifically
@@ -121,18 +149,66 @@ Not used, so not claimed: CoinGecko's MCP server and the public-API coin price f
 
 ## Proof that could have failed
 
-The questions, wallet rule and thresholds were committed to [proof/plan.json](proof/plan.json) before the run, at commit `5b4f647`. The wallet set was picked by that rule (sha256 `06f66210...5aac`). Full results, with every miss by trade id, are on [/proof](https://lagan-ten.vercel.app/proof).
+The questions, wallet rule and thresholds were committed to [proof/plan.json](proof/plan.json) before the run (commit `5b4f647`). The wallet set was picked by that rule, not by hand. Anyone can re-check it:
 
-| Check | Result |
-|---|---|
-| Q2: price inside the pool's one-minute candle, widened by 3% | 570 of 570 |
-| Q3: realized PnL per token within 1% of CoinGecko Wallet PnL | 3285 of 3383 |
-| Q1: token amount equals the onchain balance change | 375 of 567 exact; 177 are route intermediates (net change 0); 15 real amount differences |
-| Q4: losses a listed-coins-only pricer leaves unrecorded | $557.16 of $667.73 |
-| Anomalous trades in the set | 14 |
-| Misses published | 284 (177 intermediates, 15 Q1 differences, 92 Q3) |
+| Claim | How to check | Result |
+|---|---|---|
+| Prices are real | Trade price inside the pool's one-minute candle, widened by 3% (Q2) | 570 of 570 |
+| PnL agrees with CoinGecko | Realized PnL per token vs Wallet PnL (Q3) | 3285 of 3383 within 1% |
+| Amounts are onchain | Token amount vs the wallet's own balance change (Q1) | 375 of 567 exact. 177 are route intermediates the wallet never held. 15 real differences |
+| Long-tail pricing matters | Losses a listed-coins-only pricer leaves unrecorded (Q4) | $557.16 of $667.73 |
+| Anomalous fills matter | Trades that `include_anomalous=false` would drop (Q5) | 14 |
+| Nothing was wrongly refused | Trades marked REVIEW though a good candle existed (Q6) | 0 |
+| Harvests are real | `getSignatureStatuses` on every signature in `proof/runs` | 4 confirmed, finalized |
 
-Guard refusals (live on [/break](https://lagan-ten.vercel.app/break)): `output_below_minimum`, `unknown_program`, `sol_overspend`. Confirmed mainnet harvests: 4, with signatures, bytes and compute units on [/proof](https://lagan-ten.vercel.app/proof). The session also caught two defects before signing (a wrong Token-2022 program id and a closed account read as open), both fixed.
+```text
+$ npm run verify
+lagan verify
+1. pre-registration
+  ok   plan.json (5b4f647) was committed before wallets.json (c44231e)
+  ok   6 questions registered
+2. wallet set
+  ok   40 wallets, recorded sha256 06f662108fd6...
+3. audit run
+  ok   audit used the committed wallet set
+  ok   Q2 570/570 inside the candle
+  ok   Q3 3285/3383 within 1%
+  ok   284 misses published by trade id
+4. facts
+  ok   docs/FACTS.json matches the runs
+5. mainnet harvests
+  ok   5x1yFncoLXiB... finalized
+  ok   66jgTK8MuUQC... finalized
+  ok   44uPkSJ7QkKZ... finalized
+  ok   5YSC6X8Gsayn... finalized
+
+all checks passed
+```
+
+Four confirmed harvests, each with a `lagan:1:FIFO:` memo, are listed on [/proof](https://lagan-ten.vercel.app/proof) with bytes, instructions and compute units. The same page shows a deliberate refusal, `output_below_minimum`, when the minimum output was tripled.
+
+### Bugs the proof found
+
+The mainnet session and two review passes found real defects. Where a test can catch the defect, it lives in [tests/regress.test.ts](tests/regress.test.ts).
+
+| Found by | Defect | Fix |
+|---|---|---|
+| First mainnet sell, Token-2022 tokens | The Token-2022 program id was mistyped, so the guard could not read those token accounts | Correct id, test against the spl-token constant |
+| First mainnet sell, legacy token | A closed account is returned as a zero-lamport System account, and the guard read it as still open | Treat it as closed |
+| Production deploy | Vercel could not load the Solana library as an external module, so every POST route returned 500 | Bundle it, pin Node 22 |
+| Review of the guard | The memo check ran on a string Lagan built, not on the transaction | Parse the memo from the compiled instructions |
+| Review of the guard | A top-level System transfer could ride along inside the SOL allowance | Refuse any top-level System instruction |
+| Review of the guard | The only price floor came from the same source that builds the swap | Add an independent CoinGecko floor |
+
+## Known limits
+
+- **Multi-hop routes.** Wallet Trades lists each hop. Intermediate tokens the wallet never held appear as trades with a net change of zero. The lot engine orders acquisitions before disposals in the same second so they cancel, but the raw counts in the audit show them.
+- **Q1 differences.** 15 trades differ from the onchain amount by a small fraction. The cause is not established. They are listed by id.
+- **Q3 misses.** 92 tokens differ from CoinGecko Wallet PnL by more than 5%. Lagan uses lots, CoinGecko uses average cost, so they can differ on partial sells.
+- **Token-2022 accounts** with extensions are not closed, so their rent stays in the account.
+- **Very busy wallets** are slow: the browser reads one 30-day window at a time and the public site caps scans per visitor.
+- **Past sales** are always FIFO. Specific identification only applies to sales Lagan builds, because the memo must exist at the time of the sale.
+- **Not covered:** DeFi positions, staking, wallets that other wallets pay fees for, and non-US tax rules.
 
 ## What is live, substituted, designed
 
@@ -153,7 +229,7 @@ A user loses only network fees on a harvest she signs, plus the slippage bound s
 
 ## Judging criteria map
 
-See [docs/JUDGE.md](docs/JUDGE.md) for the mapping of each criterion to a page, a file and a test.
+[docs/JUDGE.md](docs/JUDGE.md) maps each criterion to a page, a file and a test.
 
 ## Run it
 
@@ -163,16 +239,17 @@ npm install
 cp .env.example .env.local   # add COINGECKO_API_KEY and SOLANA_RPC_URL
 npm test
 npm run dev
+npm run verify               # re-check the published proof
 npm run facts                # rebuild docs/FACTS.json from the committed runs
 ```
 
 ## Disclosures
 
-Built by 0xkinno from 1 December 2026. Maya is an illustrative user. Not tax advice. Lagan is not affiliated with or endorsed by CoinGecko.
+Built by 0xkinno from 1 December 2026. Maya is an illustrative user. Not tax advice. Data by [CoinGecko API](https://www.coingecko.com/en/api?utm_source=lagan&utm_medium=referral). Lagan is not affiliated with or endorsed by CoinGecko.
 
 ## Docs
 
-[Moment](docs/MOMENT.md) · [Sponsor intel](docs/SPONSOR_INTEL.md) · [Platform probe](docs/PLATFORM_PROBE.md) · [Proof plan](docs/PROOF_PLAN.md) · [Design](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Risk](docs/RISK.md) · [Judge map](docs/JUDGE.md) · [Security](SECURITY.md)
+[Moment](docs/MOMENT.md) · [Sponsor intel](docs/SPONSOR_INTEL.md) · [Platform probe](docs/PLATFORM_PROBE.md) · [Proof plan](docs/PROOF_PLAN.md) · [Findings](docs/FINDINGS.md) · [Friction](docs/FRICTION.md) · [Design](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Risk](docs/RISK.md) · [Judge map](docs/JUDGE.md) · [Security](SECURITY.md)
 
 ## Licence
 
