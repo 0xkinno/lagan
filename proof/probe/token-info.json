@@ -1,0 +1,71 @@
+{
+ "request": "/onchain/networks/solana/tokens/3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump/info",
+ "status": 200,
+ "retrievedAt": "2026-12-12T09:28:48.707Z",
+ "body": {
+  "data": {
+   "id": "solana_3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+   "type": "token",
+   "attributes": {
+    "address": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+    "name": "Heartbeat",
+    "symbol": "BEAT",
+    "decimals": 6,
+    "image_url": "https://assets.geckoterminal.com/ydccg37chrfbx0035csqi1msfssd",
+    "image": {
+     "thumb": "https://assets.geckoterminal.com/utgdy7dygvi0ish7zcatg55gk0o8",
+     "small": "https://assets.geckoterminal.com/c6uiikuvvs1o9w4i9k7x6vow8wbq",
+     "large": "https://assets.geckoterminal.com/ydccg37chrfbx0035csqi1msfssd"
+    },
+    "banner_image_url": null,
+    "coingecko_coin_id": null,
+    "websites": [
+     "https://hrtbt.fun"
+    ],
+    "discord_url": null,
+    "farcaster_url": null,
+    "zora_url": null,
+    "telegram_handle": null,
+    "twitter_handle": "use_heartbeat/status/2131618583729902004",
+    "description": "Heartbeat makes your chart beat non-stop, every single second.",
+    "gt_score": 68.31168831168831,
+    "gt_score_details": {
+     "pool": 51.429,
+     "transaction": 100,
+     "creation": 0,
+     "info": 60,
+     "holders": 72.5
+    },
+    "gt_verified": false,
+    "categories": [
+     "Pump Fun"
+    ],
+    "gt_category_ids": [
+     "pump-fun"
+    ],
+    "holders": {
+     "count": 4416,
+     "distribution_percentage": {
+      "top_10": "22.1699",
+      "11_20": "9.8313",
+      "21_40": "9.7742",
+      "rest": "58.2246"
+     },
+     "last_updated": "2026-12-12T09:27:04Z"
+    },
+    "mint_authority": "no",
+    "freeze_authority": "no",
+    "is_honeypot": "unknown",
+    "is_nsfw": false,
+    "developer_address": "4Hm5hMKSwjiu8aZM7bGZBMVr1pNsjYuTDshCbHpWvzHV",
+    "developer_holding_percentage": "0.0",
+    "launchpad_details": {
+     "graduation_percentage": 100,
+     "completed": true,
+     "completed_at": "2026-12-12T05:15:17.000Z",
+     "migrated_destination_pool_address": "12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2"
+    }
+   }
+  }
+ }
+}

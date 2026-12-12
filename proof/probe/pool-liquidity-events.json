@@ -1,0 +1,11 @@
+{
+ "request": "/onchain/networks/solana/pools/12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2/liquidity_events?kind=remove",
+ "status": 200,
+ "retrievedAt": "2026-12-12T09:28:48.434Z",
+ "body": {
+  "data": [],
+  "meta": {
+   "next_cursor": null
+  }
+ }
+}

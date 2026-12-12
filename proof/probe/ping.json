@@ -1,0 +1,8 @@
+{
+ "request": "/ping",
+ "status": 200,
+ "retrievedAt": "2026-12-12T09:28:44.962Z",
+ "body": {
+  "gecko_says": "(V3) To the Moon!"
+ }
+}

@@ -13,17 +13,17 @@ Playwright run against the live URL, console clean.
 - [x] `scripts/check-copy.ts` (no emoji, no em or en dashes, banned words, no "fictional") in CI
 
 ## Phase 1. G0 to G2: rules, sponsor, moment
-- [ ] `RULES_EXTRACT.md` from the live pages (criteria verbatim, deadline in UTC and WAT, submit form fields)
+- [x] `RULES_EXTRACT.md` from the live pages (criteria verbatim, deadline in UTC and WAT, submit form fields)
 - [ ] `reference/LANE_MAP.md`: every entry seen in Trading and nearby tracks; confirm no cost-basis entry (R5 check 1)
-- [ ] `docs/SPONSOR_INTEL.md`: newest CoinGecko releases with dates and GA status, depth ladder, attribution guide read
+- [x] `docs/SPONSOR_INTEL.md`: newest CoinGecko releases with dates and GA status, depth ladder, attribution guide read
 - [ ] `docs/MOMENT.md`: Maya, the clock, every source opened and dated; IRS Form 8949 box letters verified for 2026
-- [ ] Tax app import CSV format read from its own docs and recorded
+- [x] Tax app import CSV format read from its own docs and recorded
 
 ## Phase 2. G3 to G5: discovery, thesis, probe
-- [ ] `scripts/probe.ts` calls every endpoint in PART 6 on our key; `docs/PLATFORM_PROBE.md` written from real responses
-- [ ] Wallet Transfers on Solana: supported or not (if not, label the RPC path a local substitute)
+- [x] `scripts/probe.ts` calls every endpoint in PART 6 on our key; `docs/PLATFORM_PROBE.md` written from real responses
+- [x] Wallet Transfers on Solana: supported or not (if not, label the RPC path a local substitute)
 - [ ] Liquidity Events on a real PumpSwap pool: shape recorded
-- [ ] Jupiter Swap API V2 `/build` response shape recorded; zod schema written
+- [x] Jupiter Swap API V2 `/build` response shape recorded; zod schema written
 - [ ] `docs/DISCOVERY.md`: one real wallet, trades with and without `include_anomalous`, the difference, the delete test
 - [ ] `docs/THESIS.md`: five lines, hook, X without Y, primary guarantee, name collision check
 - [ ] `reference/BEAT.md` verified against the sample code (G3.5 pass)
@@ -33,15 +33,15 @@ Playwright run against the live URL, console clean.
 - [ ] `scripts/pick-wallets.ts` run; wallet list and its hash committed before any audit
 
 ## Phase 4. Data core
-- [ ] `lib/coingecko/client.ts` with retries and the durable Redis counter
-- [ ] `lib/coingecko/wallet.ts` window walk with cursor restart and dedupe; `/api/scan` one window per request
+- [x] `lib/coingecko/client.ts` with retries and the durable Redis counter
+- [x] `lib/coingecko/wallet.ts` window walk with cursor restart and dedupe; `/api/scan` one window per request
 - [ ] Recorded fixtures for tests (no keys needed for `npm test`)
-- [ ] Trade valuation by the base leg; fees from RPC meta only when the trader paid
+- [x] Trade valuation by the base leg; fees from RPC meta only when the trader paid
 
 ## Phase 5. Lot engine
-- [ ] `lib/ledger` types, lots, FIFO and specific identification, holding period, per-wallet
-- [ ] Property tests (conservation, no double use, FIFO order, no future lots, time-zone invariance)
-- [ ] Form 8949 rows; unmatched units raise to REVIEW, never zero
+- [x] `lib/ledger` types, lots, FIFO and specific identification, holding period, per-wallet
+- [x] Property tests (conservation, no double use, FIFO order, no future lots, time-zone invariance)
+- [x] Form 8949 rows; unmatched units raise to REVIEW, never zero
 
 ## Phase 6. Receipts and the human loop
 - [ ] Receipt pricing from pool trades with the quality gate; candle fallback; REVIEW otherwise; trace refs stored

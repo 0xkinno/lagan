@@ -1,0 +1,12 @@
+{
+ "request": "/onchain/networks/solana/wallets/6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n/trades?from=2026-11-11T09:28&to=2026-12-12T09:28",
+ "status": 400,
+ "retrievedAt": "2026-12-12T09:28:45.997Z",
+ "body": {
+  "status": {
+   "timestamp": "2026-12-12T09:28:45.977+00:00",
+   "error_code": 400,
+   "error_message": "Invalid range: window cannot exceed 30 days."
+  }
+ }
+}
