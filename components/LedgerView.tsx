@@ -38,7 +38,7 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
     <main className="mx-auto max-w-6xl px-6 pb-8 pt-10">
       {banner}
       <p className="eyebrow">Year ledger · tax year {L?.year ?? 2026} · {L?.tz ?? "America/New_York"}</p>
-      <h1 className="display mt-2 text-4xl md:text-6xl">{short(wallet)}</h1>
+      <h1 className="h1 mt-3">{short(wallet)}</h1>
       <p className="mono mt-1 break-all text-xs text-muted">{wallet}</p>
 
       {scanning && <div className="mt-6"><Gauge done={s.windowsDone} total={Math.max(s.minWindows, s.windowsDone)} label={s.phase === "pricing" ? "Reading token details" : "Scanning 30-day windows"} /></div>}
@@ -63,27 +63,27 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
           </div>
 
           <section className="mt-10" aria-label="Positions">
-            <h2 className="display text-3xl">Positions</h2>
-            <div className="mt-4 overflow-x-auto rounded-xl border border-[var(--rule)] bg-sheet">
-              <table className="w-full min-w-[720px] text-left text-sm">
-                <thead className="eyebrow"><tr>{["Token", "Held", "Basis", "Marked", "Realisable loss", "State", ""].map((h) => <th key={h} className="px-4 py-3 font-normal">{h}</th>)}</tr></thead>
+            <h2 className="h3">Positions</h2>
+            <div className="tbl-wrap mt-4">
+              <table className="tbl min-w-[760px]">
+                <thead><tr>{["Token", "Held", "Basis", "Marked", "Realisable loss", "State", ""].map((h, i) => <th key={h + i} className={i >= 1 && i <= 4 ? "num" : ""} style={i >= 1 && i <= 4 ? { textAlign: "right" } : undefined}>{h}</th>)}</tr></thead>
                 <tbody>
                   {L.positions.filter((p) => p.heldUnits > 0n).map((p) => {
                     const q = s.quotes[p.mint]; const r = lossSplit(p.heldBasis, q); const d = s.dead[p.mint];
                     const dead = d && d.events.length > 0 && (q ? !q.routable : false);
                     return (
-                      <tr key={p.mint} className="hair">
-                        <td className="px-4 py-3"><div className="font-medium">{p.symbol}</div><div className="mono text-xs text-muted">{short(p.mint)} · {p.listed ? "listed" : "unlisted"}</div></td>
-                        <td className="mono px-4 py-3">{qty(p.heldUnits, p.decimals)}</td>
-                        <td className="mono px-4 py-3">{usd(p.heldBasis)}</td>
-                        <td className="mono px-4 py-3">{p.markedValue ? usd(p.markedValue) : "n/a"}</td>
-                        <td className="mono px-4 py-3">{dead ? <span className="text-rust">No sale possible</span> : r ? usd(r.loss.neg(), true).replace("+", "") : q ? <span className="text-rust">no route</span> : "..."}</td>
-                        <td className="px-4 py-3">{dead ? <SourceTag state="REVIEW" at={d.at} /> : <SourceTag state="OBSERVED" at={at} />}</td>
-                        <td className="px-4 py-3 text-right"><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href={`/w/${wallet}/token/${p.mint}${recorded ? "?judge=1" : ""}`}>Open</Link></td>
+                      <tr key={p.mint}>
+                        <td><div className="font-medium">{p.symbol}</div><div className="mono text-xs text-muted">{short(p.mint)} · {p.listed ? "listed" : "unlisted"}</div></td>
+                        <td className="num">{qty(p.heldUnits, p.decimals)}</td>
+                        <td className="num">{usd(p.heldBasis)}</td>
+                        <td className="num">{p.markedValue ? usd(p.markedValue) : "n/a"}</td>
+                        <td className="num">{dead ? <span className="text-rust">No sale possible</span> : r ? usd(r.loss.neg(), true).replace("+", "") : q ? <span className="text-rust">no route</span> : "..."}</td>
+                        <td>{dead ? <SourceTag state="REVIEW" at={d.at} /> : <SourceTag state="OBSERVED" at={at} />}</td>
+                        <td className="text-right"><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href={`/w/${wallet}/token/${p.mint}${recorded ? "?judge=1" : ""}`}>Open</Link></td>
                       </tr>
                     );
                   })}
-                  {L.positions.every((p) => p.heldUnits === 0n) && <tr><td className="px-4 py-6 text-muted" colSpan={7}>No open lots found in the scanned history.</td></tr>}
+                  {L.positions.every((p) => p.heldUnits === 0n) && <tr><td className="text-muted" colSpan={7}>No open lots found in the scanned history.</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -91,7 +91,7 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
 
           {L.reviews.length > 0 && (
             <section className="mt-10" aria-label="Review queue">
-              <h2 className="display text-3xl">Needs your answer</h2>
+              <h2 className="h3">Needs your answer</h2>
               <p className="mt-2 max-w-2xl text-muted">Lagan never zero-fills a missing basis. Each item below stays marked REVIEW until it has a source.</p>
               <ul className="mt-4 space-y-2">
                 {L.reviews.slice(0, 12).map((r, i) => <li key={i} className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--rule)] bg-sheet px-4 py-3 text-sm"><SourceTag state="REVIEW" at={at} /><span>{r.note}</span><span className="mono text-xs text-muted">{r.mint ? short(r.mint) : ""} {short(r.ref)}</span></li>)}

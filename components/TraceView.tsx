@@ -24,7 +24,7 @@ export function TraceView({ wallet, lotId, recorded }: { wallet: string; lotId: 
   return (
     <main className="mx-auto max-w-4xl px-6 pb-8 pt-10">
       <p className="eyebrow"><Link className="underline" href={recorded ? "/judge" : `/w/${wallet}`}>Ledger</Link> · trace</p>
-      <h1 className="display mt-2 text-4xl md:text-5xl">Where this number comes from.</h1>
+      <h1 className="h1 mt-2">Where this number comes from.</h1>
       <p className="mono mt-1 break-all text-xs text-muted">{lotId}</p>
       {!trade && <p className="mt-8 text-muted">{s.phase === "done" ? "This lot is not in the scanned history." : "Loading the ledger..."}</p>}
       {trade && a && (

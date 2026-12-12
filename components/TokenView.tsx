@@ -40,7 +40,7 @@ export function TokenView({ wallet, mint, recorded }: { wallet: string; mint: st
   return (
     <main className="mx-auto max-w-6xl px-6 pb-8 pt-10">
       <p className="eyebrow"><Link className="underline" href={recorded ? "/judge" : `/w/${wallet}`}>Ledger</Link> · token</p>
-      <h1 className="display mt-2 text-4xl md:text-6xl">{pos?.symbol ?? meta?.symbol ?? short(mint)} <span className="text-muted">{pos?.name}</span></h1>
+      <h1 className="h1 mt-2">{pos?.symbol ?? meta?.symbol ?? short(mint)} <span className="text-muted">{pos?.name}</span></h1>
       <p className="mono mt-1 break-all text-xs text-muted">{mint}</p>
       <Plate className="mt-6 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-3">
@@ -53,12 +53,12 @@ export function TokenView({ wallet, mint, recorded }: { wallet: string; mint: st
       </Plate>
       {pos && (
         <section className="mt-8" aria-label="Lots">
-          <h2 className="display text-3xl">Lots</h2>
-          <div className="mt-3 overflow-x-auto rounded-xl border border-[var(--rule)] bg-sheet">
-            <table className="w-full min-w-[640px] text-sm"><thead className="eyebrow"><tr>{["Acquired", "Units", "Basis", "Valued by", ""].map((h) => <th key={h} className="px-4 py-3 text-left font-normal">{h}</th>)}</tr></thead>
+          <h2 className="h3 ">Lots</h2>
+          <div className="tbl-wrap mt-3">
+            <table className="tbl min-w-[640px]"><thead><tr>{["Acquired", "Units", "Basis", "Valued by", ""].map((h) => <th key={h}>{h}</th>)}</tr></thead>
               <tbody>{pos.lots.map((l) => (
-                <tr key={l.id} className="hair"><td className="mono px-4 py-3">{new Date(l.acquiredAt * 1000).toISOString().slice(0, 16).replace("T", " ")}</td><td className="mono px-4 py-3">{qty(l.units, pos.decimals)}</td><td className="mono px-4 py-3">{usd(l.basisUsd)}</td><td className="px-4 py-3">{l.source.valuedBy ?? l.source.kind}</td>
-                  <td className="px-4 py-3 text-right"><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href={`/trace/${encodeURIComponent(l.id)}?w=${wallet}${recorded ? "&judge=1" : ""}`}>See sources</Link></td></tr>))}
+                <tr key={l.id}><td className="mono">{new Date(l.acquiredAt * 1000).toISOString().slice(0, 16).replace("T", " ")}</td><td className="num">{qty(l.units, pos.decimals)}</td><td className="num">{usd(l.basisUsd)}</td><td>{l.source.valuedBy ?? l.source.kind}</td>
+                  <td className="text-right"><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href={`/trace/${encodeURIComponent(l.id)}?w=${wallet}${recorded ? "&judge=1" : ""}`}>See sources</Link></td></tr>))}
               </tbody></table>
           </div>
         </section>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 
-const links = [["How it works", "/#how"], ["Proof", "/proof"], ["For judges", "/judge"]] as const;
+const links = [["Demo", "/demo"], ["Scan", "/app"], ["How it works", "/how"], ["Proof", "/proof"], ["For judges", "/judges"]] as const;
 
 function Power() {
   return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.8 0" /></svg>;
@@ -19,7 +19,7 @@ export function Nav() {
     <header className="sticky top-3 z-50 mx-auto w-[calc(100%-1.5rem)] max-w-5xl">
       <nav aria-label="Main" className="flex items-center justify-between rounded-[14px] bg-brine/95 px-4 py-2 text-[#eef3ee] shadow-lg backdrop-blur" style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,.08), 0 10px 30px rgba(12,58,51,.25)" }}>
         <Link href="/" className="display flex min-h-11 items-center text-2xl">Lagan<span className="ml-1 inline-block h-2 w-2 rounded-full bg-buoy" aria-hidden /></Link>
-        <ul className="hidden items-center gap-7 text-sm md:flex">
+        <ul className="hidden items-center gap-6 text-sm md:flex">
           {links.map(([l, h]) => <li key={h}><Link className="inline-flex min-h-11 items-center hover:text-buoy" href={h}>{l}</Link></li>)}
         </ul>
         <div className="flex items-center gap-2">

@@ -29,23 +29,23 @@ export default function Proof() {
   return (
     <main className="mx-auto max-w-4xl px-6 pb-12 pt-12">
       <p className="eyebrow">Proof</p>
-      <h1 className="display mt-2 text-5xl md:text-6xl">Numbers we committed to <em>before</em> we ran them.</h1>
+      <h1 className="h1 mt-2">Numbers we committed to <em>before</em> we ran them.</h1>
       <p className="mt-4 max-w-2xl text-muted">The questions, the wallet rule and the thresholds were written to <code>proof/plan.json</code> and committed first. The wallet set was then picked by that rule, not by hand. Every miss is listed by trade id below.</p>
       {audit && s ? (
         <>
-          <p className="mono mt-6 text-xs text-muted">Run {audit.name} · {n("wallets")} of {n("walletsAttempted")} wallets · {n("disposals2026")} disposals in 2026 · {n("tradesTotal")} trades · {n("cgCalls")} CoinGecko calls<br />Wallet set sha256 {audit.data.walletSetSha256}</p>
-          <table className="mt-6 w-full border-collapse text-left text-sm">
+          <p className="mono mt-6 break-all text-xs text-muted">Run {audit.name} · {n("wallets")} of {n("walletsAttempted")} wallets · {n("disposals2026")} disposals in 2026 · {n("tradesTotal")} trades · {n("cgCalls")} CoinGecko calls<br />Wallet set sha256 {audit.data.walletSetSha256}</p>
+          <div className="tbl-wrap mt-6"><table className="tbl">
             <caption className="sr-only">Audit results by question</caption>
-            <thead><tr className="border-b border-[var(--rule)] text-muted"><th className="py-2 pr-4">Q</th><th className="py-2 pr-4">What we checked</th><th className="py-2">Result</th></tr></thead>
-            <tbody>{rows.map(([q, w, r]) => <tr key={q} className="border-b border-[var(--rule)] align-top"><td className="mono py-3 pr-4">{q}</td><td className="py-3 pr-4">{w}</td><td className="py-3">{r}</td></tr>)}</tbody>
-          </table>
-          <h2 className="display mt-12 text-3xl">Misses ({audit.data.misses.length})</h2>
+            <thead><tr><th>Q</th><th>What we checked</th><th>Result</th></tr></thead>
+            <tbody>{rows.map(([q, w, r]) => <tr key={q}><td className="mono">{q}</td><td>{w}</td><td>{r}</td></tr>)}</tbody>
+          </table></div>
+          <h2 className="h3 mt-12">Misses ({audit.data.misses.length})</h2>
           {audit.data.misses.length === 0 ? <p className="mt-2 text-muted">None recorded in this run.</p> : (
             <ul className="mono mt-3 space-y-1 text-xs">{audit.data.misses.slice(0, 200).map((m) => <li key={m.q + m.id}>{m.q} · {m.wallet.slice(0, 6)} · {m.id.slice(0, 16)} · {m.reason}</li>)}</ul>
           )}
         </>
       ) : <p className="mt-8 rounded-xl border border-[var(--rule)] bg-sheet p-5">The audit has not been published yet.</p>}
-      <h2 className="display mt-12 text-3xl">Mainnet harvests</h2>
+      <h2 className="h3 mt-12">Mainnet harvests</h2>
       {harvests && harvests.data.harvests.length ? (
         <ul className="mono mt-3 space-y-1 text-xs">{harvests.data.harvests.map((h) => <li key={h.signature}><a className="underline" href={`https://solscan.io/tx/${h.signature}`}>{h.signature.slice(0, 20)}...</a> · {h.method} · {h.status}</li>)}</ul>
       ) : <p className="mt-2 text-muted">None confirmed yet. Live refusals by the simulation guard are on <Link className="underline" href="/break">the break page</Link>.</p>}

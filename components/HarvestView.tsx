@@ -75,7 +75,7 @@ export function HarvestView({ wallet, recorded, mint: initialMint }: { wallet: s
   return (
     <main className="mx-auto max-w-6xl px-6 pb-8 pt-10">
       <p className="eyebrow">Harvest planner · {recorded ? "simulation only, sample wallet" : "you sign, Lagan never does"}</p>
-      <h1 className="display mt-2 text-4xl md:text-6xl">Pick the loss. <em>Name the lot.</em></h1>
+      <h1 className="h1 mt-2">Pick the loss. <em>Name the lot.</em></h1>
       <p className="mt-3 max-w-3xl text-muted">One atomic transaction: an identification memo with your wallet as signer, the Jupiter sale into USDC, and the account close. The memo cannot be later than the sale, because it is the sale. Every transaction is simulated and balance checked before your wallet sees it.</p>
       {!L && <p className="mt-8 text-muted">Loading the ledger...</p>}
       {L && losers.length === 0 && <Plate className="mt-8 p-6">No open lots with a marked loss in the scanned history. <Link className="underline" href={`/w/${wallet}`}>Back to the ledger</Link></Plate>}
@@ -112,7 +112,7 @@ export function HarvestView({ wallet, recorded, mint: initialMint }: { wallet: s
           </Plate>
 
           <Plate className="p-6" as="section">
-            <h2 className="display text-3xl">The composed transaction</h2>
+            <h2 className="h3 ">The composed transaction</h2>
             {!built && <p className="mt-3 text-muted">Nothing composed yet. Pick a token and a method, then compose.</p>}
             {built && !built.ok && (
               <div role="alert" className="mt-4 rounded-lg border border-rust p-4">

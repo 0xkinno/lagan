@@ -50,7 +50,7 @@ export function BreakClient() {
   return (
     <main className="mx-auto max-w-4xl px-6 pb-8 pt-12">
       <p className="eyebrow">Try to break it</p>
-      <h1 className="display mt-2 text-5xl md:text-6xl">Flip a fault. <em>A check turns red.</em></h1>
+      <h1 className="h1 mt-2">Flip a fault. <em>A check turns red.</em></h1>
       <p className="mt-3 max-w-2xl text-muted">Each switch below breaks one thing on the recorded sample wallet. The matching check must fail on screen. These switches are public and harmless: they change only what is shown here.</p>
       <div className="mt-6 flex flex-wrap gap-3">
         {[["Hide anomalous trades", hide, setHide], ["Treat an own-wallet transfer as a sale", selfSale, setSelfSale], ["Use a stale price reference", stale, setStale]].map(([l, v, f]) => (
@@ -59,7 +59,7 @@ export function BreakClient() {
       </div>
       <ul className="mt-6 space-y-3" aria-label="Checks">{checks.map((c) => <Row key={c.name} c={c} />)}</ul>
       <Plate className="mt-8 p-6" as="section">
-        <h2 className="display text-3xl">Tamper with the transaction</h2>
+        <h2 className="h3 ">Tamper with the transaction</h2>
         <p className="mt-2 text-muted">Each button composes a real harvest on mainnet for the sample wallet, with one change slipped in. The guard simulates it and must refuse.</p>
         <div className="mt-4 flex flex-wrap gap-3">
           {[["min_out", "Demand 3x the quoted output"], ["unknown_program", "Add an unknown program"], ["extra_transfer", "Add an extra SOL transfer"], ["none", "Unmodified (control)"]].map(([t, l]) => <button key={t} disabled={busy} className="btn btn-ghost" onClick={() => tamper(t)}>{l}</button>)}

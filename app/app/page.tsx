@@ -14,7 +14,7 @@ export default function ScanPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 pb-8 pt-14">
       <p className="eyebrow">Read-only scan</p>
-      <h1 className="display mt-3 text-5xl md:text-6xl">Paste any Solana address. <em>The scan streams in.</em></h1>
+      <h1 className="h1 mt-3">Paste any Solana address. <em>The scan streams in.</em></h1>
       <p className="mt-4 text-muted">Lagan reads public data only. Nothing is signed and nothing is stored on a server.</p>
       <Plate className="mt-8 p-6">
         <form onSubmit={(e) => { e.preventDefault(); go(v); }}>
@@ -29,7 +29,7 @@ export default function ScanPage() {
         </form>
       </Plate>
       <Plate className="mt-6 p-6">
-        <h2 className="display text-2xl">Public caps, in plain words</h2>
+        <h2 className="h3 ">Public caps, in plain words</h2>
         <p className="mt-2 text-muted">Each visitor can start 6 wallet scans per 10 minutes, and the site has a daily CoinGecko call budget with a kill switch. This keeps the shared API key alive for everyone who tries it.</p>
       </Plate>
     </main>
