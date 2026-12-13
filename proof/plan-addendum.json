@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "registeredAt": "2026-12-13",
+  "addsTo": "proof/plan.json",
+  "note": "Added after the first audit run (audit-2026-12-12.json) and committed before this question was run. plan.json is unchanged.",
+  "questions": [
+    "Q7 Held units: for each token a wallet holds in the 40-wallet set, does the units total held in the ledger (all trades since 2024-01-01 plus Wallet Transfers that are not legs of a counted trade, no human answers applied) equal the balance in CoinGecko Wallet Balances?"
+  ],
+  "thresholds": {
+    "q7Reported": ["exact match", "within 1% of the larger side"],
+    "passBar": "none: the rate is published as measured and every difference is listed by wallet and mint"
+  },
+  "rules": [
+    "Mints counted: every non-cash mint in the ledger's open lots or in the wallet balances. SOL, USDC and USDT are cash-like and excluded.",
+    "The transfer feed is whatever Wallet Transfers returns for the last 60 days. Its start date is a finding, not an input we choose.",
+    "The run is not repeated to improve the result."
+  ]
+}
