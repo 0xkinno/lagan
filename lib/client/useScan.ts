@@ -1,13 +1,17 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Decimal from "decimal.js";
 import { buildLedger, realisable, type Ledger, type TokenMeta } from "../ledger/build";
 import type { WalletTrade } from "../ledger/trades";
+import type { Transfer } from "../ledger/transfers";
+import { reconcile } from "../ledger/reconcile";
+import { useAnswers } from "./answers";
 import { fmtUnits } from "../tax/us/form8949";
 
 export type Recorded = {
   wallet: string; recordedAt: string; end: string; windows: number; requests: { path: string; params: unknown }[];
   trades: WalletTrade[]; tokens: Record<string, TokenMeta>;
+  transfers?: Transfer[]; balances?: { source: string; balances: Record<string, string>; at: string };
   quotes: Record<string, { routable: boolean; outUsdc?: string; priceImpactPct?: string; at: string; reason?: string }>;
   dead: Record<string, { events: { at: string; tx: string; usd: string | null }[]; at: string }>;
 };
@@ -29,7 +33,12 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
   const { recorded, includeAnomalous = true, tz } = opts;
   const [phase, setPhase] = useState<Phase>("idle");
   const [windowsDone, setWindowsDone] = useState(0);
+  const ans = useAnswers(wallet);
   const [trades, setTrades] = useState<WalletTrade[]>([]);
+  const [transfers, setTransfers] = useState<Transfer[]>([]);
+  const [balances, setBalances] = useState<{ source: string; balances: Record<string, string>; at: string } | null>(null);
+  const [prices, setPrices] = useState<Record<string, { usd: Decimal; by: string } | null>>({});
+  const [extra, setExtra] = useState<{ wallet: string; trades: WalletTrade[]; transfers: Transfer[] }[]>([]);
   const [tokens, setTokens] = useState<Record<string, TokenMeta>>({});
   const [quotes, setQuotes] = useState<Recorded["quotes"]>({});
   const [dead, setDead] = useState<Recorded["dead"]>({});
@@ -42,10 +51,10 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
     setPhase("scanning"); setError(null);
     try {
       const end = new Date().toISOString().slice(0, 16) + ":00Z";
-      const all: WalletTrade[] = [];
+      const all: WalletTrade[] = []; const allX: Transfer[] = [];
       let toks: Record<string, TokenMeta> = {};
       const ensureTokens = async () => {
-        const need = [...new Set(all.flatMap((t) => [t.attributes.from_token_address, t.attributes.to_token_address]))].filter((m) => !toks[m]);
+        const need = [...new Set([...all.flatMap((t) => [t.attributes.from_token_address, t.attributes.to_token_address]), ...allX.map((t) => t.attributes.token_address)])].filter((m) => !toks[m]);
         for (let i = 0; i < need.length; i += 30) {
           const r = await j<{ tokens: Record<string, TokenMeta> }>(`/api/tokens?mints=${need.slice(i, i + 30).join(",")}`);
           toks = { ...toks, ...r.tokens };
@@ -54,6 +63,8 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
       };
       for (let w = 0; w < MAX_WINDOWS; w++) {
         const r = await j<{ trades: WalletTrade[]; at: string }>(`/api/scan?wallet=${wallet}&w=${w}&end=${encodeURIComponent(end)}${includeAnomalous ? "" : "&anomalous=0"}`);
+        const xr = await j<{ transfers: Transfer[] }>(`/api/transfers?wallet=${wallet}&w=${w}&end=${encodeURIComponent(end)}`).catch(() => ({ transfers: [] as Transfer[] }));
+        allX.push(...xr.transfers); setTransfers([...allX]);
         all.push(...r.trades); setTrades([...all]); setWindowsDone(w + 1); setRetrievedAt(r.at);
         if (w + 1 >= MIN_WINDOWS && (w + 1 - MIN_WINDOWS) % 2 === 0) {
           setPhase("pricing"); await ensureTokens();
@@ -64,7 +75,7 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
       }
       setPhase("pricing"); await ensureTokens();
       setAnomalousAll(all.filter((t) => t.attributes.is_anomalous));
-      try { sessionStorage.setItem(`lagan:scan:${wallet}:${includeAnomalous}`, JSON.stringify({ t: Date.now(), trades: all, tokens: toks, at: new Date().toISOString(), windows: all.length ? MIN_WINDOWS : 0 })); } catch { /* too large */ }
+      try { sessionStorage.setItem(`lagan:scan:${wallet}:${includeAnomalous}`, JSON.stringify({ t: Date.now(), trades: all, transfers: allX, tokens: toks, at: new Date().toISOString(), windows: all.length ? MIN_WINDOWS : 0 })); } catch { /* too large */ }
       setPhase("done");
     } catch (e) { setError((e as Error).message); setPhase("error"); }
   }, [wallet, includeAnomalous, tz]);
@@ -73,14 +84,74 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
     if (!recorded) {
       try {
         const c = JSON.parse(sessionStorage.getItem(`lagan:scan:${wallet}:${includeAnomalous}`) ?? "null");
-        if (c && Date.now() - c.t < 600_000) { setTrades(c.trades); setTokens(c.tokens); setRetrievedAt(c.at); setWindowsDone(c.windows); setAnomalousAll(c.trades.filter((t: WalletTrade) => t.attributes.is_anomalous)); setPhase("done"); started.current = true; return; }
+        if (c && Date.now() - c.t < 600_000) { setTrades(c.trades); setTransfers(c.transfers ?? []); setTokens(c.tokens); setRetrievedAt(c.at); setWindowsDone(c.windows); setAnomalousAll(c.trades.filter((t: WalletTrade) => t.attributes.is_anomalous)); setPhase("done"); started.current = true; return; }
       } catch { /* no cache */ }
     }
-    if (recorded) { setTrades(recorded.trades); setTokens(recorded.tokens); setQuotes(recorded.quotes); setDead(recorded.dead); setRetrievedAt(recorded.recordedAt); setWindowsDone(recorded.windows); setAnomalousAll(recorded.trades.filter((t) => t.attributes.is_anomalous)); setPhase("done"); return; }
+    if (recorded) { setTrades(recorded.trades); setTransfers(recorded.transfers ?? []); if (recorded.balances) setBalances(recorded.balances); setTokens(recorded.tokens); setQuotes(recorded.quotes); setDead(recorded.dead); setRetrievedAt(recorded.recordedAt); setWindowsDone(recorded.windows); setAnomalousAll(recorded.trades.filter((t) => t.attributes.is_anomalous)); setPhase("done"); return; }
     if (started.current) return; started.current = true; void run();
   }, [recorded, run]);
 
-  const ledger: Ledger | null = phase === "done" || trades.length ? (Object.keys(tokens).length ? buildLedger(wallet, trades, tokens, { includeAnomalous, tz }) : null) : null;
+  const declaredList = useMemo(() => ans.declared.map((d) => d.wallet).filter((w) => w !== wallet), [ans.declared, wallet]);
+  const declaredAll = useMemo(() => [wallet, ...declaredList], [wallet, declaredList]);
+  const priceAt = useCallback((mint: string, at: number) => prices[`${mint}:${at}`] ?? null, [prices]);
+  const ledger: Ledger | null = phase === "done" || trades.length
+    ? (Object.keys(tokens).length ? buildLedger(wallet, trades, tokens, { includeAnomalous, tz, transfers, answers: ans.answers, declared: declaredAll, priceAt, extra: extra.filter((x) => declaredList.includes(x.wallet)) }) : null)
+    : null;
+
+  // Prices at the block for inflows the person called work or airdrop, and payments made. One candle each, never guessed.
+  const asked = useRef(new Set<string>());
+  useEffect(() => {
+    if (phase !== "done") return;
+    const need = transfers.filter((t) => {
+      const a = t.attributes;
+      const v = a.direction === "in" ? ans.answers[`in:${a.from_address}`] : ans.answers[`out:${a.to_address}`];
+      return a.direction === "in" ? v === "work" || v === "airdrop" : v === "payment";
+    });
+    for (const t of need) {
+      const mint = t.attributes.token_address; const at = Math.floor(Date.parse(t.attributes.block_timestamp) / 1000); const k = `${mint}:${at}`;
+      const pool = tokens[mint]?.topPool;
+      if (asked.current.has(k)) continue; asked.current.add(k);
+      if (!pool) { setPrices((p) => ({ ...p, [k]: null })); continue; }
+      void j<{ status: string; priceUsd?: string; candle?: { t: number } }>(`/api/priceat?pool=${pool}&mint=${mint}&at=${at}`)
+        .then((r) => setPrices((p) => ({ ...p, [k]: r.status === "OBSERVED" && r.priceUsd ? { usd: new Decimal(r.priceUsd), by: `minute candle ${r.candle?.t ?? ""}` } : null })))
+        .catch(() => setPrices((p) => ({ ...p, [k]: null })));
+    }
+  }, [phase, transfers, ans.answers, tokens]);
+
+  // Other declared wallets are scanned together so moves between them carry lots.
+  const extraAsked = useRef(new Set<string>());
+  useEffect(() => {
+    if (phase !== "done" || recorded) return;
+    for (const w of declaredList) {
+      if (extraAsked.current.has(w)) continue; extraAsked.current.add(w);
+      void (async () => {
+        const end = new Date().toISOString().slice(0, 16) + ":00Z"; const t: WalletTrade[] = []; const x: Transfer[] = [];
+        try {
+          for (let i = 0; i < MIN_WINDOWS; i++) {
+            const r = await j<{ trades: WalletTrade[] }>(`/api/scan?wallet=${w}&w=${i}&end=${encodeURIComponent(end)}`); t.push(...r.trades);
+            const xr = await j<{ transfers: Transfer[] }>(`/api/transfers?wallet=${w}&w=${i}&end=${encodeURIComponent(end)}`).catch(() => ({ transfers: [] as Transfer[] })); x.push(...xr.transfers);
+          }
+          const need = [...new Set(t.flatMap((q) => [q.attributes.from_token_address, q.attributes.to_token_address]))].filter((m) => !tokens[m]);
+          for (let i = 0; i < need.length; i += 30) { const r = await j<{ tokens: Record<string, TokenMeta> }>(`/api/tokens?mints=${need.slice(i, i + 30).join(",")}`); setTokens((s) => ({ ...s, ...r.tokens })); }
+          setExtra((e) => [...e.filter((y) => y.wallet !== w), { wallet: w, trades: t, transfers: x }]);
+        } catch (e) { extraAsked.current.delete(w); setError(`Could not scan ${w.slice(0, 4)}...: ${(e as Error).message}`); }
+      })();
+    }
+  }, [phase, recorded, declaredList, tokens]);
+
+  // Held units against the wallet's real balances (CoinGecko Wallet Balances, RPC fallback).
+  useEffect(() => {
+    if (phase !== "done" || recorded) return;
+    void (async () => {
+      try {
+        const rs = await Promise.all(declaredAll.map((w) => j<{ source: string; balances: Record<string, string>; at: string }>(`/api/balances?wallet=${w}`)));
+        const merged: Record<string, string> = {};
+        for (const r of rs) for (const [m, v] of Object.entries(r.balances)) merged[m] = String(BigInt(merged[m] ?? "0") + BigInt(v));
+        setBalances({ source: rs.some((r) => r.source !== "coingecko") ? "rpc-fallback" : "coingecko", balances: merged, at: rs[0].at });
+      } catch { setBalances(null); }
+    })();
+  }, [phase, recorded, declaredAll.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
+  const recon = useMemo(() => (ledger && balances ? reconcile(ledger.result.open, balances.balances, declaredAll) : null), [ledger, balances, declaredAll]);
 
   /** Live exit quotes and dead-pool evidence for the biggest marked losses. Skipped for recorded runs. */
   const quoteTop = useCallback(async () => {
@@ -96,7 +167,7 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
   }, [recorded, ledger, wallet]);
   useEffect(() => { if (phase === "done") void quoteTop(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [phase]);
 
-  return { phase, windowsDone, minWindows: MIN_WINDOWS, maxWindows: MAX_WINDOWS, trades, tokens, ledger, quotes, dead, error, retrievedAt, anomalousAll, rescan: run };
+  return { phase, windowsDone, minWindows: MIN_WINDOWS, maxWindows: MAX_WINDOWS, trades, transfers, tokens, ledger, balances, recon, answers: ans, declaredAll, quotes, dead, error, retrievedAt, anomalousAll, rescan: run };
 }
 
 export function lossSplit(basis: Decimal, q?: Quote) {

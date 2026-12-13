@@ -36,6 +36,8 @@ export function HarvestView({ wallet, recorded, mint: initialMint }: { wallet: s
   const proceeds = q?.routable && q.outUsdc ? new Decimal(q.outUsdc).div(1e6) : null;
   const plans = useMemo(() => (pos && proceeds ? (["FIFO", "HIFO"] as const).map((m) => planSale(pos.lots, wallet, pos.mint, pos.heldUnits, proceeds, nowSec, m)) : null), [pos, proceeds, wallet, nowSec]);
   const plan = plans?.find((p) => p.method === method);
+  const rc = pos ? s.recon?.[pos.mint] : undefined;
+  const specidBlocked = plan?.legalMethod === "SPECID" && !!rc && !rc.match;
   const isOwner = !!publicKey && publicKey.toBase58() === wallet && !recorded;
 
   const [rh, setRh] = useState<{ sym: string; signature: string; bytes: number; instructions: number; computeUnits: number; memo: string; closesAccount: boolean; usdcQuote: string; minOut: string; at: string } | null>(null);
@@ -108,7 +110,8 @@ export function HarvestView({ wallet, recorded, mint: initialMint }: { wallet: s
             )}
             {plans && <p className="mt-3 text-sm">Difference between the two: <span className="mono font-semibold">{usd(plans[1].gainLoss.sub(plans[0].gainLoss).abs())}</span> of reported {plans[1].gainLoss.lt(plans[0].gainLoss) ? "loss, in favour of HIFO" : "loss, in favour of FIFO"}. Lagan shows numbers, not advice.</p>}
             <div className="mt-6 flex flex-wrap gap-3">
-              <button className="btn btn-buoy" disabled={!plan || busy} onClick={() => compose()}>{busy ? "Composing and simulating..." : "Compose and simulate"}</button>
+              {specidBlocked && <p role="alert" className="basis-full rounded-xl border border-rust p-3 text-sm text-rust">A specific identification names exact lots, so the ledger must match the wallet first. This token differs by {rc ? (rc.diff < 0n ? -rc.diff : rc.diff).toString() : ""} smallest units. Open the position to see why, or use FIFO.</p>}
+              <button className="btn btn-buoy" disabled={!plan || busy || specidBlocked} onClick={() => compose()}>{busy ? "Composing and simulating..." : "Compose and simulate"}</button>
               <button className="btn btn-ghost" disabled={!plan} onClick={exportRecord}>Export identification record</button>
             </div>
           </Plate>

@@ -48,3 +48,15 @@ describe("hardening from the red-team pass", () => {
     expect(() => evaluateGuard(x)).toThrowError(/wallet_not_system/);
   });
 });
+
+import { assertSimulated, sha256Bytes } from "../lib/solana/bytes";
+describe("the signed bytes are the simulated bytes", () => {
+  it("accepts the bytes that were simulated", () => {
+    const tx = new Uint8Array([1, 2, 3, 4]);
+    expect(assertSimulated(new Set([sha256Bytes(tx)]), tx)).toBe(sha256Bytes(tx));
+  });
+  it("fails if one byte differs from every simulated transaction", () => {
+    const simulated = new Set([sha256Bytes(new Uint8Array([1, 2, 3, 4]))]);
+    expect(() => assertSimulated(simulated, new Uint8Array([1, 2, 3, 5]))).toThrow(/not the one that was simulated/);
+  });
+});

@@ -19,7 +19,7 @@ export type Position = {
   realizedYear: Decimal; disposalsYear: number;
 };
 
-export type Review = { kind: "no_basis" | "no_valuation" | "no_decimals" | "inflow" | "outflow" | "carried"; mint: string; units?: bigint; ref: string; at?: number; note: string };
+export type Review = { kind: "no_basis" | "no_valuation" | "no_decimals" | "inflow" | "outflow" | "carried"; mint: string; units?: bigint; ref: string; at?: number; note: string; counterparty?: string };
 
 export type Ledger = {
   wallet: string; year: number; tz: string;
@@ -45,7 +45,7 @@ export function buildLedger(wallet: string, trades: WalletTrade[], tokens: Recor
   const allEvents: LedgerEvent[] = [...events];
   const tAll: TransferResult = { events: [], excluded: [], open: [] };
   const feed = (w: string, tr: WalletTrade[], xf: Transfer[]) => {
-    const r = transfersToEvents(w, xf, tradeKeys(tr), { declared, scanned, answers, priceAt: opts.priceAt, decimalsOf });
+    const r = transfersToEvents(w, xf, tradeKeys(tr, decimalsOf), { declared, scanned, answers, priceAt: opts.priceAt, decimalsOf });
     tAll.events.push(...r.events); tAll.excluded.push(...r.excluded); tAll.open.push(...r.open);
   };
   feed(wallet, trades, opts.transfers ?? []);
@@ -82,7 +82,7 @@ export function buildLedger(wallet: string, trades: WalletTrade[], tokens: Recor
   }
   const reviews: Review[] = [
     ...result.unmatched.map((u): Review => ({ kind: "no_basis", mint: u.mint, units: u.units, ref: u.ref, at: u.at, note: "Units sold with no acquisition in the scanned history. Basis unknown." })),
-    ...tAll.open.map((o): Review => ({ kind: o.dir === "in" ? "inflow" : "outflow", mint: o.mint, units: o.units, ref: o.ref, at: o.at, note: o.dir === "in" ? "Tokens arrived from an address you have not answered about." : "Tokens left to an address you have not classified." })),
+    ...tAll.open.map((o): Review => ({ counterparty: o.counterparty, kind: o.dir === "in" ? "inflow" : "outflow", mint: o.mint, units: o.units, ref: o.ref, at: o.at, note: o.dir === "in" ? "Tokens arrived from an address you have not answered about." : "Tokens left to an address you have not classified." })),
     ...result.open.filter((l) => l.review && /not added|not scanned/.test(l.review)).map((l): Review => ({ kind: "carried", mint: l.mint, units: l.units, ref: l.source.ref, at: l.acquiredAt, note: l.review! })),
     ...skipped.filter((s) => /valuation/.test(s.reason)).map((s): Review => ({ kind: "no_valuation", mint: "", ref: s.id, note: "No priced leg on this trade." })),
   ];

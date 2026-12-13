@@ -1,5 +1,5 @@
 import Decimal from "decimal.js";
-import { BASE_MINTS, type WalletTrade } from "./trades";
+import { BASE_MINTS, toRaw, type WalletTrade } from "./trades";
 import type { Disposal, LedgerEvent } from "./types";
 
 export type Transfer = {
@@ -25,15 +25,22 @@ export type TransferResult = {
   open: { dir: "in" | "out"; counterparty: string; mint: string; at: number; ref: string; units: bigint }[];
 };
 
-/** Keys of the trades already in the ledger: a transfer leg of a counted trade is not a separate event. */
-export function tradeKeys(trades: WalletTrade[]): Set<string> {
-  const s = new Set<string>();
-  for (const t of trades) { s.add(`${t.attributes.tx_hash}|${t.attributes.from_token_address}`); s.add(`${t.attributes.tx_hash}|${t.attributes.to_token_address}`); }
+/** Legs of the trades already in the ledger, by transaction, mint and raw amount. A transfer that matches one is not a separate event.
+ *  A transfer in the same transaction with a different amount (a platform fee taken in the input token, say) is kept. */
+export type LegBook = { legs: Map<string, number>; txMints: Map<string, Set<string>> };
+export function tradeKeys(trades: WalletTrade[], decimalsOf: (m: string) => number | undefined = () => undefined): LegBook {
+  const s: LegBook = { legs: new Map(), txMints: new Map() };
+  const add = (tx: string, mint: string, amt: string) => {
+    (s.txMints.get(tx) ?? s.txMints.set(tx, new Set()).get(tx)!).add(mint);
+    const d = decimalsOf(mint); if (d === undefined) return;
+    try { const k = `${tx}|${mint}|${toRaw(amt, d)}`; s.legs.set(k, (s.legs.get(k) ?? 0) + 1); } catch { /* skip */ }
+  };
+  for (const t of trades) { const a = t.attributes; add(a.tx_hash, a.from_token_address, a.from_token_amount); add(a.tx_hash, a.to_token_address, a.to_token_amount); }
   return s;
 }
 
 export function transfersToEvents(
-  wallet: string, transfers: Transfer[], keys: Set<string>,
+  wallet: string, transfers: Transfer[], keys: LegBook,
   ctx: { declared: ReadonlySet<string>; scanned: ReadonlySet<string>; answers: Answers; priceAt?: PriceAt; decimalsOf: (m: string) => number | undefined },
 ): TransferResult {
   const events: LedgerEvent[] = []; const excluded: TransferResult["excluded"] = []; const open: TransferResult["open"] = [];
@@ -41,8 +48,20 @@ export function transfersToEvents(
   for (const tr of transfers) {
     const a = tr.attributes; const mint = a.token_address;
     if (BASE_MINTS.has(mint)) { excluded.push({ id: tr.id, reason: "cash-like leg, carries no lot" }); continue; }
-    if (keys.has(`${a.tx_hash}|${mint}`)) { excluded.push({ id: tr.id, reason: "leg of a trade already counted" }); continue; }
     let units: bigint; try { units = BigInt(a.amount_raw); } catch { excluded.push({ id: tr.id, reason: "bad amount" }); continue; }
+    const lk = `${a.tx_hash}|${mint}|${units}`; const left = keys.legs.get(lk) ?? 0;
+    if (left > 0) { keys.legs.set(lk, left - 1); excluded.push({ id: tr.id, reason: "leg of a trade already counted" }); continue; }
+    const inSwap = keys.txMints.get(a.tx_hash);
+    if (inSwap) {
+      // Inside a swap transaction already counted: not a separate event the person can explain.
+      const at0 = Math.floor(Date.parse(a.block_timestamp) / 1000);
+      if (a.direction === "out" && inSwap.has(mint)) {
+        const d: Disposal = { id: `${tr.id}:fee`, wallet, mint, at: at0, units, proceedsUsd: new Decimal(0), feeUsd: new Decimal(0), ref: a.tx_hash, method: "FIFO", exclude: "fee in kind inside a swap" };
+        events.push({ kind: "dispose", at: at0, seq: seq++, disposal: d });
+        excluded.push({ id: tr.id, reason: "fee in kind inside a swap: units leave the lots, no gain reported" });
+      } else excluded.push({ id: tr.id, reason: "side flow inside a swap already counted" });
+      continue;
+    }
     if (units <= 0n) continue;
     const at = Math.floor(Date.parse(a.block_timestamp) / 1000); const ref = a.tx_hash;
     if (a.direction === "in") {
@@ -68,6 +87,7 @@ export function transfersToEvents(
         const d: Disposal = { id: `${tr.id}:out`, wallet, mint, at, units, proceedsUsd: proceeds, feeUsd: new Decimal(0), ref, method: "FIFO", ...extra };
         return { kind: "dispose", at, seq: seq++, disposal: d };
       };
+      if (ans === "own") { events.push({ kind: "move", at, seq: seq++, from: wallet, to: null, mint, units, ref }); continue; }
       if (ans === "gift") { events.push(mk(new Decimal(0), { exclude: "gift out" })); continue; }
       if (ans === "payment") {
         const p = ctx.priceAt?.(mint, at); const d = ctx.decimalsOf(mint);

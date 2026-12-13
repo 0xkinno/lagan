@@ -23,6 +23,13 @@ function Gauge({ done, total, label }: { done: number; total: number; label: str
   );
 }
 
+export function ReconBadge({ r, dec }: { r?: { ledger: bigint; chain: bigint; diff: bigint; match: boolean }; dec: number }) {
+  if (!r) return null;
+  if (r.match) return <span className="tag tag-observed mt-1">Ledger matches wallet</span>;
+  const d = r.diff < 0n ? -r.diff : r.diff;
+  return <span className="tag tag-review mt-1" title="The ledger and the wallet differ. CoinGecko trade amounts can include a token transfer fee that never reached the wallet, and transfers before CoinGecko's index began are not visible.">Differs by {qty(d, dec)} units {r.diff > 0n ? "(ledger higher)" : "(wallet higher)"}</span>;
+}
+
 export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }: { wallet: string; recorded?: Recorded; includeAnomalous?: boolean; banner?: React.ReactNode }) {
   const s = useScan(wallet, { recorded, includeAnomalous });
   const L = s.ledger;
@@ -61,7 +68,18 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
             <span className="tag tag-none">{s.anomalousAll.length} anomalous {includeAnomalous ? "included" : "hidden"}</span>
             <span className="tag tag-none">{L.totals.longTailDisposals} long-tail disposals priced</span>
             {L.reviews.length > 0 && <span className="tag tag-review">{L.reviews.length} to review</span>}
+            {s.balances && <span className="tag tag-none">balances: {s.balances.source === "coingecko" ? "CoinGecko Wallet Balances" : "RPC fallback"}</span>}
           </div>
+          {(() => {
+            const qn = new Set(L.reviews.filter((r) => (r.kind === "inflow" || r.kind === "outflow") && r.counterparty).map((r) => `${r.kind}:${r.counterparty}`)).size;
+            const answered = Object.keys(s.answers.answers).length;
+            return (
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--rule)] bg-sheet px-5 py-4">
+                <p className="text-sm"><span className="font-semibold">{qn} {qn === 1 ? "question" : "questions"} left.</span> <span className="text-muted">Your Form 8949 lines exclude anything unanswered.{answered ? ` ${answered} answered.` : ""}</span></p>
+                <Link className="btn btn-ghost" href={`/w/${wallet}/review${recorded ? "?judge=1" : ""}`}>{qn ? "Answer them" : "Review answers"}</Link>
+              </div>
+            );
+          })()}
 
           <section className="mt-10" aria-label="Positions">
             <h2 className="h3">Positions</h2>
@@ -74,7 +92,7 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
                     const dead = d && d.events.length > 0 && (q ? !q.routable : false);
                     return (
                       <tr key={p.mint}>
-                        <td><div className="font-medium">{p.symbol}</div><div className="mono text-xs text-muted">{short(p.mint)} · {p.listed ? "listed" : "unlisted"}</div></td>
+                        <td><div className="font-medium">{p.symbol}</div>{s.recon ? <ReconBadge r={s.recon[p.mint]} dec={p.decimals} /> : null}<div className="mono text-xs text-muted">{short(p.mint)} · {p.listed ? "listed" : "unlisted"}</div></td>
                         <td className="num">{qty(p.heldUnits, p.decimals)}</td>
                         <td className="num">{usd(p.heldBasis)}</td>
                         <td className="num">{p.markedValue ? usd(p.markedValue) : "n/a"}</td>

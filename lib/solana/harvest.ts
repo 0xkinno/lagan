@@ -7,6 +7,7 @@ import { jupBuild, toIx } from "../jupiter/client";
 import { evaluateGuard, GuardRefused, type Pair } from "./guard";
 import { decode } from "./snapshot";
 import { USDC } from "../ledger/trades";
+import { assertSimulated, sha256Bytes } from "./bytes";
 
 export const TX_LIMIT = 1232;
 export type Tamper = "none" | "min_out" | "unknown_program" | "extra_transfer" | "no_close";
@@ -15,7 +16,7 @@ export type HarvestArgs = { owner: string; mint: string; method: "FIFO" | "SPECI
 export const rpcConn = () => new Connection(process.env.SOLANA_RPC_URL ?? "https://api.mainnet-beta.solana.com", "confirmed");
 
 export type HarvestResult =
-  | { ok: true; tx: string; bytes: number; ixCount: number; units: number; computeLimit: number; usdcOutQuote: string; minOut: string; usdcSimulated: string; priceImpactPct: string;
+  | { ok: true; tx: string; bytes: number; ixCount: number; units: number; computeLimit: number; usdcOutQuote: string; minOut: string; usdcSimulated: string; priceImpactPct: string; txSha256: string;
       route: string[]; sold: string; balance: string; closes: boolean; closeSkipReason?: string; rentReclaimedLamports: string; lastValidBlockHeight?: number; memo: string; programs: string[]; at: string }
   | { ok: false; refused: true; code: string; reason: string; at: string }
   | { ok: false; refused: false; error: string; at: string };
@@ -58,7 +59,9 @@ export async function buildHarvest(a: HarvestArgs): Promise<HarvestResult> {
       return new VersionedTransaction(new TransactionMessage({ payerKey: owner, recentBlockhash: blockhash, instructions: ixs }).compileToV0Message(alts));
     };
 
+    const simulatedHashes = new Set<string>();
     const simulate = async (tx: VersionedTransaction) => {
+      simulatedHashes.add(sha256Bytes(tx.serialize()));
       const keys = tx.message.getAccountKeys({ addressLookupTableAccounts: alts });
       const writable: string[] = [];
       for (let i = 0; i < keys.length; i++) if (tx.message.isAccountWritable(i)) writable.push(keys.get(i)!.toBase58());
@@ -85,6 +88,8 @@ export async function buildHarvest(a: HarvestArgs): Promise<HarvestResult> {
     const units = first.sim.value.unitsConsumed ?? 400_000;
     const computeLimit = Math.min(1_400_000, Math.ceil(units * 1.2) + 10_000);
     const tx = assemble(computeLimit, canClose);
+    // Simulate the exact bytes that will be signed, and guard that result. Nothing else is returned.
+    const final = await simulate(tx);
 
     const minOutRaw = BigInt(b.otherAmountThreshold);
     const minOut = a.tamper === "min_out" ? minOutRaw * 3n : minOutRaw;
@@ -100,23 +105,24 @@ export async function buildHarvest(a: HarvestArgs): Promise<HarvestResult> {
     } catch { /* no independent price: the guard says so in its notes */ }
     const feeMax = 5000n + (priceMicro * BigInt(computeLimit)) / 1_000_000n + 100n;
     const programIds = tx.message.compiledInstructions.map((ci) => tx.message.getAccountKeys({ addressLookupTableAccounts: alts }).get(ci.programIdIndex)!.toBase58());
-    const walletPair = first.accounts[a.owner];
+    const walletPair = final.accounts[a.owner];
     const verdict = evaluateGuard({
       owner: a.owner, soldAta: ata.toBase58(), usdcAta: usdcAta.toBase58(), soldMint: a.mint, usdcMint: USDC, preBalance: rawBalance, soldRemainder: remainder, minOut, expectClose: canClose,
-      memoHash: a.idHash, programIds, memoTexts, marketFloor, accounts: first.accounts,
-      walletLamports: { pre: walletPair?.pre && "lamports" in walletPair.pre ? walletPair.pre.lamports : 0n, post: walletPair?.post && "lamports" in walletPair.post ? walletPair.post.lamports : 0n },
+      memoHash: a.idHash, programIds, memoTexts, marketFloor, accounts: final.accounts,
+      walletLamports: { pre: (walletPair?.pre as { lamports?: bigint } | null)?.lamports ?? 0n, post: (walletPair?.post as { lamports?: bigint } | null)?.lamports ?? 0n },
       walletOwner: walletPair?.post && "owner" in walletPair.post ? (walletPair.post as { owner: string }).owner : null,
-      feeLamportsMax: feeMax, newAccountRentMax: 2_100_000n, simError: first.sim.value.err,
+      feeLamportsMax: feeMax, newAccountRentMax: 2_100_000n, simError: final.sim.value.err,
     });
     const bytes = tx.serialize().length;
     if (bytes > TX_LIMIT) return { ok: false, refused: false, error: `Transaction is ${bytes} bytes, over the ${TX_LIMIT} byte limit.`, at };
-    const soldPre = first.accounts[ata.toBase58()]?.pre;
+    const soldPre = final.accounts[ata.toBase58()]?.pre;
+    const txSha256 = assertSimulated(simulatedHashes, tx.serialize());
     return {
       ok: true, tx: Buffer.from(tx.serialize()).toString("base64"), bytes, ixCount: tx.message.compiledInstructions.length, units, computeLimit,
       usdcOutQuote: b.outAmount, minOut: b.otherAmountThreshold, usdcSimulated: verdict.usdcOut.toString(), priceImpactPct: String(b.priceImpactPct ?? ""),
       route: (b.routePlan ?? []).map((r) => r.swapInfo.label ?? "route"), sold: soldNow.toString(), balance: rawBalance.toString(), closes: canClose,
       closeSkipReason: canClose ? undefined : remainder > 0n ? `The route fills ${soldNow} of ${rawBalance} units at this size. ${remainder} units stay in the wallet and the account is not closed.` : "Token-2022 mint with extensions: the account may hold withheld fees, so it is not closed.",
-      rentReclaimedLamports: canClose && soldPre && "amount" in soldPre ? "2039280" : "0", lastValidBlockHeight: b.blockhashWithMetadata.lastValidBlockHeight,
+      rentReclaimedLamports: canClose && soldPre && "lamports" in soldPre && soldPre.lamports !== undefined ? String(soldPre.lamports) : "0", txSha256, lastValidBlockHeight: b.blockhashWithMetadata.lastValidBlockHeight,
       memo, programs: [...new Set(programIds)], at,
     };
   } catch (e) {

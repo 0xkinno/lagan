@@ -1,7 +1,7 @@
 /** Simulation guard. Pure: it compares decoded account snapshots before and after a simulation.
  *  Any violation throws GuardRefused with a code and a plain reason. Never return an unsafe transaction. */
 
-export type TokenSnap = { kind: "token"; address: string; program: string; mint: string; owner: string; amount: bigint; delegate: string | null; closeAuthority: string | null };
+export type TokenSnap = { kind: "token"; address: string; program: string; mint: string; owner: string; amount: bigint; delegate: string | null; closeAuthority: string | null; lamports?: bigint };
 export type SystemSnap = { kind: "system"; address: string; lamports: bigint; owner: string };
 export type OtherSnap = { kind: "other"; address: string; lamports: bigint; owner: string };
 export type Snap = TokenSnap | SystemSnap | OtherSnap;

@@ -19,7 +19,7 @@ export function decode(address: string, a: RpcAccount | null): Snap | null {
   if ((owner === TOKEN || owner === TOKEN22) && buf.length >= 165) {
     return {
       kind: "token", address, program: owner, mint: key(buf, 0), owner: key(buf, 32), amount: u64(buf, 64),
-      delegate: buf.readUInt32LE(72) ? key(buf, 76) : null, closeAuthority: buf.readUInt32LE(129) ? key(buf, 133) : null,
+      delegate: buf.readUInt32LE(72) ? key(buf, 76) : null, closeAuthority: buf.readUInt32LE(129) ? key(buf, 133) : null, lamports: BigInt(a.lamports),
     };
   }
   return { kind: owner === SYSTEM ? "system" : "other", address, lamports: BigInt(a.lamports), owner };
