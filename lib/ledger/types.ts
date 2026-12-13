@@ -13,6 +13,8 @@ export type Lot = {
   units: bigint;
   basisUsd: Decimal;
   source: { kind: "trade" | "receipt" | "carryover"; ref: string; valuedBy?: string };
+  /** Set when the basis is not known. Such a lot never reaches Form 8949. */
+  review?: string;
 };
 
 export type Disposal = {
@@ -26,6 +28,10 @@ export type Disposal = {
   ref: string; // tx hash
   method: Method;
   pick?: string[]; // lot ids, only for SPECID
+  /** Set when the person has not classified this outflow. Kept off Form 8949 and listed. */
+  review?: string;
+  /** Set for outflows that are not sales (a gift out). Units leave the lots, no gain is reported. */
+  exclude?: string;
 };
 
 export type Acquisition = Omit<Lot, "id"> & { id?: string };
@@ -42,6 +48,8 @@ export type Matched = {
   soldAt: number;
   term: "short" | "long";
   ref: string;
+  review?: string;
+  exclude?: string;
 };
 
 /** Units sold with no matching lot. Never zero-filled: surfaced to the review queue. */
@@ -49,6 +57,7 @@ export type Unmatched = { disposalId: string; wallet: string; mint: string; unit
 
 export type LedgerEvent =
   | { kind: "acquire"; at: number; seq: number; lot: Omit<Lot, "id"> & { id: string } }
+  | { kind: "move"; at: number; seq: number; from: string; to: string | null; mint: string; units: bigint; ref: string }
   | { kind: "dispose"; at: number; seq: number; disposal: Disposal };
 
 export type LedgerResult = {

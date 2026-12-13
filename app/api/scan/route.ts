@@ -15,8 +15,8 @@ export async function GET(req: Request) {
   if (!isAddress(wallet)) return bad("wallet must be a Solana address");
   if (!Number.isInteger(w) || w < 0 || w > 60) return bad("w out of range");
   if (killed()) return bad("Scans are paused by the daily budget kill switch.", 503);
-  if (w === 0 && !scanAllowed(ipOf(req))) return bad("Scan limit reached: 6 wallets per 10 minutes per visitor. This keeps the public CoinGecko budget alive for everyone.", 429);
-  if (w > 0 && !scanAllowed(`w:${ipOf(req)}`, 120)) return bad("Too many window requests from this visitor.", 429);
+  if (w === 0 && !(await scanAllowed(ipOf(req)))) return bad("Scan limit reached: 6 wallets per 10 minutes per visitor. This keeps the public CoinGecko budget alive for everyone.", 429);
+  if (w > 0 && !(await scanAllowed(`w:${ipOf(req)}`, 120))) return bad("Too many window requests from this visitor.", 429);
   const end = endParam ? new Date(endParam) : new Date();
   if (Number.isNaN(end.getTime())) return bad("bad end");
   const { from, to } = windowBounds(end, w);

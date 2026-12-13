@@ -26,6 +26,7 @@ export function matchDisposal(openLots: Lot[], d: Disposal, tz = DEFAULT_TZ): { 
       disposalId: d.id, lotId: lot.id, mint: d.mint, wallet: d.wallet, units: take, basisUsd: basis,
       proceedsUsd: net.mul(D(take)).div(D(d.units)), acquiredAt: lot.acquiredAt, soldAt: d.at,
       term: isLongTerm(lot.acquiredAt, d.at, tz) ? "long" : "short", ref: d.ref,
+      review: d.review ?? lot.review, exclude: d.exclude,
     });
     lot.basisUsd = lot.basisUsd.sub(basis);
     lot.units -= take;
@@ -39,13 +40,16 @@ export function matchDisposal(openLots: Lot[], d: Disposal, tz = DEFAULT_TZ): { 
 
 /** Replay events in time order (acquisitions before disposals at the same instant, then by sequence). */
 export function replay(events: LedgerEvent[], tz = DEFAULT_TZ): LedgerResult {
-  const sorted = [...events].sort((a, b) => a.at - b.at || (a.kind === b.kind ? 0 : a.kind === "acquire" ? -1 : 1) || a.seq - b.seq);
+  const rank = (k: LedgerEvent["kind"]) => (k === "acquire" ? 0 : k === "move" ? 1 : 2);
+  const sorted = [...events].sort((a, b) => a.at - b.at || rank(a.kind) - rank(b.kind) || a.seq - b.seq);
   const open: Lot[] = [];
   const matched: Matched[] = [];
   const unmatched: Unmatched[] = [];
   for (const e of sorted) {
     if (e.kind === "acquire") {
       open.push({ ...e.lot, basisUsd: new Decimal(e.lot.basisUsd) });
+    } else if (e.kind === "move") {
+      moveLots(open, e);
     } else {
       const r = matchDisposal(open, e.disposal, tz);
       matched.push(...r.matched);
@@ -53,4 +57,20 @@ export function replay(events: LedgerEvent[], tz = DEFAULT_TZ): LedgerResult {
     }
   }
   return { matched, unmatched, open: open.filter((l) => l.units > 0n) };
+}
+
+/** Move units between the user's own wallets. Lots keep their acquired date and basis (per-wallet basis, Treas. Reg. 1.1012-1(j)). No disposal. */
+export function moveLots(open: Lot[], e: Extract<LedgerEvent, { kind: "move" }>) {
+  const pool = open.filter((l) => l.wallet === e.from && l.mint === e.mint && l.units > 0n && l.acquiredAt <= e.at).sort((a, b) => a.acquiredAt - b.acquiredAt || a.id.localeCompare(b.id));
+  let left = e.units;
+  const made: Lot[] = [];
+  for (const lot of pool) {
+    if (left === 0n) break;
+    const take = lot.units < left ? lot.units : left;
+    const basis = take === lot.units ? lot.basisUsd : lot.basisUsd.mul(D(take)).div(D(lot.units));
+    lot.basisUsd = lot.basisUsd.sub(basis); lot.units -= take; left -= take;
+    if (e.to) made.push({ ...lot, id: `${lot.id}>${e.to.slice(0, 4)}${e.ref.slice(0, 6)}`, wallet: e.to, units: take, basisUsd: basis, source: { kind: "carryover", ref: e.ref } });
+  }
+  if (left > 0n && e.to) made.push({ id: `${e.ref}:in:${e.mint.slice(0, 4)}`, wallet: e.to, mint: e.mint, acquiredAt: e.at, units: left, basisUsd: new Decimal(0), source: { kind: "carryover", ref: e.ref }, review: "Basis carried from a wallet you have not scanned" });
+  open.push(...made);
 }

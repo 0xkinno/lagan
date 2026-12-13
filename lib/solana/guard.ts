@@ -79,3 +79,12 @@ export function evaluateGuard(g: GuardInput): { ok: true; usdcOut: bigint; notes
   if (spend - closeRefund > g.feeLamportsMax + g.newAccountRentMax) throw new GuardRefused("sol_overspend", `Wallet SOL would fall by ${spend} lamports, above fees plus one account rent.`);
   return { ok: true, usdcOut, notes };
 }
+
+/** Program ids of a v0 or legacy message. A program id must be a static account key: a lookup table cannot supply one.
+ *  Returns null when any instruction points past the static keys, so nothing can slip through unchecked. */
+export function programIdsOf(tx: { message: { staticAccountKeys: { toBase58(): string }[]; compiledInstructions: { programIdIndex: number }[] } }): string[] | null {
+  const keys = tx.message.staticAccountKeys.map((k) => k.toBase58());
+  const out: string[] = [];
+  for (const i of tx.message.compiledInstructions) { const k = keys[i.programIdIndex]; if (!k) return null; out.push(k); }
+  return out;
+}
