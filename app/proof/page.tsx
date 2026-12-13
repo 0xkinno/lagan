@@ -4,7 +4,7 @@ import Link from "next/link";
 import { MissesTable, type Miss } from "@/components/MissesTable";
 import { Plate } from "@/components/Plate";
 
-export const metadata = { title: "Proof | Lagan" };
+export const metadata = { title: "Proof | Lagan", description: "Seven questions written before the run, every miss listed by trade id, and the mainnet harvests with who signed them.", openGraph: { title: "Proof | Lagan", description: "Seven questions written before the run, every miss listed by trade id, and the mainnet harvests with who signed them." } };
 
 type Summary = Record<string, number | string>;
 function latest<T>(prefix: string): { name: string; data: T } | null {

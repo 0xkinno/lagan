@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Plate } from "@/components/Plate";
 
-export const metadata = { title: "For judges | Lagan" };
+export const metadata = { title: "For judges | Lagan", description: "A 30 second and a 60 second path through the product, the proof and the break page.", openGraph: { title: "For judges | Lagan", description: "A 30 second and a 60 second path through the product, the proof and the break page." } };
 
 const PATH30: [string, string, string][] = [
   ["0:00", "Open the sample ledger", "/judge"],

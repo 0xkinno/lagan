@@ -61,7 +61,7 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
               <Figure label="Realisable today" value={s.quotes && Object.keys(s.quotes).length ? usd(realisableTotal.sum) : "quoting..."} tone="buoy" state={Object.keys(s.quotes).length ? "OBSERVED" : "NOT OBSERVED"} at={at} note={Object.keys(s.quotes).length ? `${realisableTotal.n} exit quotes, after price impact` : "live exit quotes pending"} />
             </Plate>
           </div>
-          <p className="mt-4 max-w-3xl text-muted">Your portfolio app shows {usd(L.totals.markedLoss)} down. {Object.keys(s.quotes).length ? `${usd(realisableTotal.sum)} of that can be realised today.` : "Lagan is asking for live exit quotes to show how much of that can be realised today."}</p>
+          <p className="mt-4 max-w-3xl text-muted">{Object.keys(s.quotes).length ? (realisableTotal.sum.sub(L.totals.markedLoss).abs().lt(0.01) ? `Your portfolio app shows ${usd(L.totals.markedLoss)} down, and live exit quotes say all of it can be realised today.` : `Your portfolio app shows ${usd(L.totals.markedLoss)} down. ${usd(realisableTotal.sum)} of that can be realised today.`) : `Your portfolio app shows ${usd(L.totals.markedLoss)} down. Lagan is asking for live exit quotes to show how much of that can be realised today.`}</p>
 
           <div className="mt-6 flex flex-wrap gap-2 text-sm">
             <span className="tag tag-none">{L.totals.tradesUsed} trades used</span>

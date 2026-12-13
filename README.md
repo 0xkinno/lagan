@@ -226,8 +226,11 @@ The mainnet session and two review passes found real defects. Where a test can c
 | Signing and confirmation | Live; confirmed runs are listed in `proof/runs` |
 | `/judge` sample | Recorded replay of a real public wallet, dated on the page |
 | Form 8949 CSV, tax-app CSV, PDF | Live, client side |
-| Receipt pricing from pool trades | Designed, gate implemented in `lib/pricing/quality.ts` |
-| Spec-ID answers saved server side | Designed |
+| Review queue, signed wallet declaration, signed answers file | Live. Saved on the device, and in Upstash when the person asks |
+| Transfers in the ledger, held units against Wallet Balances | Live. Wallet Transfers history starts about 30 November 2026 |
+| Receipt pricing | Pool minute candle at the block, else REVIEW. The pool trades endpoint serves only 24 hours, so the trade-based gate in `lib/pricing/quality.ts` is not used for history |
+| Fees in basis and proceeds | Live, read from transaction meta. An unread fee says so |
+| Harvest signed from a person's own browser wallet | Not yet run on mainnet |
 
 ## Risk
 
