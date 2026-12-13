@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Plate } from "./Plate";
 import { useRecorded } from "@/lib/client/useRecorded";
 import { buildLedger } from "@/lib/ledger/build";
+import { feeMap } from "@/lib/ledger/fees";
 import { toCsv } from "@/lib/tax/us/form8949";
 import { download, short, usd } from "@/lib/client/format";
 
@@ -15,7 +16,7 @@ export function DemoClient() {
   const [guard, setGuard] = useState<{ code: string; reason: string } | null>(null);
   const [busy, setBusy] = useState(false);
   if (!r) return <main className="mx-auto max-w-4xl px-6 py-24 text-muted">{error || "Loading the recorded run..."}</main>;
-  const L = buildLedger(r.wallet, r.trades, r.tokens, { includeAnomalous: true });
+  const L = buildLedger(r.wallet, r.trades, r.tokens, { includeAnomalous: true, transfers: r.transfers, fees: feeMap(r.trades, r.fees) });
   const mint = Object.keys(r.quotes)[0] ?? Object.keys(r.tokens)[0];
   const quoted = Object.values(r.quotes).filter((q) => q.routable && q.outUsdc).length;
   async function tamper() {

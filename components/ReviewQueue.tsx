@@ -119,7 +119,7 @@ export function ReviewQueue({ wallet, recorded }: { wallet: string; recorded?: R
             </Plate>
           )}
 
-          <h2 className="h2 mt-12">Questions <span className="mono text-base text-muted">({real.length})</span></h2>
+          <h2 className="h2 mt-12">Questions <span className="mono text-base text-muted">({real.length}{dust.length ? `, plus ${dust.length} small senders below` : ""})</span></h2>
           {real.length === 0 && dust.length === 0 && <p className="mt-3 text-muted">Nothing is waiting for you. Every transfer is a trade, a move between your wallets, or answered.</p>}
           <div className="mt-5 grid gap-4">
             {shown.map((q) => <QCard key={q.dir + q.counterparty} q={q} tokens={s.tokens} onAnswer={(v) => { A.setAnswer(`${q.dir}:${q.counterparty}`, v); if (v === "own" && !sample) { setAddr(q.counterparty); setMsg("Now connect that wallet and press Sign from that wallet, so it vouches for itself."); } }} />)}

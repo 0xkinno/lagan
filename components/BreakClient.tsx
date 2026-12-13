@@ -4,6 +4,7 @@ import Decimal from "decimal.js";
 import { Plate } from "./Plate";
 import { useRecorded } from "@/lib/client/useRecorded";
 import { buildLedger } from "@/lib/ledger/build";
+import { feeMap } from "@/lib/ledger/fees";
 import { classifyOutflow } from "@/lib/ledger/classify";
 import { priceReceipt, type RefTrade } from "@/lib/pricing/quality";
 import { usd } from "@/lib/client/format";
@@ -24,8 +25,8 @@ export function BreakClient() {
   const [guard, setGuard] = useState<{ tamper: string; code: string; reason: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const base = useMemo(() => (recorded ? buildLedger(recorded.wallet, recorded.trades, recorded.tokens, { includeAnomalous: true }) : null), [recorded]);
-  const cut = useMemo(() => (recorded ? buildLedger(recorded.wallet, recorded.trades, recorded.tokens, { includeAnomalous: !hide }) : null), [recorded, hide]);
+  const base = useMemo(() => (recorded ? buildLedger(recorded.wallet, recorded.trades, recorded.tokens, { includeAnomalous: true, transfers: recorded.transfers, fees: feeMap(recorded.trades, recorded.fees) }) : null), [recorded]);
+  const cut = useMemo(() => (recorded ? buildLedger(recorded.wallet, recorded.trades, recorded.tokens, { includeAnomalous: !hide, transfers: recorded.transfers, fees: feeMap(recorded.trades, recorded.fees) }) : null), [recorded, hide]);
   if (!recorded || !base || !cut) return <main className="mx-auto max-w-3xl px-6 py-24">{error || "Loading the recorded run..."}</main>;
 
   const anomalous = recorded.trades.filter((t) => t.attributes.is_anomalous).length;

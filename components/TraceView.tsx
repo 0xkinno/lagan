@@ -43,7 +43,7 @@ export function TraceView({ wallet, lotId, recorded }: { wallet: string; lotId: 
             {candle === "none" && <p className="mt-2 text-muted">No candle with trades at that minute.</p>}
             {Array.isArray(candle) && (() => { const px = new Decimal((a.to_token_address === a.to_token_address && !["So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"].includes(a.to_token_address) ? a.price_to_in_usd : a.price_from_in_usd) ?? "0"); const inside = px.gte(candle[3] * 0.97) && px.lte(candle[2] * 1.03);
               return <p className="mono mt-2 text-sm">Candle low {new Decimal(candle[3]).toSignificantDigits(6).toString()} · high {new Decimal(candle[2]).toSignificantDigits(6).toString()} · trade price {px.toSignificantDigits(6).toString()} · <b className={inside ? "" : "text-rust"}>{inside ? "inside the range (3% widened)" : "outside the range"}</b></p>; })()}
-            {lot && "units" in lot && <p className="mt-2 text-sm">Units in this lot: <span className="mono">{String(lot.units)}</span> in the token\u2019s smallest unit.</p>}</Plate>
+            {lot && "units" in lot && <p className="mt-2 text-sm">Units in this lot: <span className="mono">{String(lot.units)}</span> in the token's smallest unit.</p>}</Plate>
         </div>
       )}
       <FeeRow trade={trade} s={s} />
