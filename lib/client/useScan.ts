@@ -5,13 +5,15 @@ import { buildLedger, realisable, type Ledger, type TokenMeta } from "../ledger/
 import type { WalletTrade } from "../ledger/trades";
 import type { Transfer } from "../ledger/transfers";
 import { reconcile } from "../ledger/reconcile";
+import { feeMap } from "../ledger/fees";
+import type { TxFee } from "../solana/fees";
 import { useAnswers } from "./answers";
 import { fmtUnits } from "../tax/us/form8949";
 
 export type Recorded = {
   wallet: string; recordedAt: string; end: string; windows: number; requests: { path: string; params: unknown }[];
   trades: WalletTrade[]; tokens: Record<string, TokenMeta>;
-  transfers?: Transfer[]; balances?: { source: string; balances: Record<string, string>; at: string };
+  transfers?: Transfer[]; fees?: Record<string, TxFee>; balances?: { source: string; balances: Record<string, string>; at: string };
   quotes: Record<string, { routable: boolean; outUsdc?: string; priceImpactPct?: string; at: string; reason?: string }>;
   dead: Record<string, { events: { at: string; tx: string; usd: string | null }[]; at: string }>;
 };
@@ -37,6 +39,7 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
   const [trades, setTrades] = useState<WalletTrade[]>([]);
   const [transfers, setTransfers] = useState<Transfer[]>([]);
   const [balances, setBalances] = useState<{ source: string; balances: Record<string, string>; at: string } | null>(null);
+  const [fees, setFees] = useState<Record<string, TxFee>>({});
   const [prices, setPrices] = useState<Record<string, { usd: Decimal; by: string } | null>>({});
   const [extra, setExtra] = useState<{ wallet: string; trades: WalletTrade[]; transfers: Transfer[] }[]>([]);
   const [tokens, setTokens] = useState<Record<string, TokenMeta>>({});
@@ -87,15 +90,16 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
         if (c && Date.now() - c.t < 600_000) { setTrades(c.trades); setTransfers(c.transfers ?? []); setTokens(c.tokens); setRetrievedAt(c.at); setWindowsDone(c.windows); setAnomalousAll(c.trades.filter((t: WalletTrade) => t.attributes.is_anomalous)); setPhase("done"); started.current = true; return; }
       } catch { /* no cache */ }
     }
-    if (recorded) { setTrades(recorded.trades); setTransfers(recorded.transfers ?? []); if (recorded.balances) setBalances(recorded.balances); setTokens(recorded.tokens); setQuotes(recorded.quotes); setDead(recorded.dead); setRetrievedAt(recorded.recordedAt); setWindowsDone(recorded.windows); setAnomalousAll(recorded.trades.filter((t) => t.attributes.is_anomalous)); setPhase("done"); return; }
+    if (recorded) { if (recorded.fees) setFees(recorded.fees); setTrades(recorded.trades); setTransfers(recorded.transfers ?? []); if (recorded.balances) setBalances(recorded.balances); setTokens(recorded.tokens); setQuotes(recorded.quotes); setDead(recorded.dead); setRetrievedAt(recorded.recordedAt); setWindowsDone(recorded.windows); setAnomalousAll(recorded.trades.filter((t) => t.attributes.is_anomalous)); setPhase("done"); return; }
     if (started.current) return; started.current = true; void run();
   }, [recorded, run]);
 
+  const feeUsd = useMemo(() => feeMap(trades, fees), [trades, fees]);
   const declaredList = useMemo(() => ans.declared.map((d) => d.wallet).filter((w) => w !== wallet), [ans.declared, wallet]);
   const declaredAll = useMemo(() => [wallet, ...declaredList], [wallet, declaredList]);
   const priceAt = useCallback((mint: string, at: number) => prices[`${mint}:${at}`] ?? null, [prices]);
   const ledger: Ledger | null = phase === "done" || trades.length
-    ? (Object.keys(tokens).length ? buildLedger(wallet, trades, tokens, { includeAnomalous, tz, transfers, answers: ans.answers, declared: declaredAll, priceAt, extra: extra.filter((x) => declaredList.includes(x.wallet)) }) : null)
+    ? (Object.keys(tokens).length ? buildLedger(wallet, trades, tokens, { includeAnomalous, tz, transfers, answers: ans.answers, declared: declaredAll, priceAt, fees: feeUsd, extra: extra.filter((x) => declaredList.includes(x.wallet)) }) : null)
     : null;
 
   // Prices at the block for inflows the person called work or airdrop, and payments made. One candle each, never guessed.
@@ -139,6 +143,20 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
     }
   }, [phase, recorded, declaredList, tokens]);
 
+  // Fees the wallet paid, read from transaction meta, 40 signatures per request. A failed read stays "not read".
+  const feeAsked = useRef(new Set<string>());
+  useEffect(() => {
+    if (phase !== "done") return;
+    const sigs = [...new Set(trades.map((t) => t.attributes.tx_hash))].filter((x) => !feeAsked.current.has(x) && !fees[x]).slice(0, 600);
+    if (!sigs.length) return;
+    sigs.forEach((x) => feeAsked.current.add(x));
+    void (async () => {
+      for (let i = 0; i < sigs.length; i += 40) {
+        try { const r = await fetch("/api/fees", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet, sigs: sigs.slice(i, i + 40) }) }); const b = await r.json(); if (r.ok) setFees((f) => ({ ...f, ...b.fees })); } catch { /* stays not read */ }
+      }
+    })();
+  }, [phase, trades, wallet]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Held units against the wallet's real balances (CoinGecko Wallet Balances, RPC fallback).
   useEffect(() => {
     if (phase !== "done" || recorded) return;
@@ -167,7 +185,7 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
   }, [recorded, ledger, wallet]);
   useEffect(() => { if (phase === "done") void quoteTop(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [phase]);
 
-  return { phase, windowsDone, minWindows: MIN_WINDOWS, maxWindows: MAX_WINDOWS, trades, transfers, tokens, ledger, balances, recon, answers: ans, declaredAll, quotes, dead, error, retrievedAt, anomalousAll, rescan: run };
+  return { phase, windowsDone, minWindows: MIN_WINDOWS, maxWindows: MAX_WINDOWS, trades, transfers, fees, feeUsd, tokens, ledger, balances, recon, answers: ans, declaredAll, quotes, dead, error, retrievedAt, anomalousAll, rescan: run };
 }
 
 export function lossSplit(basis: Decimal, q?: Quote) {

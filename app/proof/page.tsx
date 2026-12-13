@@ -15,15 +15,16 @@ function latest<T>(prefix: string): { name: string; data: T } | null {
 }
 const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(1)}%` : "n/a");
 const ratio = (a: number, b: number) => (b ? Math.max(0, Math.min(100, (a / b) * 100)) : 0);
-type H = { signature?: string; sym?: string; mint: string; method?: string; status: string; bytes?: number; computeUnits?: number; instructions?: number; memo?: string };
+type H = { signer?: string; signature?: string; sym?: string; mint: string; method?: string; status: string; bytes?: number; computeUnits?: number; instructions?: number; memo?: string };
 
 function Bar({ v }: { v: number }) {
   return <span aria-hidden className="block h-1.5 w-full overflow-hidden rounded-full bg-black/10"><span className="block h-full rounded-full" style={{ width: `${v}%`, background: "linear-gradient(90deg, var(--brine), var(--buoy))" }} /></span>;
 }
 
 export default function Proof() {
-  const audit = latest<{ generatedAt: string; planRegistered: string; walletSetSha256: string; summary: Summary; misses: Miss[] }>("audit-");
+  const audit = latest<{ generatedAt: string; planRegistered: string; walletSetSha256: string; summary: Summary; misses: Miss[] }>("audit-20");
   const harvests = latest<{ generatedAt?: string; harvests: H[]; refusals?: { sym: string; code: string; reason: string }[] }>("harvests-");
+  const q7 = latest<{ generatedAt: string; summary: Summary; diffs: { wallet: string; mint: string; symbol: string | null; ledger: string; chain: string }[] }>("audit-q7-");
   const s = audit?.data.summary;
   const n = (k: string) => Number(s?.[k] ?? 0);
   const q1Hop = (audit?.data.misses ?? []).filter((m) => m.q === "Q1" && /^onchain delta 0 vs/.test(m.reason)).length;
@@ -41,6 +42,7 @@ export default function Proof() {
     { q: "Q3", what: "Our realized PnL per token against CoinGecko Wallet PnL", big: pct(n("q3Within1"), n("q3Tokens")), of: `${n("q3Within1")} of ${n("q3Tokens")} within 1%`, bar: ratio(n("q3Within1"), n("q3Tokens")), detail: `${n("q3Within5")} within 5%. Every token outside is listed below.`, tone: "ok" },
     { q: "Q4", what: "A pricer that knows only listed coins", big: `$${s.lossUnrecordedUsd}`, of: `of $${s.lossTotalUsd} in losses`, bar: ratio(Number(s.lossUnrecordedUsd), Number(s.lossTotalUsd)), detail: "Losses a listed-coins-only pricer leaves unrecorded. Lagan prices them from pool trades.", tone: "note" },
     { q: "Q5", what: "Dropping anomalous trades", big: String(n("anomalousTrades")), of: "anomalous trades", bar: null, detail: `Dropping them moves realized PnL by $${s.realizedDeltaUsd}.`, tone: "note" },
+    ...(q7 ? [{ q: "Q7", what: "Ledger held units against CoinGecko Wallet Balances", big: pct(Number(q7.data.summary.exact), Number(q7.data.summary.pairs)), of: `${q7.data.summary.exact} of ${q7.data.summary.pairs} token holdings exact`, bar: ratio(Number(q7.data.summary.exact), Number(q7.data.summary.pairs)), detail: `Added after the first run, committed before it ran (proof/plan-addendum.json). Where they differ, several tokens are off by about 1%, the size of a token transfer fee, and Wallet Transfers history starts only about two weeks back. Every difference is listed in the run file.`, tone: "note" as const }] : []),
     { q: "Q6", what: "Error directions", big: String(q1Real + (n("q2Checked") - n("q2Inside"))), of: "wrongly priced", bar: null, detail: `Q1 differences plus Q2 outside the candle. ${n("wronglyRefused")} trades wrongly refused.`, tone: "ok" },
   ] : [];
   return (
@@ -55,10 +57,10 @@ export default function Proof() {
               <Plate key={label} className="p-5"><div className="mono text-3xl md:text-4xl">{big}</div><div className="mt-1 font-semibold">{label}</div><div className="mt-0.5 text-sm text-muted">{sub}</div></Plate>
             ))}
           </div>
-          <p className="mono mt-4 break-all text-xs text-muted">Run {audit.name} · wallet set sha256 {audit.data.walletSetSha256}</p>
+          <p className="mono mt-4 break-all text-xs text-muted">Run {audit.name} · generated {audit.data.generatedAt?.replace("T", ", ").slice(0, 17)} UTC · wallet set sha256 {audit.data.walletSetSha256}</p>
 
-          <h2 className="h2 mt-14">The six questions</h2>
-          <div className="tbl-wrap mt-5">
+          <h2 className="h2 mt-14">{q7 ? "The seven questions" : "The six questions"}</h2>
+          <div tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens" className="tbl-wrap mt-5">
             <table className="tbl proof-tbl">
               <caption className="sr-only">Audit results by question</caption>
               <thead><tr><th style={{ width: 56 }}>Q</th><th>What we checked</th><th style={{ width: 230 }}>Result</th><th>Reading</th></tr></thead>
@@ -81,20 +83,29 @@ export default function Proof() {
 
       <h2 className="h2 mt-14">Mainnet harvests</h2>
       <p className="mt-3 max-w-2xl text-muted">Each row is a real transaction. The memo was read back from the chain and carries the method and a hash of the record.</p>
-      {confirmed.length ? (
-        <div className="tbl-wrap mt-5"><table className="tbl">
-          <caption className="sr-only">Confirmed mainnet harvests</caption>
-          <thead><tr><th>Token</th><th>Method</th><th>Signature</th><th className="num">Bytes of 1232</th><th className="num">Instructions</th><th className="num">Compute units</th></tr></thead>
-          <tbody>{confirmed.map((h) => (
-            <tr key={h.signature}>
-              <td className="font-semibold">{h.sym}</td>
-              <td><span className="tag tag-observed">{h.method ?? "FIFO"}</span></td>
-              <td className="mono text-xs"><a className="underline" href={`https://solscan.io/tx/${h.signature}`} target="_blank" rel="noreferrer">{h.signature?.slice(0, 10)}...{h.signature?.slice(-6)}</a></td>
-              <td className="num">{h.bytes}</td><td className="num">{h.instructions}</td><td className="num">{h.computeUnits?.toLocaleString("en-US")}</td>
-            </tr>
-          ))}</tbody>
-        </table></div>
-      ) : <p className="mt-4 text-muted">None confirmed yet. Live refusals by the simulation guard are on <Link className="underline" href="/break">the break page</Link>.</p>}
+      {confirmed.length ? (["browser", "script"] as const).map((g) => {
+        const rows = confirmed.filter((h) => (h.signer ?? "script") === g);
+        return (
+          <div key={g} className="mt-6">
+            <h3 className="h3">{g === "browser" ? "Signed in a browser wallet through the live site" : "Signed by the test script's key"}</h3>
+            <p className="mt-1 text-sm text-muted">{g === "browser" ? "A person connected a wallet on the deployed site and signed in the wallet. This is the real flow." : "Staged buy, then sale, to prove the mechanics. Not real losses."}</p>
+            {rows.length ? (
+              <div tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens" className="tbl-wrap mt-3"><table className="tbl">
+                <caption className="sr-only">{g === "browser" ? "Harvests signed in a browser wallet" : "Harvests signed by the test script"}</caption>
+                <thead><tr><th>Token</th><th>Method</th><th>Signature</th><th className="num">Bytes of 1232</th><th className="num">Instructions</th><th className="num">Compute units</th></tr></thead>
+                <tbody>{rows.map((h) => (
+                  <tr key={h.signature}>
+                    <td className="font-semibold">{h.sym}</td>
+                    <td><span className="tag tag-observed">{h.method ?? "FIFO"}</span></td>
+                    <td className="mono text-xs"><a className="underline" href={`https://solscan.io/tx/${h.signature}`} target="_blank" rel="noreferrer">{h.signature?.slice(0, 10)}...{h.signature?.slice(-6)}</a></td>
+                    <td className="num">{h.bytes}</td><td className="num">{h.instructions}</td><td className="num">{h.computeUnits?.toLocaleString("en-US")}</td>
+                  </tr>
+                ))}</tbody>
+              </table></div>
+            ) : <p className="mt-3 text-sm text-muted">None yet.</p>}
+          </div>
+        );
+      }) : <p className="mt-4 text-muted">None confirmed yet. Live refusals by the simulation guard are on <Link className="underline" href="/break">the break page</Link>.</p>}
 
       {harvests?.data.refusals?.length ? (
         <div className="mt-8 grid gap-4 md:grid-cols-2">

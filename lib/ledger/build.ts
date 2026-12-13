@@ -3,6 +3,7 @@ import { replay } from "./lots";
 import { tradesToEvents, type WalletTrade } from "./trades";
 import { toRows, fmtUnits, type Row8949 } from "../tax/us/form8949";
 import { DEFAULT_TZ, ymdInZone } from "../tax/us/holding";
+import type { FeeUsd } from "./fees";
 import { transfersToEvents, tradeKeys, type Transfer, type Answers, type PriceAt, type TransferResult } from "./transfers";
 import type { LedgerEvent, LedgerResult, Lot } from "./types";
 
@@ -34,10 +35,12 @@ export function buildLedger(wallet: string, trades: WalletTrade[], tokens: Recor
   transfers?: Transfer[]; answers?: Answers; declared?: string[]; priceAt?: PriceAt;
   /** Other declared wallets scanned together. Their transfers between each other become moves. */
   extra?: { wallet: string; trades: WalletTrade[]; transfers: Transfer[] }[];
+  /** Fees paid by the wallet, per transaction, from transaction meta. Absent means not read. */
+  fees?: Record<string, FeeUsd>;
 } = {}): Ledger {
   const tz = opts.tz ?? DEFAULT_TZ;
   const year = opts.year ?? 2026;
-  const { events, skipped } = tradesToEvents(wallet, trades, (m) => tokens[m]?.decimals, { includeAnomalous: opts.includeAnomalous });
+  const { events, skipped } = tradesToEvents(wallet, trades, (m) => tokens[m]?.decimals, { includeAnomalous: opts.includeAnomalous, fee: (tx) => opts.fees?.[tx] });
   const declared = new Set(opts.declared ?? []);
   const scanned = new Set([wallet, ...(opts.extra ?? []).map((x) => x.wallet)]);
   const decimalsOf = (m: string) => tokens[m]?.decimals;
@@ -50,7 +53,7 @@ export function buildLedger(wallet: string, trades: WalletTrade[], tokens: Recor
   };
   feed(wallet, trades, opts.transfers ?? []);
   for (const x of opts.extra ?? []) {
-    allEvents.push(...tradesToEvents(x.wallet, x.trades, (m) => tokens[m]?.decimals, { includeAnomalous: opts.includeAnomalous }).events);
+    allEvents.push(...tradesToEvents(x.wallet, x.trades, (m) => tokens[m]?.decimals, { includeAnomalous: opts.includeAnomalous, fee: (tx) => opts.fees?.[tx] }).events);
     feed(x.wallet, x.trades, x.transfers);
   }
   allEvents.push(...tAll.events);

@@ -62,8 +62,9 @@ It is 23:40 on 30 December. Maya, an illustrative user (see [docs/MOMENT.md](doc
 1. **Read.** The browser pulls one 30-day window at a time from Wallet Trades with anomalous fills included, and values each swap by its SOL, wSOL, USDC or USDT leg.
 2. **Match.** A per-wallet lot ledger matches sales to buys (FIFO, or the lots you name). A sale with no buy is marked REVIEW. A missing basis is never filled with zero.
 3. **Quote.** Marked loss uses today's pool price. Realisable loss uses a live Jupiter exit quote after price impact. A pool with a remove-liquidity event and no route is shown as no sale possible.
-4. **Name and guard.** The harvest transaction carries a memo with the SHA-256 of your lot identification. Lagan simulates the exact bytes and refuses anything unsafe.
-5. **Export.** Form 8949 lines (box I short, box L long), a tax-app CSV and a PDF whose footer carries the CSV hash.
+4. **Ask.** Tokens that arrive or leave outside a trade are questions only you can answer: your own wallet, payment for work, a gift, an airdrop, spam. Your answers are signed with a plain message, never a transaction, and decide what reaches Form 8949. A model never answers.
+5. **Name and guard.** The harvest transaction carries a memo with the SHA-256 of your lot identification. Lagan simulates the exact bytes that your wallet will sign and refuses anything unsafe.
+6. **Export.** Form 8949 lines (box I short, box L long), a tax-app CSV and a PDF whose footer carries the CSV hash.
 
 What always reaches a person: every REVIEW item, every refusal reason, and the signature itself. Lagan never holds keys and never signs for you.
 
@@ -159,7 +160,8 @@ The questions, wallet rule and thresholds were committed to [proof/plan.json](pr
 | Long-tail pricing matters | Losses a listed-coins-only pricer leaves unrecorded (Q4) | $557.16 of $667.73 |
 | Anomalous fills matter | Trades that `include_anomalous=false` would drop (Q5) | 14 |
 | Nothing was wrongly refused | Trades marked REVIEW though a good candle existed (Q6) | 0 |
-| Harvests are real | `getSignatureStatuses` on every signature in `proof/runs` | 4 confirmed, finalized |
+| Held units match the wallet | Ledger units against CoinGecko Wallet Balances (Q7, added after the first run, committed before it ran) | 92 of 201 holdings exact. Differences are listed |
+| Harvests are real | `getSignatureStatuses` on every signature in `proof/runs` | 4 confirmed, finalized (0 signed in a browser wallet, 4 by the test script) |
 
 ```text
 $ npm run verify
@@ -185,7 +187,7 @@ lagan verify
 all checks passed
 ```
 
-Four confirmed harvests, each with a `lagan:1:FIFO:` memo, are listed on [/proof](https://lagan-ten.vercel.app/proof) with bytes, instructions and compute units. The same page shows a deliberate refusal, `output_below_minimum`, when the minimum output was tripled.
+The confirmed harvests are listed in two groups on [/proof](https://lagan-ten.vercel.app/proof) (signed in a browser wallet through the live site, and signed by the test script's key as a staged buy then sale that proves the mechanics only), with bytes, instructions and compute units. The script runs are not real losses. The same page shows a deliberate refusal, `output_below_minimum`, when the minimum output was tripled.
 
 ### Bugs the proof found
 
@@ -199,11 +201,15 @@ The mainnet session and two review passes found real defects. Where a test can c
 | Review of the guard | The memo check ran on a string Lagan built, not on the transaction | Parse the memo from the compiled instructions |
 | Review of the guard | A top-level System transfer could ride along inside the SOL allowance | Refuse any top-level System instruction |
 | Review of the guard | The only price floor came from the same source that builds the swap | Add an independent CoinGecko floor |
+| Code review of the build | The guard simulated a transaction at one compute limit and returned a different one | Simulate the final bytes and fail a test if their hash differs |
+| Code review of the build | Transfers never reached the ledger, so an inflow that was later sold had no basis | Feed Wallet Transfers into the lot engine and ask the person |
+| Code review of the build | The in-memory rate limit leaked across serverless instances | Sliding window in Upstash on every route that spends a call |
 
 ## Known limits
 
 - **Multi-hop routes.** Wallet Trades lists each hop. Intermediate tokens the wallet never held appear as trades with a net change of zero. The lot engine orders acquisitions before disposals in the same second so they cancel, but the raw counts in the audit show them.
-- **Q1 differences.** 15 trades differ from the onchain amount by a small fraction. The cause is not established. They are listed by id.
+- **Q1 and Q7 differences.** 15 trades differ from the onchain amount, and 109 token holdings differ from the wallet balance. In the sample wallet several differ by about 1%, the size of a token transfer fee, which suggests CoinGecko reports the gross amount. That is a reading, not a proof. They are listed by id.
+- **Wallet Transfers history is short.** The endpoint returned nothing before about 30 November 2026 for the wallets we probed, so older moves between wallets are not visible. Lagan says so on the token page instead of guessing.
 - **Q3 misses.** 92 tokens differ from CoinGecko Wallet PnL by more than 5%. Lagan uses lots, CoinGecko uses average cost, so they can differ on partial sells.
 - **Token-2022 accounts** with extensions are not closed, so their rent stays in the account.
 - **Very busy wallets** are slow: the browser reads one 30-day window at a time and the public site caps scans per visitor.

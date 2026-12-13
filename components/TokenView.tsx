@@ -52,14 +52,14 @@ export function TokenView({ wallet, mint, recorded }: { wallet: string; mint: st
           <div className="eyebrow">Pool candles, fetched live · your trades as markers (buy below, sell above)</div>
           <div className="flex gap-2">{(["day", "hour"] as const).map((x) => <button key={x} aria-pressed={tf === x} onClick={() => setTf(x)} className={`btn !min-h-11 !px-4 text-sm ${tf === x ? "btn-buoy" : "btn-ghost"}`}>{x}</button>)}</div>
         </div>
-        {pool ? <div ref={el} className="w-full" role="img" aria-label="Candlestick chart of the token's top pool with the wallet's buys and sells marked" /> : <p className="p-6 text-muted">{s.phase === "done" ? "No pool is known for this token." : "Loading..."}</p>}
+        {pool ? <div ref={el} className="w-full" role="group" aria-label="Candlestick chart of the token's top pool with the wallet's buys and sells marked" /> : <p className="p-6 text-muted">{s.phase === "done" ? "No pool is known for this token." : "Loading..."}</p>}
         {err && <p role="alert" className="p-2 text-rust">{err}</p>}
         <div className="mt-2 px-2 text-xs text-muted">{info ? <SourceTag state="OBSERVED" at={info.at} /> : null} Data by <a className="underline" href="https://www.coingecko.com/en/api?utm_source=lagan&utm_medium=referral" target="_blank" rel="noreferrer">CoinGecko API</a>{pool ? <> · pool {short(pool)}</> : null}</div>
       </Plate>
       {pos && (
         <section className="mt-8" aria-label="Lots">
           <h2 className="h3 ">Lots</h2>
-          <div className="tbl-wrap mt-3">
+          <div tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens" className="tbl-wrap mt-3">
             <table className="tbl min-w-[640px]"><thead><tr>{["Acquired", "Units", "Basis", "Valued by", "Sources"].map((h) => <th key={h}>{h}</th>)}</tr></thead>
               <tbody>{pos.lots.map((l) => (
                 <tr key={l.id}><td className="mono">{new Date(l.acquiredAt * 1000).toISOString().slice(0, 16).replace("T", " ")}</td><td className="num">{qty(l.units, pos.decimals)}</td><td className="num">{usd(l.basisUsd)}</td><td>{({ from_leg: "Sold leg (SOL or USDC)", to_leg: "Received leg (SOL or USDC)", volume_in_usd: "Trade volume in USD" } as Record<string, string>)[l.source.valuedBy ?? ""] ?? l.source.valuedBy ?? l.source.kind}</td>

@@ -25,6 +25,30 @@
     "cgCalls": 2119
   },
   "harvests": {
-    "confirmed": 4
+    "confirmed": 4,
+    "script": 4,
+    "browser": 0,
+    "specid": 0
+  },
+  "q7": {
+    "run": "audit-q7-2026-12-13.json",
+    "wallets": 40,
+    "pairs": 201,
+    "exact": 92,
+    "within1": 92,
+    "transfers": 60962,
+    "differing": 109,
+    "exactPct": "45.8",
+    "registered": "proof/plan-addendum.json"
+  },
+  "sample": {
+    "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+    "recordedAt": "2026-12-13T17:17:22.432Z",
+    "trades": 204,
+    "transfers": 2108,
+    "feesRead": 141,
+    "feesPaidByWallet": 100,
+    "feeLamports": "982654",
+    "feeSol": "0.000983"
   }
 }

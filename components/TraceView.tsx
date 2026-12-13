@@ -46,8 +46,50 @@ export function TraceView({ wallet, lotId, recorded }: { wallet: string; lotId: 
             {lot && "units" in lot && <p className="mt-2 text-sm">Units in this lot: <span className="mono">{String(lot.units)}</span> in the token\u2019s smallest unit.</p>}</Plate>
         </div>
       )}
+      <FeeRow trade={trade} s={s} />
+      <RecomputeLive wallet={recorded ? recorded.wallet : wallet} lotId={lotId} />
       <p className="mt-6 text-xs text-muted">Data by <a className="underline" href="https://www.coingecko.com/en/api?utm_source=lagan&utm_medium=referral" target="_blank" rel="noreferrer">CoinGecko API</a>. No API key appears on this page or in any request shown.</p>
       <span className="hidden">{qty(0n, 0)}</span>
     </main>
+  );
+}
+
+type Live = { found: boolean; reason?: string; valuation?: { usd: string; by: string } | null; candle?: { t: number; open: number; high: number; low: number; close: number } | null; inputs?: { path: string; at: string }[]; trade?: { at: string } };
+function RecomputeLive({ wallet, lotId }: { wallet: string; lotId: string }) {
+  const [r, setR] = useState<Live | null>(null); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
+  async function go() {
+    setBusy(true); setErr("");
+    try { const x = await fetch(`/api/trace?wallet=${wallet}&lot=${encodeURIComponent(lotId)}`); const b = await x.json(); if (!x.ok) throw new Error(b.error); setR(b); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  }
+  return (
+    <Plate className="mt-6 p-6">
+      <p className="eyebrow">Check it yourself</p>
+      <h2 className="h3 mt-2">Recompute live</h2>
+      <p className="mt-2 max-w-2xl text-sm text-muted">Fetches this trade and its pool candle from CoinGecko again, right now, and shows every request. No key appears here.</p>
+      <button className="btn btn-ghost mt-4" disabled={busy} onClick={go}>{busy ? "Recomputing..." : "Recompute live"}</button>
+      {err && <p role="alert" className="mt-3 text-sm text-rust">{err}</p>}
+      {r && (
+        <div className="mt-4 text-sm">
+          {r.found ? (
+            <>
+              <p>Valuation: <span className="mono">{r.valuation ? `${usd(new Decimal(r.valuation.usd))} by ${r.valuation.by.replace("_", " ")}` : "no priced leg"}</span>{r.candle ? <> · candle low <span className="mono">{String(r.candle.low)}</span>, high <span className="mono">{String(r.candle.high)}</span></> : " · no minute candle"}</p>
+              <ul className="mono mt-3 space-y-1 text-xs text-muted">{r.inputs?.map((i) => <li key={i.path}>GET {i.path} · {i.at.replace("T", " ").slice(0, 19)} UTC</li>)}</ul>
+            </>
+          ) : <p>{r.reason}</p>}
+        </div>
+      )}
+    </Plate>
+  );
+}
+
+function FeeRow({ trade, s }: { trade?: { attributes: { tx_hash: string } }; s: ReturnType<typeof useScan> }) {
+  if (!trade) return null;
+  const f = s.feeUsd[trade.attributes.tx_hash]; const raw = s.fees[trade.attributes.tx_hash];
+  return (
+    <Plate className="mt-6 p-5">
+      <p className="eyebrow">Fees included</p>
+      {f ? <p className="mt-2 text-sm"><span className="mono">{usd(f.usd)}</span> {f.lamports === 0n ? "(paid by a relayer or nothing: not your cost)" : `from ${(Number(f.lamports) / 1e9).toFixed(6)} SOL of base, priority and tip fees you paid, at the SOL price near the block`}. Source: transaction meta over RPC.</p>
+        : <p className="mt-2 text-sm text-muted">{raw && !raw.ok ? `Fee not read: ${raw.reason}.` : "Fee not read."} Nothing is assumed, so no fee is added to this basis.</p>}
+    </Plate>
   );
 }

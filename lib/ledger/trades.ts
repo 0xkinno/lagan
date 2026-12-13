@@ -61,7 +61,7 @@ export function tradesToEvents(
   wallet: string,
   trades: WalletTrade[],
   decimalsOf: (mint: string) => number | undefined,
-  opts: { includeAnomalous?: boolean } = {},
+  opts: { includeAnomalous?: boolean; fee?: (tx: string) => { usd: Decimal } | null | undefined } = {},
 ): TradeConversion {
   const events: LedgerEvent[] = [];
   const skipped: TradeConversion["skipped"] = [];
@@ -75,16 +75,18 @@ export function tradesToEvents(
     const ref = a.tx_hash;
     const fromDec = decimalsOf(a.from_token_address);
     const toDec = decimalsOf(a.to_token_address);
+    const fee = opts.fee?.(ref)?.usd ?? new Decimal(0);
+    const feeOnDisposal = !BASE_MINTS.has(a.from_token_address);
     if (!BASE_MINTS.has(a.from_token_address)) {
       if (fromDec === undefined) { skipped.push({ id: tr.id, reason: "unknown decimals (from)" }); continue; }
       const d: Disposal = { id: `${tr.id}:d`, wallet, mint: a.from_token_address, at, units: toRaw(a.from_token_amount, fromDec),
-        proceedsUsd: val.usd, feeUsd: new Decimal(0), ref, method: "FIFO" };
+        proceedsUsd: val.usd, feeUsd: fee, ref, method: "FIFO" };
       events.push({ kind: "dispose", at, seq: seq++, disposal: d });
     }
     if (!BASE_MINTS.has(a.to_token_address)) {
       if (toDec === undefined) { skipped.push({ id: tr.id, reason: "unknown decimals (to)" }); continue; }
       events.push({ kind: "acquire", at, seq: seq++, lot: { id: `${tr.id}:l`, wallet, mint: a.to_token_address, acquiredAt: at,
-        units: toRaw(a.to_token_amount, toDec), basisUsd: val.usd, source: { kind: "trade", ref, valuedBy: val.by } } });
+        units: toRaw(a.to_token_amount, toDec), basisUsd: feeOnDisposal ? val.usd : val.usd.add(fee), source: { kind: "trade", ref, valuedBy: val.by, feeUsd: feeOnDisposal ? undefined : fee.toString() } } });
     }
   }
   return { events, skipped };

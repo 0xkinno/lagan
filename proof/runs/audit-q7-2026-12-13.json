@@ -1,0 +1,1101 @@
+{
+ "question": "Q7",
+ "plan": "proof/plan-addendum.json",
+ "generatedAt": "2026-12-13T17:23:38.948Z",
+ "summary": {
+  "wallets": 40,
+  "walletsAttempted": 40,
+  "pairs": 201,
+  "exact": 92,
+  "within1": 92,
+  "transfers": 60962,
+  "cgCalls": 1835
+ },
+ "perWallet": [
+  {
+   "wallet": "26EMuZJiRekgQyM1g9risi4XiPSD9VxXLQ3TGKzaaiDA",
+   "trades": 501,
+   "transfers": 1625,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 139
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "trades": 389,
+   "transfers": 702,
+   "pairs": 37,
+   "exact": 13,
+   "cgCalls": 146
+  },
+  {
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "trades": 204,
+   "transfers": 2108,
+   "pairs": 7,
+   "exact": 2,
+   "cgCalls": 148
+  },
+  {
+   "wallet": "2bwdKNuyyFaFeLtUk9hKn47EXrJbWLXiScrDC2YtGreo",
+   "trades": 48,
+   "transfers": 132,
+   "pairs": 1,
+   "exact": 0,
+   "cgCalls": 115
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "trades": 70,
+   "transfers": 459,
+   "pairs": 9,
+   "exact": 0,
+   "cgCalls": 120
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "trades": 358,
+   "transfers": 1833,
+   "pairs": 55,
+   "exact": 43,
+   "cgCalls": 154
+  },
+  {
+   "wallet": "2DoY4bYT1Nc4CTWmzMhczE8z8o4uwLgkMDJPVnR3jjCr",
+   "trades": 506,
+   "transfers": 1636,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 138
+  },
+  {
+   "wallet": "2Euuk8q3ZJSyC2FhxodsGtddQBABRhFueruQ5T7imwWA",
+   "trades": 494,
+   "transfers": 1614,
+   "pairs": 2,
+   "exact": 0,
+   "cgCalls": 139
+  },
+  {
+   "wallet": "2JB4HhJ2Hd2uYWKPi3Bj4oLPz6W2T2g2c5g4xoN3NbUe",
+   "trades": 486,
+   "transfers": 1579,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 134
+  },
+  {
+   "wallet": "2urUGWniyNW4RthkTSoMc5eWaEsigLg6gRmm4h5yn5CZ",
+   "trades": 490,
+   "transfers": 1594,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 131
+  },
+  {
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "trades": 141,
+   "transfers": 715,
+   "pairs": 3,
+   "exact": 0,
+   "cgCalls": 140
+  },
+  {
+   "wallet": "2Xqcqt7kr7WmqjSDbPY7x48wfDywXB4nojjHgqsPaVgw",
+   "trades": 497,
+   "transfers": 1611,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 136
+  },
+  {
+   "wallet": "2YsAfULTLcVPLm6sXVVbhF51fjCF1bfXeBfb6dm3Q4yh",
+   "trades": 488,
+   "transfers": 1589,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 132
+  },
+  {
+   "wallet": "2xzuMNpsz8kvYE2CH2Pwnm6DxFMVqCtrizCAGTCwqosC",
+   "trades": 503,
+   "transfers": 1629,
+   "pairs": 2,
+   "exact": 0,
+   "cgCalls": 145
+  },
+  {
+   "wallet": "2ZnMQB2XDR6sc7HDboF9zJ8YqB8nqgbkWsW7uvsWx4iF",
+   "trades": 513,
+   "transfers": 1665,
+   "pairs": 2,
+   "exact": 0,
+   "cgCalls": 134
+  },
+  {
+   "wallet": "3bw7RvKs9a52bCgukiJFkuhrHvx3vB4ibnzvcph5kY42",
+   "trades": 495,
+   "transfers": 1606,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 138
+  },
+  {
+   "wallet": "3CBicXfM2sUGdJ7XycmZZPqi5Bw6GTYHoTBUmGrhiqAW",
+   "trades": 480,
+   "transfers": 1561,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 134
+  },
+  {
+   "wallet": "3gX1gpEA7TkSB1LqjX1HGEZfmP8MvT7pH7pbCh9yC1dY",
+   "trades": 499,
+   "transfers": 1623,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 139
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "trades": 402,
+   "transfers": 2092,
+   "pairs": 22,
+   "exact": 6,
+   "cgCalls": 140
+  },
+  {
+   "wallet": "3KE2wQFmctnhQLexSq2biCt3cWjaX7CUtZM235RjTmN5",
+   "trades": 501,
+   "transfers": 1624,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 152
+  },
+  {
+   "wallet": "3tFVY1oSG1CVRsNFWPkHs781SR3cv9nXw3nKVLgq6GrA",
+   "trades": 507,
+   "transfers": 1643,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 128
+  },
+  {
+   "wallet": "41ujMqxZYZyiLejkbeBQ7JD6U6hxV8uj3T4vFJLmMYE1",
+   "trades": 505,
+   "transfers": 1637,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 140
+  },
+  {
+   "wallet": "4GrWBaxjqr9o7xPERe3eb8wFaBehVS7aUBAoCyqeqo2h",
+   "trades": 509,
+   "transfers": 1651,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 136
+  },
+  {
+   "wallet": "4CFG94TvhAhKksaA7Xt6Ywm7omw8sFiVWGHzQ4N9YSKc",
+   "trades": 497,
+   "transfers": 1615,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 138
+  },
+  {
+   "wallet": "4kk1SFhtd5VG5Wx75Z8gsDShnmNxWDXxGEX6TJVg1GQa",
+   "trades": 483,
+   "transfers": 1577,
+   "pairs": 3,
+   "exact": 2,
+   "cgCalls": 136
+  },
+  {
+   "wallet": "4kNWkLWW6r347H9w5rVPT7z5a9o9Sp6XrcEckUXiphmH",
+   "trades": 469,
+   "transfers": 1527,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 136
+  },
+  {
+   "wallet": "4WVBAcbUJ5jKvv3SXJ1Nirwe7E18nb8iuvsbFGuoKzrz",
+   "trades": 505,
+   "transfers": 1636,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 141
+  },
+  {
+   "wallet": "5mNKiapiuMEWGeSWscTY3P4m7j9MFVaPindDnkTxQXQN",
+   "trades": 506,
+   "transfers": 1642,
+   "pairs": 2,
+   "exact": 0,
+   "cgCalls": 135
+  },
+  {
+   "wallet": "5Gdn86aFff6DxVyPNDG4xT12vjC1Ecgfa9NrhDTPUe2s",
+   "trades": 494,
+   "transfers": 1599,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 147
+  },
+  {
+   "wallet": "5MTSBRAr7zxuprJiQAZL1yfkR7ZekRkziZkxFMij8Xvr",
+   "trades": 498,
+   "transfers": 1613,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 142
+  },
+  {
+   "wallet": "5n7rrJFd5oAReYyM1qKUQD24phdZ3g9EPjD2L5XpCTDS",
+   "trades": 471,
+   "transfers": 1532,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 126
+  },
+  {
+   "wallet": "5NEnZPMMeWD9ZHQ6Bc2RXGNT3MHM1b6jagFTm7N1SnK7",
+   "trades": 500,
+   "transfers": 1624,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 141
+  },
+  {
+   "wallet": "5psbCa3Y9LTMhH3uykQuong8cVG6Pak4FJgQzfNmXZbg",
+   "trades": 506,
+   "transfers": 1640,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 140
+  },
+  {
+   "wallet": "5rMLhajivUTSTtMBXebQg6Rw2WFBmSqxxyxhqJPnS2Jq",
+   "trades": 505,
+   "transfers": 1634,
+   "pairs": 2,
+   "exact": 0,
+   "cgCalls": 138
+  },
+  {
+   "wallet": "5rwkrDTWDDRV8jQozXdsxtrXKEp5e1ZSkgjU1aFHsjoa",
+   "trades": 471,
+   "transfers": 1534,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 135
+  },
+  {
+   "wallet": "5TsyQxGKbUwrSXQSrUjvxGio6SDKRL9brwqPPjQBpis8",
+   "trades": 480,
+   "transfers": 1563,
+   "pairs": 2,
+   "exact": 0,
+   "cgCalls": 141
+  },
+  {
+   "wallet": "5U5zgyLj3qWHBTdsTJQsnLyHU3jc8QWvGLQDRQgFfVJs",
+   "trades": 484,
+   "transfers": 1572,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 132
+  },
+  {
+   "wallet": "5Upb8RfrkrspWsb55ALA6DuZq8T2nbSM5mqyaEQBGnKi",
+   "trades": 472,
+   "transfers": 1538,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 139
+  },
+  {
+   "wallet": "5ZMbvuYd9ho4hQLiSiyVgM64T1cCGQCWuBK927pY65Kk",
+   "trades": 487,
+   "transfers": 1577,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 139
+  },
+  {
+   "wallet": "66gxDms4zZHyaWRegpEeCiNkrRBKHU1hKHsC3gc8GodR",
+   "trades": 495,
+   "transfers": 1611,
+   "pairs": 2,
+   "exact": 1,
+   "cgCalls": 68
+  }
+ ],
+ "diffs": [
+  {
+   "wallet": "26EMuZJiRekgQyM1g9risi4XiPSD9VxXLQ3TGKzaaiDA",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409929300",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+   "symbol": "USD1",
+   "ledger": "1250237",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "22deNCri9bBae1GWZxdaDxipMWdwAUQ2ddvxdSmgpump",
+   "symbol": "CASHCAT",
+   "ledger": "52042605300",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "J2PiC6EVeSRJLqozVKj3oYwUkpLJZUaWZav9SAGmrbuF",
+   "symbol": "huh",
+   "ledger": "271307014726",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "symbol": "RAY",
+   "ledger": "5132309",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "D6ytjMdBBPoV8nsRHJhvrkpwF7sgVBYd7PufkRHNpump",
+   "symbol": "CASHCOW",
+   "ledger": "9243071921",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "BuK3BYo79xiJz8A11LCf2qtbNzQXEoHTsbiHNFgJpump",
+   "symbol": "Xavier",
+   "ledger": "211882293757",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "D2bSDzYKpFCePrp98dfN4uuKH1SBnYiiWjwmpYBspump",
+   "symbol": "SPAIN",
+   "ledger": "85943656854",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "BX8VbHBf8DUHeGJjJsSW2HCviGyQSF5SVCEnN7vXUkwM",
+   "symbol": "ARG",
+   "ledger": "11328302628",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "DVee9B1Ja8pRWRLLruUAaN4Q7zHMh1x5CzdFat98iYv",
+   "symbol": "WIF",
+   "ledger": "15869600154",
+   "chain": "7797891892"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+   "symbol": "mSOL",
+   "ledger": "19576847",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "2DS8jQLn5z3BwwFxx9aeyTUPwV7R4DVUSjKeP5wVpump",
+   "symbol": "Bella",
+   "ledger": "124304627574",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "symbol": "PUMP",
+   "ledger": "924903614",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+   "symbol": "JitoSOL",
+   "ledger": "646262877",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "symbol": "SPCX",
+   "ledger": "162",
+   "chain": "1"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "1795667564",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "symbol": "WETH",
+   "ledger": "1305880",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+   "symbol": "cbBTC",
+   "ledger": "403",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "symbol": "ANT",
+   "ledger": "509",
+   "chain": "621"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+   "symbol": null,
+   "ledger": "0",
+   "chain": "26529"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+   "symbol": null,
+   "ledger": "0",
+   "chain": "15951"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+   "symbol": null,
+   "ledger": "0",
+   "chain": "7124"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+   "symbol": null,
+   "ledger": "0",
+   "chain": "8320"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "cEVB54GaMohQf8GwE79ckFbSMSZvWPL27Z2nj7apump",
+   "symbol": null,
+   "ledger": "0",
+   "chain": "7746327329"
+  },
+  {
+   "wallet": "2bdnHX5233am36gjBx3Axg7ToDzLcuadejjCFhGMATe1",
+   "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "symbol": "NVDAx",
+   "ledger": "0",
+   "chain": "11955"
+  },
+  {
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "mint": "huHhXbnaDe8fq5YCoGjbr6DMnimx8KFpmKy2Q1RA8QJ",
+   "symbol": "BUTTHOLE",
+   "ledger": "360825793",
+   "chain": "0"
+  },
+  {
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "10790499168",
+   "chain": "0"
+  },
+  {
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "mint": "B32ocrADBEo1XHsGVnxqP81SaK2NiZkQmmAoTnmT8Ybu",
+   "symbol": "BANKROLL",
+   "ledger": "6000000",
+   "chain": "0"
+  },
+  {
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "mint": "BZQNgbagwYnEUQULeeD2oZJvUP6zivXqz5eC9skWYfTE",
+   "symbol": "ASI",
+   "ledger": "1706695602",
+   "chain": "0"
+  },
+  {
+   "wallet": "27Uxj4LHnB8j5rBkXqbFG1FCnqeZj367MZUzMta8G299",
+   "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+   "symbol": "OPENAI",
+   "ledger": "465475",
+   "chain": "0"
+  },
+  {
+   "wallet": "2bwdKNuyyFaFeLtUk9hKn47EXrJbWLXiScrDC2YtGreo",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "184335480",
+   "chain": "0"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+   "symbol": "TWO",
+   "ledger": "3068603042",
+   "chain": "0"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+   "symbol": "QEPE",
+   "ledger": "3336822609",
+   "chain": "0"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "4r4ohWwRwi4hnb69BbKuE3yH7P63RtVCywA6CrARpump",
+   "symbol": "SHRINCS",
+   "ledger": "19731623063",
+   "chain": "0"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "symbol": "STONK",
+   "ledger": "75468897675",
+   "chain": "0"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+   "symbol": "BEAT",
+   "ledger": "16114361296",
+   "chain": "0"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump",
+   "symbol": "CALYPSO",
+   "ledger": "1360576051",
+   "chain": "0"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+   "symbol": "CASH",
+   "ledger": "14116362",
+   "chain": "2636150"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+   "symbol": "TA",
+   "ledger": "9353077697",
+   "chain": "0"
+  },
+  {
+   "wallet": "2D15F5emstt6sjMjJMhkpyiUQbcshWifzPC2xKVmfJyA",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "3069180",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+   "symbol": "BP",
+   "ledger": "73625078",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "symbol": "Bonk",
+   "ledger": "60161683418",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+   "symbol": "HYPE",
+   "ledger": "23776000",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "uFp2mFRw6mhGtYf6UK3eP222CxqqzuGiquhJrWapump",
+   "symbol": "X",
+   "ledger": "1490552088",
+   "chain": "2870895459"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+   "symbol": "EURC",
+   "ledger": "825355",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "symbol": "WETH",
+   "ledger": "700362",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "symbol": "JUP",
+   "ledger": "4991603",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "418013963",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "symbol": "TRUMP",
+   "ledger": "2072200",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+   "symbol": "WBTC",
+   "ledger": "43",
+   "chain": "0"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
+   "symbol": "DJT",
+   "ledger": "0",
+   "chain": "5608"
+  },
+  {
+   "wallet": "2BpMbLcScJVd3N6boShk4H6Vpj3V4NGbuycJP5kieuN7",
+   "mint": "8A2dYaLTxzoEPryQkMqtUuZx8wFtMXnzMpf9hXNEpump",
+   "symbol": "HYPERCAT",
+   "ledger": "0",
+   "chain": "39975247617"
+  },
+  {
+   "wallet": "2DoY4bYT1Nc4CTWmzMhczE8z8o4uwLgkMDJPVnR3jjCr",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "2Euuk8q3ZJSyC2FhxodsGtddQBABRhFueruQ5T7imwWA",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409924010",
+   "chain": "0"
+  },
+  {
+   "wallet": "2Euuk8q3ZJSyC2FhxodsGtddQBABRhFueruQ5T7imwWA",
+   "mint": "BJdSDuYmy5y6XJbRLT23HzFmJaeNey2y3aY5zWViuQTT",
+   "symbol": "USQR",
+   "ledger": "378285019",
+   "chain": "603303430"
+  },
+  {
+   "wallet": "2JB4HhJ2Hd2uYWKPi3Bj4oLPz6W2T2g2c5g4xoN3NbUe",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "2urUGWniyNW4RthkTSoMc5eWaEsigLg6gRmm4h5yn5CZ",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409926265",
+   "chain": "0"
+  },
+  {
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "symbol": "ZEC",
+   "ledger": "15",
+   "chain": "0"
+  },
+  {
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "405116076",
+   "chain": "0"
+  },
+  {
+   "wallet": "2tsJy5PnH1kASm7DLvyiWfDouicYHGevoAJWmvysUyTx",
+   "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "symbol": "WETH",
+   "ledger": "11383",
+   "chain": "0"
+  },
+  {
+   "wallet": "2Xqcqt7kr7WmqjSDbPY7x48wfDywXB4nojjHgqsPaVgw",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "2YsAfULTLcVPLm6sXVVbhF51fjCF1bfXeBfb6dm3Q4yh",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389925003",
+   "chain": "0"
+  },
+  {
+   "wallet": "2xzuMNpsz8kvYE2CH2Pwnm6DxFMVqCtrizCAGTCwqosC",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "2xzuMNpsz8kvYE2CH2Pwnm6DxFMVqCtrizCAGTCwqosC",
+   "mint": "BJdSDuYmy5y6XJbRLT23HzFmJaeNey2y3aY5zWViuQTT",
+   "symbol": "USQR",
+   "ledger": "348482739",
+   "chain": "800099061"
+  },
+  {
+   "wallet": "2ZnMQB2XDR6sc7HDboF9zJ8YqB8nqgbkWsW7uvsWx4iF",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409928966",
+   "chain": "0"
+  },
+  {
+   "wallet": "2ZnMQB2XDR6sc7HDboF9zJ8YqB8nqgbkWsW7uvsWx4iF",
+   "mint": "BJdSDuYmy5y6XJbRLT23HzFmJaeNey2y3aY5zWViuQTT",
+   "symbol": "USQR",
+   "ledger": "370540267",
+   "chain": "794112406"
+  },
+  {
+   "wallet": "3bw7RvKs9a52bCgukiJFkuhrHvx3vB4ibnzvcph5kY42",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "3CBicXfM2sUGdJ7XycmZZPqi5Bw6GTYHoTBUmGrhiqAW",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389931689",
+   "chain": "0"
+  },
+  {
+   "wallet": "3gX1gpEA7TkSB1LqjX1HGEZfmP8MvT7pH7pbCh9yC1dY",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409927276",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "CC5D6puFmcsnGaJh7kNXeAcRpL2SZzQfoQezvx45uKjt",
+   "symbol": "WORLD",
+   "ledger": "45234841277",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "symbol": "JUP",
+   "ledger": "7207183",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "symbol": "USELESS",
+   "ledger": "11576531",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "symbol": "ZEC",
+   "ledger": "15441",
+   "chain": "2884"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+   "symbol": "SI",
+   "ledger": "1599833",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "26VfKb7jjtdEdvfovoBijScoZmJbWWasFZkgfUD5w7cy",
+   "symbol": "Mog",
+   "ledger": "4907934796528",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "symbol": "PENGU",
+   "ledger": "3733751441",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg",
+   "symbol": "COST",
+   "ledger": "49",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+   "symbol": "JupUSD",
+   "ledger": "3897650",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+   "symbol": "TTWO",
+   "ledger": "568",
+   "chain": "30"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "4u76UgKT5aMjqTVTREhJwbtH7YEYwAynbNza2MYWrPQY",
+   "symbol": "Grokia",
+   "ledger": "157688879517",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "9jhs5qoJnUFU7AZXbsiD1Q6De6FVsino9Ysw8QU6pump",
+   "symbol": "WANTED",
+   "ledger": "25666838606",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "symbol": "SPCX",
+   "ledger": "42132",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "9CGcXbNM1sLHxbZSbNHaDL58MafBrYBySbTCmWWHMi7V",
+   "symbol": "bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins",
+   "ledger": "4498910875",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "symbol": "WETH",
+   "ledger": "176685",
+   "chain": "0"
+  },
+  {
+   "wallet": "3PpbU71eEYp9tzutdYShdSNnubWhAheLw26ddnd8Budo",
+   "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+   "symbol": "cbBTC",
+   "ledger": "1801",
+   "chain": "0"
+  },
+  {
+   "wallet": "3KE2wQFmctnhQLexSq2biCt3cWjaX7CUtZM235RjTmN5",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409930040",
+   "chain": "0"
+  },
+  {
+   "wallet": "3tFVY1oSG1CVRsNFWPkHs781SR3cv9nXw3nKVLgq6GrA",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409937351",
+   "chain": "0"
+  },
+  {
+   "wallet": "41ujMqxZYZyiLejkbeBQ7JD6U6hxV8uj3T4vFJLmMYE1",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920003",
+   "chain": "0"
+  },
+  {
+   "wallet": "4GrWBaxjqr9o7xPERe3eb8wFaBehVS7aUBAoCyqeqo2h",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409929212",
+   "chain": "0"
+  },
+  {
+   "wallet": "4CFG94TvhAhKksaA7Xt6Ywm7omw8sFiVWGHzQ4N9YSKc",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920003",
+   "chain": "0"
+  },
+  {
+   "wallet": "4kk1SFhtd5VG5Wx75Z8gsDShnmNxWDXxGEX6TJVg1GQa",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389925000",
+   "chain": "0"
+  },
+  {
+   "wallet": "4kNWkLWW6r347H9w5rVPT7z5a9o9Sp6XrcEckUXiphmH",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389925003",
+   "chain": "0"
+  },
+  {
+   "wallet": "4WVBAcbUJ5jKvv3SXJ1Nirwe7E18nb8iuvsbFGuoKzrz",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "5mNKiapiuMEWGeSWscTY3P4m7j9MFVaPindDnkTxQXQN",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920003",
+   "chain": "0"
+  },
+  {
+   "wallet": "5mNKiapiuMEWGeSWscTY3P4m7j9MFVaPindDnkTxQXQN",
+   "mint": "BJdSDuYmy5y6XJbRLT23HzFmJaeNey2y3aY5zWViuQTT",
+   "symbol": "USQR",
+   "ledger": "396800793",
+   "chain": "512215937"
+  },
+  {
+   "wallet": "5Gdn86aFff6DxVyPNDG4xT12vjC1Ecgfa9NrhDTPUe2s",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "5MTSBRAr7zxuprJiQAZL1yfkR7ZekRkziZkxFMij8Xvr",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "5n7rrJFd5oAReYyM1qKUQD24phdZ3g9EPjD2L5XpCTDS",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389925003",
+   "chain": "0"
+  },
+  {
+   "wallet": "5NEnZPMMeWD9ZHQ6Bc2RXGNT3MHM1b6jagFTm7N1SnK7",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920003",
+   "chain": "0"
+  },
+  {
+   "wallet": "5psbCa3Y9LTMhH3uykQuong8cVG6Pak4FJgQzfNmXZbg",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920003",
+   "chain": "0"
+  },
+  {
+   "wallet": "5rMLhajivUTSTtMBXebQg6Rw2WFBmSqxxyxhqJPnS2Jq",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  },
+  {
+   "wallet": "5rMLhajivUTSTtMBXebQg6Rw2WFBmSqxxyxhqJPnS2Jq",
+   "mint": "BJdSDuYmy5y6XJbRLT23HzFmJaeNey2y3aY5zWViuQTT",
+   "symbol": "USQR",
+   "ledger": "126484710",
+   "chain": "438886575"
+  },
+  {
+   "wallet": "5rwkrDTWDDRV8jQozXdsxtrXKEp5e1ZSkgjU1aFHsjoa",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389925000",
+   "chain": "0"
+  },
+  {
+   "wallet": "5TsyQxGKbUwrSXQSrUjvxGio6SDKRL9brwqPPjQBpis8",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389925002",
+   "chain": "0"
+  },
+  {
+   "wallet": "5TsyQxGKbUwrSXQSrUjvxGio6SDKRL9brwqPPjQBpis8",
+   "mint": "BJdSDuYmy5y6XJbRLT23HzFmJaeNey2y3aY5zWViuQTT",
+   "symbol": "USQR",
+   "ledger": "677708069",
+   "chain": "1438632609"
+  },
+  {
+   "wallet": "5U5zgyLj3qWHBTdsTJQsnLyHU3jc8QWvGLQDRQgFfVJs",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389925003",
+   "chain": "0"
+  },
+  {
+   "wallet": "5Upb8RfrkrspWsb55ALA6DuZq8T2nbSM5mqyaEQBGnKi",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389926581",
+   "chain": "0"
+  },
+  {
+   "wallet": "5ZMbvuYd9ho4hQLiSiyVgM64T1cCGQCWuBK927pY65Kk",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "389925000",
+   "chain": "0"
+  },
+  {
+   "wallet": "66gxDms4zZHyaWRegpEeCiNkrRBKHU1hKHsC3gc8GodR",
+   "mint": "11111111111111111111111111111111",
+   "symbol": null,
+   "ledger": "409920000",
+   "chain": "0"
+  }
+ ]
+}

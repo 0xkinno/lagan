@@ -83,7 +83,7 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
 
           <section className="mt-10" aria-label="Positions">
             <h2 className="h3">Positions</h2>
-            <div className="tbl-wrap mt-4">
+            <div tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens" className="tbl-wrap mt-4">
               <table className="tbl min-w-[760px]">
                 <thead><tr>{["Token", "Held", "Basis", "Marked", "Realisable loss", "State", "Details"].map((h, i) => <th key={h + i} className={i >= 1 && i <= 4 ? "num" : ""} style={i >= 1 && i <= 4 ? { textAlign: "right" } : undefined}>{h}</th>)}</tr></thead>
                 <tbody>

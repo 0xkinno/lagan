@@ -109,3 +109,38 @@ describe("signed declarations", () => {
     expect(verifyAnswers({ ...f, answers: { "in:X": "work" }, sig })).toBe(false);
   });
 });
+
+import { readFee, JITO_TIP_ACCOUNTS } from "../lib/solana/fees";
+describe("fees from transaction meta", () => {
+  const tx = (payer: string, fee: number, ixs: unknown[] = []) => ({ meta: { fee, err: null }, transaction: { message: { accountKeys: [{ pubkey: payer }], instructions: ixs as never } } });
+  it("counts base plus priority fee when the wallet pays, and a Jito tip it sends", () => {
+    const r = readFee(tx(W, 5400, [{ program: "system", parsed: { type: "transfer", info: { source: W, destination: JITO_TIP_ACCOUNTS[0], lamports: 10000 } } }]), W);
+    expect(r).toEqual({ ok: true, payer: W, payerIsWallet: true, feeLamports: "5400", tipLamports: "10000" });
+  });
+  it("a relayer-paid transaction carries no fee for the wallet", () => {
+    const r = readFee(tx("RelayerXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", 5000), W);
+    expect(r.ok && r.feeLamports).toBe("0");
+  });
+  it("a missing transaction is not read, never zero", () => {
+    expect(readFee(null, W)).toEqual({ ok: false, reason: "transaction not found" });
+  });
+});
+
+import { feeMap } from "../lib/ledger/fees";
+describe("fees in basis and proceeds", () => {
+  it("adds a buy fee to basis and subtracts a sell fee from proceeds", () => {
+    const b = buy("b1", 1, "100", "40"), sl = sell("s1", 8, "100", "50");
+    const fees = { b1: { usd: new Decimal("0.10"), lamports: 1n, priority: false }, s1: { usd: new Decimal("0.05"), lamports: 1n, priority: false } };
+    const L = buildLedger(W, [b, sl], tokens, { fees });
+    expect(L.rows[0].basis).toBe("40.10");
+    expect(L.rows[0].proceeds).toBe("49.95");
+  });
+  it("an unread fee adds nothing and is not zero-filled as a fee", () => {
+    const L = buildLedger(W, [buy("b1", 1, "100", "40"), sell("s1", 8, "100", "50")], tokens, { fees: {} });
+    expect(L.rows[0].basis).toBe("40.00");
+  });
+  it("feeMap needs a SOL price near the block, else the fee stays unread", () => {
+    const m = feeMap([buy("b1", 1, "100", "40")], { b1: { ok: true, payer: W, payerIsWallet: true, feeLamports: "5000", tipLamports: "0" } });
+    expect(m.b1).toBeUndefined();
+  });
+});

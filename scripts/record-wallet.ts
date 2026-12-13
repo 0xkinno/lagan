@@ -23,6 +23,12 @@ for (let w = 0; w < windows; w++) {
 let tokens: Record<string, TokenMeta> = {};
 const mints = [...new Set([...trades.flatMap((t) => [t.attributes.from_token_address, t.attributes.to_token_address]), ...transfers.map((t) => t.attributes.token_address)])];
 for (let i = 0; i < mints.length; i += 30) tokens = { ...tokens, ...(await j<{ tokens: Record<string, TokenMeta> }>(`/api/tokens?mints=${mints.slice(i, i + 30).join(",")}`)).tokens };
+const fees: Record<string, unknown> = {};
+const sigs = [...new Set(trades.map((t) => t.attributes.tx_hash))];
+for (let i = 0; i < sigs.length; i += 40) {
+  const r = await fetch(BASE + "/api/fees", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet, sigs: sigs.slice(i, i + 40) }) }); const b = await r.json();
+  if (r.ok) Object.assign(fees, b.fees);
+}
 const balances = await j<{ source: string; balances: Record<string, string>; at: string }>(`/api/balances?wallet=${wallet}`);
 const ledger = buildLedger(wallet, trades, tokens, { includeAnomalous: true, transfers });
 const quotes: Record<string, unknown> = {}; const dead: Record<string, unknown> = {};
@@ -30,7 +36,7 @@ for (const p of ledger.positions.filter((x) => x.markedLoss?.gt(0) && x.heldUnit
   try { quotes[p.mint] = await j(`/api/quote?mint=${p.mint}&amount=${p.heldUnits}&taker=${wallet}`); if (p.topPool) dead[p.mint] = await j(`/api/dead?pool=${p.topPool}`).catch(() => undefined); } catch { /* skip */ }
 }
 mkdirSync("public/recorded", { recursive: true });
-writeFileSync("public/recorded/judge.json", JSON.stringify({ wallet, recordedAt: new Date().toISOString(), end, windows, requests, trades, transfers, balances, tokens, quotes, dead }));
+writeFileSync("public/recorded/judge.json", JSON.stringify({ wallet, recordedAt: new Date().toISOString(), end, windows, requests, trades, transfers, fees, balances, tokens, quotes, dead }));
 const rc = reconcile(ledger.result.open, balances.balances, [wallet]);
 console.log(`reconcile: ${Object.values(rc).filter((r) => r.match).length} of ${Object.keys(rc).length} mints match; open questions ${ledger.reviews.filter((r) => r.kind === "inflow" || r.kind === "outflow").length}; transfers ${transfers.length}`);
 console.log(`recorded ${trades.length} trades, ${Object.keys(tokens).length} tokens, ${Object.keys(quotes).length} quotes`);

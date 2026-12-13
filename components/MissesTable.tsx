@@ -31,7 +31,7 @@ export function MissesTable({ misses }: { misses: Miss[] }) {
           </button>
         ))}
       </div>
-      <div className="tbl-wrap mt-4">
+      <div tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens" className="tbl-wrap mt-4">
         <table className="tbl">
           <caption className="sr-only">Every miss in the audit run</caption>
           <thead><tr><th>Check</th><th>Kind</th><th>Wallet</th><th>Id</th><th>What we saw</th></tr></thead>

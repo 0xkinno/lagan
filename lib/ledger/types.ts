@@ -12,7 +12,7 @@ export type Lot = {
   acquiredAt: number; // unix seconds
   units: bigint;
   basisUsd: Decimal;
-  source: { kind: "trade" | "receipt" | "carryover"; ref: string; valuedBy?: string };
+  source: { kind: "trade" | "receipt" | "carryover"; ref: string; valuedBy?: string; feeUsd?: string };
   /** Set when the basis is not known. Such a lot never reaches Form 8949. */
   review?: string;
 };

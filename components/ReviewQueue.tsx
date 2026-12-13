@@ -138,7 +138,7 @@ export function ReviewQueue({ wallet, recorded }: { wallet: string; recorded?: R
           {answered.length > 0 && (
             <>
               <h2 className="h2 mt-12">Answered <span className="mono text-base text-muted">({answered.length})</span></h2>
-              <div className="tbl-wrap mt-5"><table className="tbl">
+              <div tabIndex={0} role="region" aria-label="Table, scrolls sideways on small screens" className="tbl-wrap mt-5"><table className="tbl">
                 <thead><tr><th>Direction</th><th>Counterparty</th><th>Your answer</th><th /></tr></thead>
                 <tbody>{answered.slice(0, 50).map(([k, v]) => <tr key={k}><td>{k.startsWith("in:") ? "Arrived from" : "Left to"}</td><td className="mono text-xs">{k.slice(k.indexOf(":") + 1)}</td><td><span className="tag tag-none">{v}</span></td><td className="text-right"><button className="underline underline-offset-4" onClick={() => A.setAnswer(k, null)}>Change</button></td></tr>)}</tbody>
               </table></div>

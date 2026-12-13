@@ -113,3 +113,15 @@ Playwright run against the live URL, console clean.
 - [ ] `THREAD.md` drafted for Kinnoski to post, tagging @coingecko_api and @superteam
 - [ ] `SUBMISSION_SUPERTEAM.md` mirrors the live form
 - [ ] Submitted two hours early (Kinnoski presses Submit); tag `submitted`; deployment frozen
+
+## Phase 18. Upgrade 2
+- [x] U1 Transfers in the ledger: inflows, outflows, own-wallet moves, reconcile with Wallet Balances, Q7 (addendum committed before the run)
+- [x] U2 Review queue, wallet declaration by signed message, signed answers file, judge path
+- [x] U3 Guard on the exact bytes, Upstash rate limits, static program ids test, rent read from the account
+- [ ] U4 Mainnet: SPECID harvest and a browser-wallet harvest (needs Kinnoski to approve and sign)
+- [x] U5 First paint on /judge, recorded date beside the figures, Open Graph images
+- [x] U6 Fees in basis and proceeds, "fee not read" when unread
+- [x] U7 `/api/trace` recompute and the Solana Action
+- [x] U8 Proof additions, `npm run verify` extended
+- [x] U9 Docs, guided tour, layout suite on 7 devices, design passes
+- [ ] U10 Red team on the live URL until a clean round

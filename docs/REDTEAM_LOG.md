@@ -19,3 +19,16 @@ Three fresh reviewers (no shared context with the build) tested the live site on
 Not changed: the mobile menu stays behind a button, as is usual. The in-memory rate limit is per instance and is stated as such on the scan page.
 
 Competitor study (nine entries, README and source skim) fed the README structure: a verify transcript, a bugs table, a Known limits section and an equal-size screenshot grid.
+
+## Upgrade 2 review (13 December)
+
+A code review of `b6bcbff` against the strongest Trading entries found four things a judge would catch. Each was fixed and has a test.
+
+| Finding | Action |
+|---|---|
+| Transfers never reached the ledger | Wallet Transfers feed the lot engine. Inflows and outflows are questions for the person. Held units are reconciled with Wallet Balances |
+| The guard did not check the exact bytes | The final transaction is simulated and guarded. A test fails if the signed bytes differ from the simulated bytes |
+| The in-memory limiter leaked on serverless | Sliding window in Upstash, memory fallback reported by `/api/status`. Applied to scan, transfers, quote, build, send, balances, price, fees, trace and answers |
+| A program resolved through a lookup table | In a v0 message a program id must be a static key. The send route now rejects any instruction whose program index points past the static keys. Test added. Not a defect, with test |
+| `rentReclaimedLamports` was a constant | Read from the lamports of the closed account before the simulation |
+| No human loop | Review queue, wallet declaration and signed answers |
