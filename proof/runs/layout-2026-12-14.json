@@ -1,0 +1,479 @@
+{
+ "generatedAt": "2026-12-14T05:49:25.659Z",
+ "devices": [
+  "iphone",
+  "pixel",
+  "ipad-mini",
+  "ipad-pro",
+  "laptop",
+  "desktop",
+  "wide"
+ ],
+ "routes": 11,
+ "checks": 77,
+ "failing": 0,
+ "rows": [
+  {
+   "device": "iphone",
+   "route": "/",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/app",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/demo",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/how",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/judges",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/proof",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/judge",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/break",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/w/W/review?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/w/W/token/M?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "iphone",
+   "route": "/w/W/harvest?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/app",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/demo",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/how",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/judges",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/proof",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/judge",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/break",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/w/W/review?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/w/W/token/M?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "pixel",
+   "route": "/w/W/harvest?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/app",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/demo",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/how",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/judges",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/proof",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/judge",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/break",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/w/W/review?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/w/W/token/M?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-mini",
+   "route": "/w/W/harvest?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/app",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/demo",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/how",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/judges",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/proof",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/judge",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/break",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/w/W/review?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/w/W/token/M?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "ipad-pro",
+   "route": "/w/W/harvest?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/app",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/demo",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/how",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/judges",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/proof",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/judge",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/break",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/w/W/review?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/w/W/token/M?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "laptop",
+   "route": "/w/W/harvest?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/app",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/demo",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/how",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/judges",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/proof",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/judge",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/break",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/w/W/review?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/w/W/token/M?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "desktop",
+   "route": "/w/W/harvest?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/app",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/demo",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/how",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/judges",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/proof",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/judge",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/break",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/w/W/review?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/w/W/token/M?judge=1",
+   "ok": true,
+   "issues": []
+  },
+  {
+   "device": "wide",
+   "route": "/w/W/harvest?judge=1",
+   "ok": true,
+   "issues": []
+  }
+ ]
+}
