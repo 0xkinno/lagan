@@ -20,7 +20,7 @@ Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at th
   <tr>
     <td align="center"><b>570 / 570</b><br/>trade prices inside the pool candle</td>
     <td align="center"><b>3285 / 3383</b><br/>tokens within 1% of CoinGecko Wallet PnL</td>
-    <td align="center"><b>5</b><br/>confirmed mainnet harvests</td>
+    <td align="center"><b>6</b><br/>confirmed mainnet harvests</td>
     <td align="center"><b>284</b><br/>misses, all published by trade id</td>
   </tr>
 </table>
@@ -31,6 +31,7 @@ Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at th
 | **Judges, 30 and 60 seconds** | [/judges](https://lagan-ten.vercel.app/judges), or open the [sample ledger](https://lagan-ten.vercel.app/judge) |
 | **Proof and attack** | [/proof](https://lagan-ten.vercel.app/proof) and [/break](https://lagan-ten.vercel.app/break) |
 | **Built with** | CoinGecko API (Analyst plan): Wallet Trades, Token Multi, Pool OHLCV, Liquidity Events, Wallet PnL, Wallet Transfers. Solana mainnet, Jupiter Swap API V2, Next.js, Vercel |
+| **Mainnet harvests** | 6 confirmed and finalized, 1 of them signed in Phantom through the live site. All listed [below](#proof-that-could-have-failed) with Solscan links |
 | **Audited on** | 40 wallets, 15988 trades, 584 disposals in 2026, 2119 CoinGecko calls |
 
 <table>
@@ -161,7 +162,7 @@ The questions, wallet rule and thresholds were committed to [proof/plan.json](pr
 | Anomalous fills matter | Trades that `include_anomalous=false` would drop (Q5) | 14 |
 | Nothing was wrongly refused | Trades marked REVIEW though a good candle existed (Q6) | 0 |
 | Held units match the wallet | Ledger units against CoinGecko Wallet Balances (Q7, added after the first run, committed before it ran) | 92 of 201 holdings exact. Differences are listed |
-| Harvests are real | `getSignatureStatuses` on every signature in `proof/runs` | 5 confirmed, finalized (0 signed in a browser wallet, 5 by the test script) |
+| Harvests are real | `getSignatureStatuses` on every signature in `proof/runs` | 6 confirmed, finalized (1 signed in a browser wallet, 5 by the test script) |
 
 ```text
 $ npm run verify
@@ -176,16 +177,29 @@ lagan verify
   ok   Q2 570/570 inside the candle
   ok   Q3 3285/3383 within 1%
   ok   284 misses published by trade id
+3b. Q7, added after the first run
+  ok   plan-addendum.json (5cae2aa) was committed before the Q7 run (cf61eb6)
+  ok   Q7 recomputed: 92 of 201 exact, 109 differences listed by wallet and mint
 4. facts
   ok   docs/FACTS.json matches the runs
 5. mainnet harvests
-  ok   5x1yFncoLXiB... finalized
-  ok   66jgTK8MuUQC... finalized
-  ok   44uPkSJ7QkKZ... finalized
-  ok   5YSC6X8Gsayn... finalized
+  ok   1 signed in a browser wallet through the live site, 5 signed by the test script's key
+  ok   SPECID memo matches the committed record hash (322fd05f2ddc...)
+  ok   six signatures, all finalized
 
 all checks passed
 ```
+
+| Signed by | Token | Method | Signature | Instructions | Bytes | Compute units |
+|---|---|---|---|---|---|---|
+| Test script key | FLOAT | FIFO | [5x1yFnco...3aDomm](https://solscan.io/tx/5x1yFncoLXiB75BcKWp6xKb3DzchDTuUZ9CfEkHKxtdM8Dw1xXB4mXTQNzq8w3up55hhoQnYiZNTkcP18x3aDomm) | 6 | 1016 of 1232 | 197,179 |
+| Test script key | ASI | FIFO | [66jgTK8M...g4CrYL](https://solscan.io/tx/66jgTK8MuUQCQGcg5UPjXD5pWd4jVVjN6tYKa1koXboTFMxS9sH35w5tkVKFW3QyZb9g2RRu3ciiogmBugg4CrYL) | 5 | 972 of 1232 | 239,303 |
+| Test script key | MEMECOINER | FIFO | [44uPkSJ7...7YXr7f](https://solscan.io/tx/44uPkSJ7QkKZZYwog8LX7EHvtXQ3eYXH1nAP7nv8fLhz7HXLNxjTMT7GG1SFPQWn2YLcwk4NpgSHJKAaWG7YXr7f) | 7 | 861 of 1232 | 183,077 |
+| Test script key | FLOAT | FIFO | [5YSC6X8G...j1jggd](https://solscan.io/tx/5YSC6X8Gsaynm55kVYe1qEedzYNirkYwxzR3sDshDsKP9JG1sdg5hoj38H2G6zwnjmWXKrGewZiUS8Ua9pj1jggd) | 6 | 918 of 1232 | 150,180 |
+| Test script key | ASI | SPECID | [4egreSeY...TWqgEB](https://solscan.io/tx/4egreSeYpNrbx1PiKMBNERYU6aFnGDPzb71PgiuGrB28qh2riTu9pGtLNUYEoExFk7c2ZtYQAKYtLY6at3TWqgEB) | 5 | 820 of 1232 | 123,389 |
+| Browser wallet (Phantom), live site | UAI | FIFO | [25YfK3sa...vTeAsn](https://solscan.io/tx/25YfK3sahyGMdgWhAmfz2tU8VNBKu1HdoDFBHQ43hJfZ46xvSy2ovPpUgmbpysj3A2e3vqydHDjZocUxQ2vTeAsn) | 6 | 932 of 1232 | 123,246 |
+
+The specific identification run also has a tamper test. One edited field in the exported record gives a different hash from the memo read back from mainnet. The record and the result are in [proof/runs](proof/runs) and on [/proof](https://lagan-ten.vercel.app/proof).
 
 The confirmed harvests are listed in two groups on [/proof](https://lagan-ten.vercel.app/proof) (signed in a browser wallet through the live site, and signed by the test script's key as a staged buy then sale that proves the mechanics only), with bytes, instructions and compute units. The script runs are not real losses. The same page shows a deliberate refusal, `output_below_minimum`, when the minimum output was tripled.
 
@@ -230,8 +244,9 @@ The mainnet session and two review passes found real defects. Where a test can c
 | Transfers in the ledger, held units against Wallet Balances | Live. Wallet Transfers history starts about 30 November 2026 |
 | Receipt pricing | Pool minute candle at the block, else REVIEW. The pool trades endpoint serves only 24 hours, so the trade-based gate in `lib/pricing/quality.ts` is not used for history |
 | Fees in basis and proceeds | Live, read from transaction meta. An unread fee says so |
-| Harvest signed from a person's own browser wallet | Not yet run on mainnet |
+| Harvest signed from a person's own browser wallet | Live. One mainnet run through the site with Phantom, on a real near-worthless position |
 | Specific identification harvest on mainnet, with tamper test | Live. One run, signed by the test script's key, listed on /proof |
+| Wallet with no swaps | Shows what it read and says there is nothing to harvest |
 
 ## Risk
 
@@ -239,7 +254,16 @@ A user loses only network fees on a harvest she signs, plus the slippage bound s
 
 ## Judging criteria map
 
-[docs/JUDGE.md](docs/JUDGE.md) maps each criterion to a page, a file and a test.
+| Criterion | Where to look |
+|---|---|
+| Usefulness: a real problem for a specific user | [The problem](#the-problem), the year ledger and the review queue on [/judge](https://lagan-ten.vercel.app/judge) |
+| CoinGecko data at work | [CoinGecko API, specifically](#coingecko-api-specifically). Wallet Trades prices every lot, and the audit checks it against pool candles and Wallet PnL |
+| Execution: works end to end, runnable from the README | [Run it](#run-it), then the [demo](https://lagan-ten.vercel.app/demo). One browser-signed harvest is on mainnet |
+| Solana integration | [How Solana is used](#how-solana-is-used): one atomic transaction, memo identification, simulation guard, read-back |
+| Design and demo | [Screenshots](#the-problem) above and the guided tour at `/?tour=1` |
+| Numbers right, risk handled | [Proof that could have failed](#proof-that-could-have-failed), [Known limits](#known-limits), [/break](https://lagan-ten.vercel.app/break) |
+
+[docs/JUDGE.md](docs/JUDGE.md) lists the test and file behind each row.
 
 ## Run it
 

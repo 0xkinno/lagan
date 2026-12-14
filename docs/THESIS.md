@@ -4,7 +4,7 @@
 2. **X without Y.** Lagan turns long-tail Solana losses into Form 8949 lines without guessing a cost and without ever holding a key.
 3. **Primary guarantee.** Every number shows its source and time. A missing basis is marked REVIEW, never zero. The wallet signs one transaction that names the lot in its memo.
 4. **Hero primitive.** CoinGecko Wallet Trades, which prices each swap at the block it happened, including the anomalous fills that are hidden by default. Wallet Transfers, Wallet Balances, pool OHLCV, liquidity events and onchain token price back it up.
-5. **Proof.** 40 wallets picked by a written rule, 15988 trades read, 570 of 570 prices inside the pool candle, 92 of 201 held amounts equal to the wallet balance, 5 confirmed mainnet harvests (0 signed in a browser wallet, 5 by the test script).
+5. **Proof.** 40 wallets picked by a written rule, 15988 trades read, 570 of 570 prices inside the pool candle, 92 of 201 held amounts equal to the wallet balance, 6 confirmed mainnet harvests (1 signed in a browser wallet, 5 by the test script).
 
 ## Delete test
 

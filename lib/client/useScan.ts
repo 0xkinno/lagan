@@ -98,9 +98,9 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
   const declaredList = useMemo(() => ans.declared.map((d) => d.wallet).filter((w) => w !== wallet), [ans.declared, wallet]);
   const declaredAll = useMemo(() => [wallet, ...declaredList], [wallet, declaredList]);
   const priceAt = useCallback((mint: string, at: number) => prices[`${mint}:${at}`] ?? null, [prices]);
-  const ledger: Ledger | null = phase === "done" || trades.length
+  const ledger: Ledger | null = useMemo(() => (phase === "done" || trades.length
     ? buildLedger(wallet, trades, tokens, { includeAnomalous, tz, transfers, answers: ans.answers, declared: declaredAll, priceAt, fees: feeUsd, extra: extra.filter((x) => declaredList.includes(x.wallet)) })
-    : null;
+    : null), [phase, wallet, trades, tokens, includeAnomalous, tz, transfers, ans.answers, declaredAll, priceAt, feeUsd, extra, declaredList]);
 
   // Prices at the block for inflows the person called work or airdrop, and payments made. One candle each, never guessed.
   const asked = useRef(new Set<string>());

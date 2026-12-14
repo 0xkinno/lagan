@@ -31,6 +31,7 @@ Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at th
 | **Judges, 30 and 60 seconds** | [/judges](https://lagan-ten.vercel.app/judges), or open the [sample ledger](https://lagan-ten.vercel.app/judge) |
 | **Proof and attack** | [/proof](https://lagan-ten.vercel.app/proof) and [/break](https://lagan-ten.vercel.app/break) |
 | **Built with** | CoinGecko API (Analyst plan): Wallet Trades, Token Multi, Pool OHLCV, Liquidity Events, Wallet PnL, Wallet Transfers. Solana mainnet, Jupiter Swap API V2, Next.js, Vercel |
+| **Mainnet harvests** | {{harvests.confirmed}} confirmed and finalized, {{harvests.browser}} of them signed in Phantom through the live site. All listed [below](#proof-that-could-have-failed) with Solscan links |
 | **Audited on** | {{audit.wallets}} wallets, {{audit.trades}} trades, {{audit.disposals}} disposals in 2026, {{audit.cgCalls}} CoinGecko calls |
 
 <table>
@@ -176,16 +177,22 @@ lagan verify
   ok   Q2 570/570 inside the candle
   ok   Q3 3285/3383 within 1%
   ok   284 misses published by trade id
+3b. Q7, added after the first run
+  ok   plan-addendum.json (5cae2aa) was committed before the Q7 run (cf61eb6)
+  ok   Q7 recomputed: 92 of 201 exact, 109 differences listed by wallet and mint
 4. facts
   ok   docs/FACTS.json matches the runs
 5. mainnet harvests
-  ok   5x1yFncoLXiB... finalized
-  ok   66jgTK8MuUQC... finalized
-  ok   44uPkSJ7QkKZ... finalized
-  ok   5YSC6X8Gsayn... finalized
+  ok   1 signed in a browser wallet through the live site, 5 signed by the test script's key
+  ok   SPECID memo matches the committed record hash (322fd05f2ddc...)
+  ok   six signatures, all finalized
 
 all checks passed
 ```
+
+{{harvests.table}}
+
+The specific identification run also has a tamper test. One edited field in the exported record gives a different hash from the memo read back from mainnet. The record and the result are in [proof/runs](proof/runs) and on [/proof](https://lagan-ten.vercel.app/proof).
 
 The confirmed harvests are listed in two groups on [/proof](https://lagan-ten.vercel.app/proof) (signed in a browser wallet through the live site, and signed by the test script's key as a staged buy then sale that proves the mechanics only), with bytes, instructions and compute units. The script runs are not real losses. The same page shows a deliberate refusal, `output_below_minimum`, when the minimum output was tripled.
 
@@ -230,8 +237,9 @@ The mainnet session and two review passes found real defects. Where a test can c
 | Transfers in the ledger, held units against Wallet Balances | Live. Wallet Transfers history starts about 30 November 2026 |
 | Receipt pricing | Pool minute candle at the block, else REVIEW. The pool trades endpoint serves only 24 hours, so the trade-based gate in `lib/pricing/quality.ts` is not used for history |
 | Fees in basis and proceeds | Live, read from transaction meta. An unread fee says so |
-| Harvest signed from a person's own browser wallet | Not yet run on mainnet |
+| Harvest signed from a person's own browser wallet | Live. One mainnet run through the site with Phantom, on a real near-worthless position |
 | Specific identification harvest on mainnet, with tamper test | Live. One run, signed by the test script's key, listed on /proof |
+| Wallet with no swaps | Shows what it read and says there is nothing to harvest |
 
 ## Risk
 
@@ -239,7 +247,16 @@ A user loses only network fees on a harvest she signs, plus the slippage bound s
 
 ## Judging criteria map
 
-[docs/JUDGE.md](docs/JUDGE.md) maps each criterion to a page, a file and a test.
+| Criterion | Where to look |
+|---|---|
+| Usefulness: a real problem for a specific user | [The problem](#the-problem), the year ledger and the review queue on [/judge](https://lagan-ten.vercel.app/judge) |
+| CoinGecko data at work | [CoinGecko API, specifically](#coingecko-api-specifically). Wallet Trades prices every lot, and the audit checks it against pool candles and Wallet PnL |
+| Execution: works end to end, runnable from the README | [Run it](#run-it), then the [demo](https://lagan-ten.vercel.app/demo). One browser-signed harvest is on mainnet |
+| Solana integration | [How Solana is used](#how-solana-is-used): one atomic transaction, memo identification, simulation guard, read-back |
+| Design and demo | [Screenshots](#the-problem) above and the guided tour at `/?tour=1` |
+| Numbers right, risk handled | [Proof that could have failed](#proof-that-could-have-failed), [Known limits](#known-limits), [/break](https://lagan-ten.vercel.app/break) |
+
+[docs/JUDGE.md](docs/JUDGE.md) lists the test and file behind each row.
 
 ## Run it
 
