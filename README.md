@@ -124,7 +124,7 @@ sequenceDiagram
 | `/onchain/networks/solana/tokens/multi/{mints}` | Symbol, decimals, listed or not, top pool. | `app/api/tokens/route.ts:12` |
 | `/onchain/networks/solana/pools/{pool}/ohlcv/{tf}` | Candles and the Q2 check. | `app/api/ohlcv/route.ts:11` |
 | `/onchain/networks/solana/pools/{pool}/liquidity_events` | Proves a pool is dead. | `app/api/dead/route.ts:11` |
-| `/onchain/networks/solana/wallets/{addr}/transfers` | Receipts and own-wallet transfers. | `app/api/transfers/route.ts:22` |
+| `/onchain/networks/solana/wallets/{addr}/transfers` | Receipts and own-wallet transfers. | `app/api/transfers/route.ts:23` |
 | `/onchain/wallets/{addr}/pnl` | Cross-check in the audit (Q3). | `scripts/audit.ts` |
 
 Wallet Trades and Wallet PnL are the newest endpoints in use (changelog 23 Sep 2026). Solana wallet transfers arrived on 1 Dec 2026. Every real response is saved in [proof/probe](proof/probe). Friction we hit while building is in [docs/FRICTION.md](docs/FRICTION.md).
@@ -136,7 +136,7 @@ Not used, so not claimed: CoinGecko's MCP server and the public-API coin price f
 - **Wallets.** The browser uses the Wallet Standard (Phantom, Solflare, Backpack). Lagan holds no keys.
 - **One atomic transaction.** Memo, swap and account close succeed or fail together.
 - **The memo is the identification.** It carries the hash of the lot record, written before the sale, which is how a specific identification is made on the sale date.
-- **Simulation guard.** Balance diff, a program allowlist, authority checks and a SOL spend cap, all on the simulated bytes (`lib/solana/guard.ts`).
+- **Simulation guard.** Balance diff, a program allowlist, authority checks and a SOL spend cap, all on the simulated bytes (`lib/solana/guard.ts`). Token program instructions are decoded: the only ones allowed are closing an emptied account to your wallet and SyncNative. A USDC account created in the same transaction must belong only to your wallet. Lookup tables are read from the chain, and the priority fee has a ceiling.
 - **Read-back.** After confirmation the site reads the transaction again and checks the memo.
 - **No custom program.** Nothing here needs one, so there is no new code to trust.
 
@@ -145,7 +145,7 @@ Not used, so not claimed: CoinGecko's MCP server and the public-API coin price f
 - Tell you to sell. It shows numbers and rules.
 - Hold keys or move funds. Your wallet signs.
 - Fill a missing cost with zero (`lib/ledger/lots.ts`).
-- Call a dead token sellable (`app/api/dead/route.ts`).
+- Call a dead token sellable. The page labels a token "No sale possible" only when its top pool has remove-liquidity events from `app/api/dead/route.ts` and no exit route exists (`components/LedgerView.tsx:113`).
 - Treat a transfer between your own wallets as a sale (`lib/ledger/classify.ts`).
 - Give tax advice.
 
@@ -217,7 +217,7 @@ The mainnet session and two review passes found real defects. Where a test can c
 | Review of the guard | The only price floor came from the same source that builds the swap | Add an independent CoinGecko floor |
 | Code review of the build | The guard simulated a transaction at one compute limit and returned a different one | Simulate the final bytes and fail a test if their hash differs |
 | Code review of the build | Transfers never reached the ledger, so an inflow that was later sold had no basis | Feed Wallet Transfers into the lot engine and ask the person |
-| Code review of the build | The in-memory rate limit leaked across serverless instances | Sliding window in Upstash on every route that spends a call |
+| Code review of the build | The in-memory rate limit leaked across serverless instances | Sliding window in Upstash on every route that spends a call, and a server cache for token, candle and pool reads |
 
 ## Known limits
 
@@ -227,6 +227,10 @@ The mainnet session and two review passes found real defects. Where a test can c
 - **Q3 misses.** 92 tokens differ from CoinGecko Wallet PnL by more than 5%. Lagan uses lots, CoinGecko uses average cost, so they can differ on partial sells.
 - **Token-2022 accounts** with extensions are not closed, so their rent stays in the account.
 - **Very busy wallets** are slow: the browser reads one 30-day window at a time and the public site caps scans per visitor.
+- **Native SOL** is treated as cash, like wSOL and USDC. Lagan tracks no lots for it.
+- **Units moved in from a wallet that was not scanned** start with a zero basis and a REVIEW flag, so they never reach Form 8949 until you answer.
+- **Scan time.** A wallet with a year of history takes about a minute, because the browser reads 30-day windows three at a time.
+- **The guard trusts Jupiter's route.** It checks the simulated result, the instructions and the accounts, not the route itself, so a route that changes between simulation and landing is bounded only by the minimum output and the independent price floor.
 - **Past sales** are always FIFO. Specific identification only applies to sales Lagan builds, because the memo must exist at the time of the sale.
 - **Not covered:** DeFi positions, staking, wallets that other wallets pay fees for, and non-US tax rules.
 

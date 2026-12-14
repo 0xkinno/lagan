@@ -64,12 +64,24 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
         }
         setTokens(toks);
       };
-      for (let w = 0; w < MAX_WINDOWS; w++) {
-        const r = await j<{ trades: WalletTrade[]; at: string }>(`/api/scan?wallet=${wallet}&w=${w}&end=${encodeURIComponent(end)}${includeAnomalous ? "" : "&anomalous=0"}`);
-        const xr = await j<{ transfers: Transfer[] }>(`/api/transfers?wallet=${wallet}&w=${w}&end=${encodeURIComponent(end)}`).catch(() => ({ transfers: [] as Transfer[] }));
-        allX.push(...xr.transfers); setTransfers([...allX]);
-        all.push(...r.trades); setTrades([...all]); setWindowsDone(w + 1); setRetrievedAt(r.at);
-        if (w + 1 >= MIN_WINDOWS && (w + 1 - MIN_WINDOWS) % 2 === 0) {
+      const BATCH = 3;
+      const fetchWindow = async (w: number) => {
+        const [r, xr] = await Promise.all([
+          j<{ trades: WalletTrade[]; at: string }>(`/api/scan?wallet=${wallet}&w=${w}&end=${encodeURIComponent(end)}${includeAnomalous ? "" : "&anomalous=0"}`),
+          j<{ transfers: Transfer[] }>(`/api/transfers?wallet=${wallet}&w=${w}&end=${encodeURIComponent(end)}`).catch(() => ({ transfers: [] as Transfer[] })),
+        ]);
+        return { r, xr };
+      };
+      for (let w0 = 0; w0 < MAX_WINDOWS; w0 += BATCH) {
+        const ws = Array.from({ length: Math.min(BATCH, MAX_WINDOWS - w0) }, (_, i) => w0 + i);
+        // window 0 goes first on its own: it carries the per-visitor scan limit, and a refusal should stop the rest.
+        const got = w0 === 0 ? [await fetchWindow(0), ...(await Promise.all(ws.slice(1).map(fetchWindow)))] : await Promise.all(ws.map(fetchWindow));
+        for (const { r, xr } of got) {
+          allX.push(...xr.transfers); all.push(...r.trades); setRetrievedAt(r.at);
+        }
+        setTransfers([...allX]); setTrades([...all]); setWindowsDone(w0 + ws.length);
+        const done = w0 + ws.length;
+        if (done >= MIN_WINDOWS) {
           setPhase("pricing"); await ensureTokens();
           const l = buildLedger(wallet, all, toks, { includeAnomalous, tz });
           setPhase("scanning");

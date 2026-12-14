@@ -5,7 +5,9 @@ export const WSOL = "So11111111111111111111111111111111111111112";
 export const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 export const USDT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB";
 /** Legs CoinGecko prices most reliably. A trade is valued by one of these when present. */
-export const BASE_MINTS = new Set([WSOL, USDC, USDT]);
+/** Native SOL appears in Wallet Transfers under the System Program address. It is cash-like, like wSOL. */
+export const NATIVE_SOL = "11111111111111111111111111111111";
+export const BASE_MINTS = new Set([WSOL, USDC, USDT, NATIVE_SOL]);
 
 export type WalletTrade = {
   id: string;

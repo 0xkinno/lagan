@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Plate } from "./Plate";
 import { useRecorded } from "@/lib/client/useRecorded";
+import { tamperLive } from "@/lib/client/tamper";
 import { buildLedger } from "@/lib/ledger/build";
 import { feeMap } from "@/lib/ledger/fees";
 import { toCsv } from "@/lib/tax/us/form8949";
@@ -17,12 +18,10 @@ export function DemoClient() {
   const [busy, setBusy] = useState(false);
   if (!r) return <main className="mx-auto max-w-4xl px-6 py-24 text-muted">{error || "Loading the recorded run..."}</main>;
   const L = buildLedger(r.wallet, r.trades, r.tokens, { includeAnomalous: true, transfers: r.transfers, fees: feeMap(r.trades, r.fees) });
-  const mint = Object.keys(r.quotes)[0] ?? Object.keys(r.tokens)[0];
   const quoted = Object.values(r.quotes).filter((q) => q.routable && q.outUsdc).length;
   async function tamper() {
     setBusy(true);
-    const x = await fetch("/api/harvest/build", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ owner: r!.wallet, mint, method: "FIFO", idHash: "ab".repeat(32), tamper: "min_out" }) });
-    const j = await x.json(); setGuard({ code: j.code ?? "error", reason: j.reason ?? j.error ?? "Refused." }); setBusy(false);
+    const j = await tamperLive(r!, "min_out"); setGuard({ code: j.code, reason: j.reason }); setBusy(false);
   }
   return (
     <main className="mx-auto max-w-5xl px-6 pb-16 pt-14">
@@ -49,13 +48,13 @@ export function DemoClient() {
           <h2 className="h2">The guard refuses a bad transaction.</h2>
           <p className="lede mt-3">This button builds a real mainnet sale for the sample wallet and then demands three times the quoted output. The simulation must refuse it.</p>
           <button className="btn btn-buoy mt-6" disabled={busy} onClick={tamper}>{busy ? "Simulating on mainnet..." : "Tamper and simulate"}</button>
-          {guard && <div role="alert" className="mt-5 rounded-xl border border-rust p-4"><span className="tag tag-review">refused: {guard.code}</span><p className="mt-2 text-sm">{guard.reason}</p></div>}</>}
+          {guard && <div role="alert" className="mt-5 rounded-xl border border-rust p-4"><span className="tag tag-review">{guard.code === "could_not_run" ? "could not run" : `refused: ${guard.code}`}</span><p className="mt-2 text-sm">{guard.reason}</p></div>}</>}
         {step === 3 && <>
           <h2 className="h2">Take the lines to your preparer.</h2>
           <p className="lede mt-3">Form 8949 rows, box I for short-term and box L for long-term, with a hash tied to the onchain memo.</p>
           <button className="btn btn-buoy mt-6" onClick={() => download(`lagan-form8949-${r.wallet.slice(0, 6)}.csv`, toCsv(L.rows, { wallet: r.wallet, generatedAt: r.recordedAt.slice(0, 19) }))}>Download Form 8949 CSV</button></>}
       </Plate>
-      <div className="mt-6 flex justify-between"><button className="btn btn-ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button><button className="btn btn-ghost" disabled={step === 3} onClick={() => setStep(step + 1)}>Next</button></div>
+      <div className="mt-6 flex justify-between"><button className="btn btn-ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>{step === 3 ? <Link className="btn btn-buoy" href="/proof">See the proof</Link> : <button className="btn btn-ghost" onClick={() => setStep(step + 1)}>Next</button>}</div>
     </main>
   );
 }

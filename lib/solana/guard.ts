@@ -12,7 +12,7 @@ export class GuardRefused extends Error {
 }
 export type GuardCode =
   | "unknown_program" | "memo_missing" | "sold_not_emptied" | "sold_not_closed" | "output_below_minimum" | "other_token_fell"
-  | "authority_changed" | "sol_overspend" | "wallet_not_system" | "simulation_failed" | "extra_account_touched" | "system_instruction" | "output_below_market";
+  | "authority_changed" | "sol_overspend" | "wallet_not_system" | "simulation_failed" | "extra_account_touched" | "system_instruction" | "output_below_market" | "token_instruction" | "new_account_unsafe";
 
 /** Top-level programs a harvest transaction may call. Jupiter reaches DEX programs by CPI, not at the top level. */
 export const ALLOWED_PROGRAMS = new Set([
@@ -29,6 +29,8 @@ export type GuardInput = {
   owner: string; soldAta: string; usdcAta: string; soldMint: string; usdcMint: string;
   preBalance: bigint; soldRemainder: bigint; minOut: bigint; expectClose: boolean; memoHash: string;
   programIds: string[]; memoTexts: string[];
+  /** Every Token-program and Associated-Token instruction in the transaction, decoded. Anything outside the allowed shapes is refused. */
+  tokenIxs?: { program: "token" | "ata"; tag: number; destination?: string | null; walletArg?: string | null }[];
   accounts: Record<string, Pair>;      // every writable account owned or controlled by the user, plus the wallet itself
   walletLamports: { pre: bigint; post: bigint };
   walletOwner: string | null;          // owner program of the wallet account after simulation
@@ -46,6 +48,14 @@ export function evaluateGuard(g: GuardInput): { ok: true; usdcOut: bigint; notes
   if (g.simError) throw new GuardRefused("simulation_failed", `Simulation returned an error: ${JSON.stringify(g.simError)}`);
   if (g.walletOwner !== "11111111111111111111111111111111") throw new GuardRefused("wallet_not_system", "The wallet account would no longer be owned by the System Program.");
 
+  for (const t of g.tokenIxs ?? []) {
+    if (t.program === "token") {
+      if (t.tag === 17) continue; // SyncNative: moves nothing
+      if (t.tag !== 9) throw new GuardRefused("token_instruction", `A Token program instruction (type ${t.tag}) other than closing an emptied account is not part of a harvest.`);
+      if (t.destination !== g.owner) throw new GuardRefused("token_instruction", "An account close would send its SOL to an address other than your wallet.");
+    } else if (t.walletArg !== g.owner) throw new GuardRefused("token_instruction", "A token account would be created for an owner other than your wallet.");
+  }
+
   const sold = g.accounts[g.soldAta];
   if (!sold?.pre || sold.pre.kind !== "token") throw new GuardRefused("sold_not_emptied", "The sold token account was not found before the simulation.");
   if (sold.pre.amount !== g.preBalance) notes.push("balance changed since quote");
@@ -56,6 +66,9 @@ export function evaluateGuard(g: GuardInput): { ok: true; usdcOut: bigint; notes
   }
 
   const usdc = g.accounts[g.usdcAta];
+  if (usdc && !usdc.pre && usdc.post) {
+    if (usdc.post.kind !== "token" || usdc.post.owner !== g.owner || usdc.post.delegate !== null || usdc.post.closeAuthority !== null) throw new GuardRefused("new_account_unsafe", "The new USDC account would not belong solely to your wallet.");
+  }
   const usdcPre = usdc?.pre && usdc.pre.kind === "token" ? usdc.pre.amount : 0n;
   const usdcPost = usdc?.post && usdc.post.kind === "token" ? usdc.post.amount : 0n;
   const usdcOut = usdcPost - usdcPre;

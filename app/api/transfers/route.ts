@@ -11,9 +11,10 @@ export async function GET(req: Request) {
   const u = new URL(req.url);
   const wallet = u.searchParams.get("wallet");
   const w = Number(u.searchParams.get("w") ?? 0);
-  if (!isAddress(wallet) || !Number.isInteger(w) || w < 0 || w > 60) return bad("bad wallet or window");
+  if (!isAddress(wallet) || !Number.isInteger(w) || w < 0 || w > 24) return bad("bad wallet or window");
   if (!(await allowed(`xfer:${ipOf(req)}`, 200))) return bad("Too many transfer requests from this visitor.", 429);
   const end = u.searchParams.get("end") ? new Date(u.searchParams.get("end")!) : new Date();
+  if (Number.isNaN(end.getTime())) return bad("bad end");
   const { from, to } = windowBounds(end, w);
   const iso = (d: Date) => d.toISOString().slice(0, 16);
   const out: TransfersPage["data"] = [];

@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import Decimal from "decimal.js";
 import { Plate } from "./Plate";
 import { useRecorded } from "@/lib/client/useRecorded";
+import { tamperLive } from "@/lib/client/tamper";
 import { buildLedger } from "@/lib/ledger/build";
 import { feeMap } from "@/lib/ledger/fees";
 import { classifyOutflow } from "@/lib/ledger/classify";
@@ -45,8 +46,7 @@ export function BreakClient() {
   ];
   async function tamper(t: string) {
     setBusy(true); setGuard(null);
-    const r = await fetch("/api/harvest/build", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ owner: recorded!.wallet, mint: Object.keys(recorded!.quotes)[0] ?? Object.keys(recorded!.tokens)[0], method: "FIFO", idHash: "ab".repeat(32), tamper: t }) });
-    const j = await r.json(); setGuard({ tamper: t, code: j.code ?? (j.ok ? "passed" : "error"), reason: j.reason ?? j.error ?? "The unmodified transaction passed the guard." }); setBusy(false);
+    const j = await tamperLive(recorded!, t); setGuard({ tamper: t, code: j.code, reason: j.reason }); setBusy(false);
   }
   return (
     <main className="mx-auto max-w-4xl px-6 pb-8 pt-12">

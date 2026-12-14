@@ -17,6 +17,7 @@ function Inner() {
   const sp = useSearchParams(); const router = useRouter(); const pathname = usePathname();
   const on = sp.get("tour") === "1"; const render = sp.get("render") === "1";
   const step = Math.min(STEPS.length - 1, Math.max(0, Number(sp.get("step") ?? 0) || 0));
+  const [more, setMore] = useState(false);
   const [rec, setRec] = useState<{ wallet: string; mint: string } | null>(null);
   useEffect(() => { if (!on) return; fetch("/recorded/judge.json").then((r) => r.json()).then((j) => setRec({ wallet: j.wallet, mint: Object.keys(j.quotes)[0] ?? Object.keys(j.tokens)[0] })).catch(() => setRec({ wallet: "", mint: "" })); }, [on]);
   const go = useCallback((n: number) => {
@@ -31,15 +32,17 @@ function Inner() {
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [on, step, go, router, pathname]);
   useEffect(() => { document.documentElement.toggleAttribute("data-render", on && render); return () => document.documentElement.removeAttribute("data-render"); }, [on, render]);
+  useEffect(() => { if (!on) return; document.body.style.paddingBottom = "9rem"; return () => { document.body.style.paddingBottom = ""; }; }, [on]);
   if (!on) return null;
   const s = STEPS[step];
   return (
     <div role="region" aria-label="Guided tour" className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4">
-      <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-4 rounded-2xl border border-white/10 bg-brine px-6 py-4 text-sheet shadow-2xl">
+      <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-brine px-4 py-3 text-sheet shadow-2xl sm:gap-4 sm:px-6 sm:py-4">
         <div className="min-w-0 flex-1">
           <p className="mono text-xs uppercase tracking-widest text-buoy">Step {step + 1} of {STEPS.length}</p>
           <p className="mt-1 font-semibold">{s.title}</p>
-          <p className="mt-1 text-sm opacity-90">{s.text}</p>
+          <p className={`mt-1 text-sm opacity-90 ${more ? "" : "hidden sm:block"}`}>{s.text}</p>
+          <button type="button" className="mt-1 text-xs underline sm:hidden" onClick={() => setMore(!more)}>{more ? "Less" : "Read more"}</button>
         </div>
         {!render && (
           <div className="flex items-center gap-2">

@@ -83,6 +83,7 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
             {L.reviews.length > 0 && <span className="tag tag-review">{L.reviews.length} to review</span>}
             {s.balances && <span className="tag tag-none">balances: {s.balances.source === "coingecko" ? "CoinGecko Wallet Balances" : "RPC fallback"}</span>}
           </div>
+          {L.reviews.length > 0 && <p className="mt-3 max-w-3xl text-sm text-muted">The realized figure covers the {L.totals.disposalsYear} disposals that have a cost basis. The {L.reviews.length} review items are left out of it until they are answered, so the figure can still move.</p>}
           {(() => {
             const qn = new Set(L.reviews.filter((r) => (r.kind === "inflow" || r.kind === "outflow") && r.counterparty).map((r) => `${r.kind}:${r.counterparty}`)).size;
             const answered = Object.keys(s.answers.answers).length;

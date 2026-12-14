@@ -39,8 +39,13 @@ export async function buildHarvest(a: HarvestArgs): Promise<HarvestResult> {
     const closeAllowed = !t22Ext && a.tamper !== "no_close";
 
     const b = await jupBuild({ inputMint: a.mint, outputMint: USDC, amount: rawBalance.toString(), taker: a.owner, slippageBps: a.slippageBps });
-    const alts = Object.entries(b.addressesByLookupTableAddress ?? {}).map(([k, addrs]) => new AddressLookupTableAccount({
-      key: new PublicKey(k), state: { deactivationSlot: BigInt("18446744073709551615"), lastExtendedSlot: 0, lastExtendedSlotStartIndex: 0, addresses: addrs.map((x) => new PublicKey(x)) } }));
+    // Lookup tables are read from the chain, not taken from the quote response, so the guard watches the accounts the runtime will.
+    const alts: AddressLookupTableAccount[] = [];
+    for (const k of Object.keys(b.addressesByLookupTableAddress ?? {})) {
+      const r = await conn.getAddressLookupTable(new PublicKey(k));
+      if (!r.value) throw new GuardRefused("extra_account_touched", `Lookup table ${k} was not found on chain.`);
+      alts.push(r.value);
+    }
     const blockhash = new PublicKey(Uint8Array.from(b.blockhashWithMetadata.blockhash)).toBase58();
     let priceMicro = 0n;
     for (const i of b.computeBudgetInstructions) { const d = Buffer.from(i.data, "base64"); if (d[0] === 3) priceMicro = d.readBigUInt64LE(1); }
@@ -65,7 +70,8 @@ export async function buildHarvest(a: HarvestArgs): Promise<HarvestResult> {
       const keys = tx.message.getAccountKeys({ addressLookupTableAccounts: alts });
       const writable: string[] = [];
       for (let i = 0; i < keys.length; i++) if (tx.message.isAccountWritable(i)) writable.push(keys.get(i)!.toBase58());
-      const addrs = [...new Set([a.owner, ata.toBase58(), usdcAta.toBase58(), ...writable])].slice(0, 100);
+      const addrs = [...new Set([a.owner, ata.toBase58(), usdcAta.toBase58(), ...writable])];
+      if (addrs.length > 100) throw new GuardRefused("extra_account_touched", `The transaction writes ${addrs.length} accounts. Lagan checks at most 100, so it refuses.`);
       const pre = await conn.getMultipleAccountsInfo(addrs.map((x) => new PublicKey(x)));
       const sim = await conn.simulateTransaction(tx, { sigVerify: false, replaceRecentBlockhash: true, commitment: "confirmed", accounts: { addresses: addrs, encoding: "base64" } });
       const accounts: Record<string, Pair> = {};
@@ -103,12 +109,24 @@ export async function buildHarvest(a: HarvestArgs): Promise<HarvestResult> {
       const price = Number(px.data.data.attributes.token_prices[a.mint] ?? NaN);
       if (Number.isFinite(price) && price > 0) marketFloor = BigInt(Math.floor(price * (Number(rawBalance) / 10 ** (bal.value.decimals)) * 1e6 * 0.5));
     } catch { /* no independent price: the guard says so in its notes */ }
-    const feeMax = 5000n + (priceMicro * BigInt(computeLimit)) / 1_000_000n + 100n;
+    const priorityLamports = (priceMicro * BigInt(computeLimit)) / 1_000_000n;
+    if (priorityLamports > 1_000_000n) throw new GuardRefused("sol_overspend", `The priority fee would be ${priorityLamports} lamports, above Lagan's ceiling of 1000000.`);
+    const feeMax = 5000n + priorityLamports + 100n;
+    const TOKEN_PROGRAMS = new Set(["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"]);
+    const ATA_PROGRAM = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
+    type TIx = { program: "token" | "ata"; tag: number; destination?: string | null; walletArg?: string | null };
+    const tokenIxs: TIx[] = tx.message.compiledInstructions.flatMap((ci): TIx[] => {
+      const prog = keysAll.get(ci.programIdIndex)!.toBase58();
+      const acct = (n: number) => { const i = ci.accountKeyIndexes[n]; return i === undefined ? null : keysAll.get(i)?.toBase58() ?? null; };
+      if (TOKEN_PROGRAMS.has(prog)) return [{ program: "token" as const, tag: ci.data[0], destination: acct(1) }];
+      if (prog === ATA_PROGRAM) return [{ program: "ata" as const, tag: ci.data[0] ?? 0, walletArg: (ci.data[0] ?? 0) <= 1 ? acct(2) : null }];
+      return [];
+    });
     const programIds = tx.message.compiledInstructions.map((ci) => tx.message.getAccountKeys({ addressLookupTableAccounts: alts }).get(ci.programIdIndex)!.toBase58());
     const walletPair = final.accounts[a.owner];
     const verdict = evaluateGuard({
       owner: a.owner, soldAta: ata.toBase58(), usdcAta: usdcAta.toBase58(), soldMint: a.mint, usdcMint: USDC, preBalance: rawBalance, soldRemainder: remainder, minOut, expectClose: canClose,
-      memoHash: a.idHash, programIds, memoTexts, marketFloor, accounts: final.accounts,
+      memoHash: a.idHash, programIds, memoTexts, tokenIxs, marketFloor, accounts: final.accounts,
       walletLamports: { pre: (walletPair?.pre as { lamports?: bigint } | null)?.lamports ?? 0n, post: (walletPair?.post as { lamports?: bigint } | null)?.lamports ?? 0n },
       walletOwner: walletPair?.post && "owner" in walletPair.post ? (walletPair.post as { owner: string }).owner : null,
       feeLamportsMax: feeMax, newAccountRentMax: 2_100_000n, simError: final.sim.value.err,

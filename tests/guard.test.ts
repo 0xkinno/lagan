@@ -32,4 +32,12 @@ describe("simulation guard", () => {
   it("refuses a partial fill whose remainder differs from the expected one", () => {
     refuse((g) => { g.expectClose = false; g.soldRemainder = 40n; g.accounts[SOLD] = { pre: tok(SOLD, 1000n), post: tok(SOLD, 400n) }; }, "sold_not_emptied");
   });
+  it("refuses a Token program instruction other than closing an account", () => refuse((g) => { g.tokenIxs = [{ program: "token", tag: 3 }]; }, "token_instruction"));
+  it("refuses a Token program SetAuthority", () => refuse((g) => { g.tokenIxs = [{ program: "token", tag: 6 }]; }, "token_instruction"));
+  it("refuses an account close that sends its SOL elsewhere", () => refuse((g) => { g.tokenIxs = [{ program: "token", tag: 9, destination: "Evil" }]; }, "token_instruction"));
+  it("accepts closing an account to the wallet and SyncNative", () => { const g = base(); g.tokenIxs = [{ program: "token", tag: 9, destination: OWNER }, { program: "token", tag: 17 }, { program: "ata", tag: 1, walletArg: OWNER }]; expect(evaluateGuard(g).ok).toBe(true); });
+  it("refuses an associated token account created for another owner", () => refuse((g) => { g.tokenIxs = [{ program: "ata", tag: 1, walletArg: "Evil" }]; }, "token_instruction"));
+  it("refuses a new USDC account whose owner is not the wallet", () => refuse((g) => { g.accounts[USDCA] = { pre: null, post: tok(USDCA, 600n, { owner: "Evil" }) }; }, "new_account_unsafe"));
+  it("refuses a new USDC account that has a close authority", () => refuse((g) => { g.accounts[USDCA] = { pre: null, post: tok(USDCA, 600n, { closeAuthority: "Evil" }) }; }, "new_account_unsafe"));
+  it("accepts a new USDC account that belongs only to the wallet", () => { const g = base(); g.accounts[USDCA] = { pre: null, post: tok(USDCA, 600n) }; expect(evaluateGuard(g).ok).toBe(true); });
 });

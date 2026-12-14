@@ -36,3 +36,13 @@ export const scanAllowed = (ip: string, limit = Number(process.env.LAGAN_SCANS_P
 export const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
 export const bad = (msg: string, status = 400) => NextResponse.json({ error: msg }, { status });
 export const killed = () => process.env.LAGAN_KILL_SWITCH === "1";
+
+/** Small server-side response cache in Upstash. Falls back to calling through when no store is connected. */
+export async function cached<T>(key: string, ttlSec: number, fn: () => Promise<T>): Promise<T> {
+  if (!redis) return fn();
+  const k = `lagan:cache:${key}`;
+  try { const hit = await redis.get<T>(k); if (hit !== null && hit !== undefined) return hit; } catch { /* read through */ }
+  const v = await fn();
+  try { await redis.set(k, JSON.stringify(v), { ex: ttlSec }); } catch { /* cache is best effort */ }
+  return v;
+}
