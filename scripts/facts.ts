@@ -17,6 +17,8 @@ if (audit) {
 }
 const conf = harv ? harv.data.harvests.filter((h: { status: string }) => h.status === "confirmed") : [];
 facts.harvests = { confirmed: conf.length, script: conf.filter((h: { signer?: string }) => (h.signer ?? "script") === "script").length, browser: conf.filter((h: { signer?: string }) => h.signer === "browser").length, specid: conf.filter((h: { method?: string }) => h.method === "SPECID").length };
+const lh = latest("lighthouse-");
+if (lh) facts.lighthouse = { run: lh.file, at: lh.data.at, device: lh.data.device, pages: lh.data.pages };
 const q7 = latest("audit-q7-");
 if (q7) {
   const q = q7.data.summary;

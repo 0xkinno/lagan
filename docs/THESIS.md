@@ -12,4 +12,4 @@ Remove Wallet Trades and there is no product: nothing else we found gives a per-
 
 ## Name
 
-Lagan is the old word for cargo thrown overboard with a buoy tied on, so it can be found and claimed later. The name search of the gallery, X and GitHub is repeated in the last red-team round and recorded in [REDTEAM_LOG.md](REDTEAM_LOG.md).
+Lagan is the old word for cargo thrown overboard with a buoy tied on, so it can be found and claimed later. The name search of the gallery, X and GitHub was repeated on 14 December and found no other tax-loss harvest tool built on CoinGecko Wallet Trades. It is repeated once more before submission and recorded in [REDTEAM_LOG.md](REDTEAM_LOG.md).
