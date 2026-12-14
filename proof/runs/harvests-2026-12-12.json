@@ -147,6 +147,27 @@
       "instructions": 5,
       "computeUnits": 123389,
       "memo": "lagan:1:SPECID:322fd05f2ddce5d1f07669b10526a5e6bafed4cbd3517f882be25257b83f3915"
+    },
+    {
+      "kind": "harvest",
+      "sym": "UAI",
+      "mint": "haahyN2RTafHNNySeXKoowgGF7DdX5b5nGNGmghpump",
+      "signature": "25YfK3sahyGMdgWhAmfz2tU8VNBKu1HdoDFBHQ43hJfZ46xvSy2ovPpUgmbpysj3A2e3vqydHDjZocUxQ2vTeAsn",
+      "method": "FIFO",
+      "signer": "browser",
+      "signerWallet": "22B9aoAJXrSyafBRFrxbzEDVrfFFjptbSFFwhnUG5tG5",
+      "status": "confirmed",
+      "bytes": 932,
+      "limit": 1232,
+      "instructions": 6,
+      "computeUnits": 123246,
+      "memo": "lagan:1:FIFO:9487c03311ea990031673da4ff9e1b409895e1f2b1c3a6fb2fa7d79a93bafed1",
+      "slot": 481436179,
+      "feeLamports": 6070,
+      "soldUnits": "8.693994",
+      "usdcReceived": "0.000301",
+      "basisUsd": "0.19",
+      "note": "Real position, signed in Phantom through the live site. Proceeds are tiny because the token is nearly worthless."
     }
   ],
   "refusals": [
