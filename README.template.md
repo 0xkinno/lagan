@@ -32,6 +32,7 @@ Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at th
 | **Proof and attack** | [/proof](https://lagan-ten.vercel.app/proof) and [/break](https://lagan-ten.vercel.app/break) |
 | **Built with** | CoinGecko API (Analyst plan): Wallet Trades, Token Multi, Pool OHLCV, Liquidity Events, Wallet PnL, Wallet Transfers. Solana mainnet, Jupiter Swap API V2, Next.js, Vercel |
 | **Mainnet harvests** | {{harvests.confirmed}} confirmed and finalized, {{harvests.browser}} of them signed in Phantom through the live site. All listed [below](#proof-that-could-have-failed) with Solscan links |
+| **Lighthouse (mobile, live)** | Accessibility {{lighthouse.home.accessibility}}, best practices {{lighthouse.home.bestPractices}}, SEO {{lighthouse.home.seo}} on the landing page. Performance {{lighthouse.home.performance}} on the landing page, {{lighthouse.proof.performance}} on /proof and {{lighthouse.judge.performance}} on /judge, which computes the whole ledger in the browser. Run in [proof/runs](proof/runs) |
 | **Audited on** | {{audit.wallets}} wallets, {{audit.trades}} trades, {{audit.disposals}} disposals in 2026, {{audit.cgCalls}} CoinGecko calls |
 
 <table>

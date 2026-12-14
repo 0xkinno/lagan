@@ -30,6 +30,35 @@
     "browser": 1,
     "specid": 1
   },
+  "lighthouse": {
+    "run": "lighthouse-2026-12-14.json",
+    "at": "2026-12-14",
+    "device": "Lighthouse default mobile emulation with CPU and network throttling, against the live site",
+    "home": {
+      "performance": 91,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100,
+      "lcp": "3.2 s",
+      "tbt": "200 ms"
+    },
+    "judge": {
+      "performance": 59,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100,
+      "lcp": "5.0 s",
+      "tbt": "1,130 ms"
+    },
+    "proof": {
+      "performance": 96,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100,
+      "lcp": "1.1 s",
+      "tbt": "220 ms"
+    }
+  },
   "q7": {
     "run": "audit-q7-2026-12-13.json",
     "wallets": 40,
