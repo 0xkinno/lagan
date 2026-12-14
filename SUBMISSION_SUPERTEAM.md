@@ -11,7 +11,7 @@ The form fields below follow the build instruction: live link, repository, publi
 
 ## Short note
 
-Lagan prices every long-tail Solana token you traded at the block it moved, using CoinGecko Wallet Trades, asks you the questions only you can answer, and builds one transaction your wallet signs to sell the losses before 31 December. Try the sample at /judge with no wallet. The proof was written before it was run: 40 wallets, 15988 trades, every miss listed, and 4 mainnet harvests (0 signed in a browser wallet, 4 by the test script). Not tax advice.
+Lagan prices every long-tail Solana token you traded at the block it moved, using CoinGecko Wallet Trades, asks you the questions only you can answer, and builds one transaction your wallet signs to sell the losses before 31 December. Try the sample at /judge with no wallet. The proof was written before it was run: 40 wallets, 15988 trades, every miss listed, and 5 mainnet harvests (0 signed in a browser wallet, 5 by the test script). Not tax advice.
 
 ## Judge path
 

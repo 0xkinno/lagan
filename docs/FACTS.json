@@ -25,10 +25,10 @@
     "cgCalls": 2119
   },
   "harvests": {
-    "confirmed": 4,
-    "script": 4,
+    "confirmed": 5,
+    "script": 5,
     "browser": 0,
-    "specid": 0
+    "specid": 1
   },
   "q7": {
     "run": "audit-q7-2026-12-13.json",

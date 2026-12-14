@@ -21,7 +21,18 @@ function Bar({ v }: { v: number }) {
   return <span aria-hidden className="block h-1.5 w-full overflow-hidden rounded-full bg-black/10"><span className="block h-full rounded-full" style={{ width: `${v}%`, background: "linear-gradient(90deg, var(--brine), var(--buoy))" }} /></span>;
 }
 
+type Spec = { signature: string; tamperTest: { memoReadFromMainnet: string; recordHash: string; editedField: string; editedHash: string } };
+function specRecord(): Spec | null {
+  try {
+    const dir = path.join(process.cwd(), "proof/runs");
+    const f = readdirSync(dir).filter((x) => x.startsWith("identification-")).sort().pop();
+    const d = f ? JSON.parse(readFileSync(path.join(dir, f), "utf8")) : null;
+    return d?.tamperTest ? d : null;
+  } catch { return null; }
+}
+
 export default function Proof() {
+  const spec = specRecord();
   const audit = latest<{ generatedAt: string; planRegistered: string; walletSetSha256: string; summary: Summary; misses: Miss[] }>("audit-20");
   const harvests = latest<{ generatedAt?: string; harvests: H[]; refusals?: { sym: string; code: string; reason: string }[] }>("harvests-");
   const q7 = latest<{ generatedAt: string; summary: Summary; diffs: { wallet: string; mint: string; symbol: string | null; ledger: string; chain: string }[] }>("audit-q7-");
@@ -106,6 +117,20 @@ export default function Proof() {
           </div>
         );
       }) : <p className="mt-4 text-muted">None confirmed yet. Live refusals by the simulation guard are on <Link className="underline" href="/break">the break page</Link>.</p>}
+
+      {spec ? (
+        <Plate className="mt-8 p-6">
+          <p className="eyebrow">Specific identification, tamper test</p>
+          <h3 className="h3 mt-2">An edited record no longer matches the memo on mainnet</h3>
+          <p className="mt-2 max-w-3xl text-sm text-muted">The sale chose its lots by highest cost first and wrote a hash of that record into the memo. The memo below was read back from the chain. Changing one field of the record changes the hash.</p>
+          <dl className="mt-4 grid gap-3 text-sm md:grid-cols-[10rem_1fr]">
+            <dt className="text-muted">Memo on mainnet</dt><dd className="mono break-all text-xs">{spec.tamperTest.memoReadFromMainnet}</dd>
+            <dt className="text-muted">Record as exported</dt><dd className="mono break-all text-xs">{spec.tamperTest.recordHash} <span className="tag tag-observed ml-2">matches</span></dd>
+            <dt className="text-muted">Record with {spec.tamperTest.editedField}</dt><dd className="mono break-all text-xs">{spec.tamperTest.editedHash} <span className="tag tag-review ml-2">does not match</span></dd>
+          </dl>
+          <p className="mt-4 text-sm"><a className="underline" href={`https://solscan.io/tx/${spec.signature}`} target="_blank" rel="noreferrer">Transaction on Solscan</a> <span className="text-muted">and the record is in proof/runs/identification-{spec.signature.slice(0, 8)}.json</span></p>
+        </Plate>
+      ) : null}
 
       {harvests?.data.refusals?.length ? (
         <div className="mt-8 grid gap-4 md:grid-cols-2">

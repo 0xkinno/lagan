@@ -231,6 +231,7 @@ The mainnet session and two review passes found real defects. Where a test can c
 | Receipt pricing | Pool minute candle at the block, else REVIEW. The pool trades endpoint serves only 24 hours, so the trade-based gate in `lib/pricing/quality.ts` is not used for history |
 | Fees in basis and proceeds | Live, read from transaction meta. An unread fee says so |
 | Harvest signed from a person's own browser wallet | Not yet run on mainnet |
+| Specific identification harvest on mainnet, with tamper test | Live. One run, signed by the test script's key, listed on /proof |
 
 ## Risk
 

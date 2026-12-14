@@ -20,7 +20,7 @@ Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at th
   <tr>
     <td align="center"><b>570 / 570</b><br/>trade prices inside the pool candle</td>
     <td align="center"><b>3285 / 3383</b><br/>tokens within 1% of CoinGecko Wallet PnL</td>
-    <td align="center"><b>4</b><br/>confirmed mainnet harvests</td>
+    <td align="center"><b>5</b><br/>confirmed mainnet harvests</td>
     <td align="center"><b>284</b><br/>misses, all published by trade id</td>
   </tr>
 </table>
@@ -161,7 +161,7 @@ The questions, wallet rule and thresholds were committed to [proof/plan.json](pr
 | Anomalous fills matter | Trades that `include_anomalous=false` would drop (Q5) | 14 |
 | Nothing was wrongly refused | Trades marked REVIEW though a good candle existed (Q6) | 0 |
 | Held units match the wallet | Ledger units against CoinGecko Wallet Balances (Q7, added after the first run, committed before it ran) | 92 of 201 holdings exact. Differences are listed |
-| Harvests are real | `getSignatureStatuses` on every signature in `proof/runs` | 4 confirmed, finalized (0 signed in a browser wallet, 4 by the test script) |
+| Harvests are real | `getSignatureStatuses` on every signature in `proof/runs` | 5 confirmed, finalized (0 signed in a browser wallet, 5 by the test script) |
 
 ```text
 $ npm run verify
@@ -231,6 +231,7 @@ The mainnet session and two review passes found real defects. Where a test can c
 | Receipt pricing | Pool minute candle at the block, else REVIEW. The pool trades endpoint serves only 24 hours, so the trade-based gate in `lib/pricing/quality.ts` is not used for history |
 | Fees in basis and proceeds | Live, read from transaction meta. An unread fee says so |
 | Harvest signed from a person's own browser wallet | Not yet run on mainnet |
+| Specific identification harvest on mainnet, with tamper test | Live. One run, signed by the test script's key, listed on /proof |
 
 ## Risk
 
