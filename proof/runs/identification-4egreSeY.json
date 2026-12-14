@@ -1,0 +1,36 @@
+{
+  "signature": "4egreSeYpNrbx1PiKMBNERYU6aFnGDPzb71PgiuGrB28qh2riTu9pGtLNUYEoExFk7c2ZtYQAKYtLY6at3TWqgEB",
+  "memo": "lagan:1:SPECID:322fd05f2ddce5d1f07669b10526a5e6bafed4cbd3517f882be25257b83f3915",
+  "record": {
+    "v": 1,
+    "wallet": "Er9BAsjGKvAEiBjdUHd9oUfkDTNwL47PW39RRNsR5K26",
+    "mint": "BZQNgbagwYnEUQULeeD2oZJvUP6zivXqz5eC9skWYfTE",
+    "method": "SPECID",
+    "lots": [
+      {
+        "id": "2yiDx3DHV6JKKE5fK41M59YMhVhbtRVvEvPQpzz8tMdYTdYVa7jHhvn1Bpe4RQZcuz8ff6ezmkwsdG9LmWsa8hWs",
+        "acquiredAt": "2026-12-14T05:41:34.895Z",
+        "units": "11484669272",
+        "basisUsd": "0.173293"
+      },
+      {
+        "id": "32TC5SqJEsr1Rc5KBbLFQxxKwzY5HpEjSJjQ9sVqhcUJxBB5x3K3kY1PSn1SxEt75L1U6BsMEKHkZZgUg3X8ytkg",
+        "acquiredAt": "2026-12-14T05:40:00.692Z",
+        "units": "11493523109",
+        "basisUsd": "0.173293"
+      }
+    ],
+    "createdAt": "2026-12-14T05:41:34.896Z"
+  },
+  "canonical": "{\"createdAt\":\"2026-12-14T05:41:34.896Z\",\"lots\":[{\"acquiredAt\":\"2026-12-14T05:41:34.895Z\",\"basisUsd\":\"0.173293\",\"id\":\"2yiDx3DHV6JKKE5fK41M59YMhVhbtRVvEvPQpzz8tMdYTdYVa7jHhvn1Bpe4RQZcuz8ff6ezmkwsdG9LmWsa8hWs\",\"units\":\"11484669272\"},{\"acquiredAt\":\"2026-12-14T05:40:00.692Z\",\"basisUsd\":\"0.173293\",\"id\":\"32TC5SqJEsr1Rc5KBbLFQxxKwzY5HpEjSJjQ9sVqhcUJxBB5x3K3kY1PSn1SxEt75L1U6BsMEKHkZZgUg3X8ytkg\",\"units\":\"11493523109\"}],\"method\":\"SPECID\",\"mint\":\"BZQNgbagwYnEUQULeeD2oZJvUP6zivXqz5eC9skWYfTE\",\"v\":1,\"wallet\":\"Er9BAsjGKvAEiBjdUHd9oUfkDTNwL47PW39RRNsR5K26\"}",
+  "sha256": "322fd05f2ddce5d1f07669b10526a5e6bafed4cbd3517f882be25257b83f3915",
+  "tamperTest": {
+    "memoReadFromMainnet": "lagan:1:SPECID:322fd05f2ddce5d1f07669b10526a5e6bafed4cbd3517f882be25257b83f3915",
+    "recordHash": "322fd05f2ddce5d1f07669b10526a5e6bafed4cbd3517f882be25257b83f3915",
+    "recordMatches": true,
+    "editedField": "lots[0].basisUsd +0.000001",
+    "editedHash": "779745e74ad240abc010fcd7de3ac4527acc5a4fb8471c292129b5cfd2782332",
+    "editedMatches": false,
+    "ranAt": "2026-12-14T05:41:44.605Z"
+  }
+}
