@@ -50,7 +50,7 @@ Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at th
 
 ## The problem
 
-It is 23:40 on 30 December. Maya, an illustrative user (see [docs/MOMENT.md](docs/MOMENT.md)), opens her tax app. Half her Solana trades have no price. She trades long-tail tokens, so the app falls back to $0.00 for what it cannot find, and her real losses never reach the form.
+It is 23:40 on 30 December. Maya opens her tax app. Half her Solana trades have no price. She trades long-tail tokens, so the app falls back to $0.00 for what it cannot find, and her real losses never reach the form.
 
 | What is true | Source |
 |---|---|
