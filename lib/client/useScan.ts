@@ -99,7 +99,7 @@ export function useScan(wallet: string, opts: { recorded?: Recorded; includeAnom
   const declaredAll = useMemo(() => [wallet, ...declaredList], [wallet, declaredList]);
   const priceAt = useCallback((mint: string, at: number) => prices[`${mint}:${at}`] ?? null, [prices]);
   const ledger: Ledger | null = phase === "done" || trades.length
-    ? (Object.keys(tokens).length ? buildLedger(wallet, trades, tokens, { includeAnomalous, tz, transfers, answers: ans.answers, declared: declaredAll, priceAt, fees: feeUsd, extra: extra.filter((x) => declaredList.includes(x.wallet)) }) : null)
+    ? buildLedger(wallet, trades, tokens, { includeAnomalous, tz, transfers, answers: ans.answers, declared: declaredAll, priceAt, fees: feeUsd, extra: extra.filter((x) => declaredList.includes(x.wallet)) })
     : null;
 
   // Prices at the block for inflows the person called work or airdrop, and payments made. One candle each, never guessed.

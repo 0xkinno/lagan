@@ -52,7 +52,20 @@ export function LedgerView({ wallet, recorded, includeAnomalous = true, banner }
       {scanning && <div className="mt-6"><Gauge done={s.windowsDone} total={Math.max(s.minWindows, s.windowsDone)} label={s.phase === "pricing" ? "Reading token details" : "Scanning 30-day windows"} /></div>}
       {s.error && <div role="alert" className="mt-6 rounded-xl border border-rust p-4 text-rust">{s.error}</div>}
 
-      {L && (
+      {L && s.phase === "done" && L.totals.tradesUsed === 0 && (
+        <Plate className="mt-8 p-6">
+          <p className="eyebrow">Nothing to harvest yet</p>
+          <h2 className="h3 mt-2">No swaps found for this wallet in {L.year}</h2>
+          <p className="mt-3 max-w-2xl text-muted">Lagan builds cost basis from swaps that CoinGecko Wallet Trades has recorded. This wallet has none in the last {s.windowsDone} 30-day windows, so there are no lots to sell and no loss to measure. Tokens that only arrived as transfers have no cost basis until you answer where they came from.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link className="btn btn-buoy" href={`/w/${wallet}/review`}>Open the review queue</Link>
+            <Link className="btn btn-ghost" href="/judge">See a wallet with swaps</Link>
+          </div>
+          {s.balances && <p className="mt-4 text-sm text-muted">Balances were read from {s.balances.source === "coingecko" ? "CoinGecko Wallet Balances" : "the RPC"} at {s.balances.at.slice(0, 16).replace("T", " ")} UTC.</p>}
+        </Plate>
+      )}
+
+      {L && L.totals.tradesUsed > 0 && (
         <>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <Plate className="p-5"><Figure label="Realized in 2026" value={usd(L.totals.realizedYear, true)} tone={L.totals.realizedYear.isNegative() ? "rust" : "ink"} state="OBSERVED" at={at} note={`${L.totals.disposalsYear} disposals`} /></Plate>
