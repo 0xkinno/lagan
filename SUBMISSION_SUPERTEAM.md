@@ -6,7 +6,7 @@ The form fields below follow the build instruction: live link, repository, publi
 |---|---|
 | Live link | https://lagan-ten.vercel.app (the note points to /judge) |
 | Repository | https://github.com/0xkinno/lagan |
-| Video | Pending. Recorded from the guided tour, 2:50 at most |
+| Video | https://youtu.be/qbjpdur5sPk (2:50) |
 | Track | Trading |
 
 ## Short note

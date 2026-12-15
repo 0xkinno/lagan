@@ -28,6 +28,7 @@ Lagan reads your wallet with CoinGecko Wallet Trades and prices every swap at th
 | | |
 |---|---|
 | **Live app** | [lagan-ten.vercel.app](https://lagan-ten.vercel.app) |
+| **Demo video** | [2 minutes 50 seconds on YouTube](https://youtu.be/qbjpdur5sPk) |
 | **Judges, 30 and 60 seconds** | [/judges](https://lagan-ten.vercel.app/judges), or open the [sample ledger](https://lagan-ten.vercel.app/judge) |
 | **Proof and attack** | [/proof](https://lagan-ten.vercel.app/proof) and [/break](https://lagan-ten.vercel.app/break) |
 | **Built with** | CoinGecko API (Analyst plan): Wallet Trades, Token Multi, Pool OHLCV, Liquidity Events, Wallet PnL, Wallet Transfers. Solana mainnet, Jupiter Swap API V2, Next.js, Vercel |
@@ -265,7 +266,7 @@ A user loses only network fees on a harvest she signs, plus the slippage bound s
 | CoinGecko data at work | [CoinGecko API, specifically](#coingecko-api-specifically). Wallet Trades prices every lot, and the audit checks it against pool candles and Wallet PnL |
 | Execution: works end to end, runnable from the README | [Run it](#run-it), then the [demo](https://lagan-ten.vercel.app/demo). One browser-signed harvest is on mainnet |
 | Solana integration | [How Solana is used](#how-solana-is-used): one atomic transaction, memo identification, simulation guard, read-back |
-| Design and demo | [Screenshots](#the-problem) above and the guided tour at `/?tour=1` |
+| Design and demo | The [demo video](https://youtu.be/qbjpdur5sPk), the [screenshots](#the-problem) above and the guided tour at `/?tour=1` |
 | Numbers right, risk handled | [Proof that could have failed](#proof-that-could-have-failed), [Known limits](#known-limits), [/break](https://lagan-ten.vercel.app/break) |
 
 [docs/JUDGE.md](docs/JUDGE.md) lists the test and file behind each row.

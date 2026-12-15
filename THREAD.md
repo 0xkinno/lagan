@@ -10,4 +10,4 @@
 
 5/ The harvest is one transaction your wallet signs: a memo that names the lot, the sale, the account close. Lagan simulates the exact bytes first and refuses anything unsafe. 6 are confirmed on mainnet.
 
-6/ Try the sample in 30 seconds, no wallet: https://lagan-ten.vercel.app/judge. Break a check on purpose: https://lagan-ten.vercel.app/break. Data by CoinGecko API.
+6/ Try the sample in 30 seconds, no wallet: https://lagan-ten.vercel.app/judge. Break a check on purpose: https://lagan-ten.vercel.app/break. Demo: https://youtu.be/qbjpdur5sPk. Data by CoinGecko API.
